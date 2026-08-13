@@ -100,5 +100,41 @@ check("App A np.round(out, 3)",
 res = run_sim("pi_worker.py", "pi")
 check("Ch4 pi estimate np.float64(3.14141632)", res["pi"], "3.14141632")
 
+# ---- Chapter 6 + Appendix A: epidemic runs behind the three figures
+# Pins the data plotted by plot_epidemic_panels.py (varinfect figures) and
+# the appendix's plot_epidemic.py run to the shipped epidemic code.
+EPI_RUNNER = r"""
+import numpy as np, json
+from epidemic_driver import epidemic_driver
+if __name__ == "__main__":
+    res = {}
+    for nm in (0, 10):
+        out = epidemic_driver(1234, 30, 20, 4, 1000, 20, 0.05, 5, 3, nm,
+                              0.05, 0.15, 0.25, 0.30)
+        res[str(nm)] = [[int(np.array(h).sum()), int(np.array(h).max())]
+                        for h in out]
+    print(json.dumps(res))
+"""
+
+def run_epidemic():
+    td = tempfile.mkdtemp(prefix="epiver")
+    for f in ["epidemic_driver.py", "epidemic_functions.py",
+              "epidemic_worker.py", "sim_template_epidemic.py"]:
+        shutil.copy(f"python/{f}", os.path.join(td, f))
+    with open(os.path.join(td, "runner.py"), "w") as f:
+        f.write(EPI_RUNNER)
+    r = subprocess.run([sys.executable, "runner.py"], cwd=td,
+                       capture_output=True, text=True, timeout=600)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-2000:])
+    import json
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+res = run_epidemic()
+check("Ch6 epidemic per-town [sum,max], no migration", res["0"],
+      [[1185, 32], [3992, 47], [15491, 111], [22678, 161]])
+check("Ch6 epidemic per-town [sum,max], n_migrants=10", res["10"],
+      [[1654, 34], [3538, 61], [15305, 99], [22449, 169]])
+
 print(f"\n{fails} failure(s)")
 sys.exit(1 if fails else 0)

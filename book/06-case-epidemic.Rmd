@@ -449,7 +449,7 @@ def infect_subjects(
 ```
 
 
-Figure \@ref(fig:epidemic-nomig) shows simulated epidemic trajectories of the number of infected individuals over time across multiple replications. These were simulated using `epidemic_driver` with parameters `seed = 1234, days = 30, n_reps = 20, n_cores = 4, pop_size = 1000, initial_infected = 20, death_prob = .05, contacts_per_day = 5, recovery_days = 3` and `infection_probs` = (.05, .15, .25, .3). Higher infection rates bring more intense trajectories and longer epidemics. Code that produced Figure \@ref(fig:epidemic-nomig) can be found in Appendix \@ref(app-run).
+Figure \@ref(fig:epidemic-nomig) shows simulated epidemic trajectories of the number of infected individuals over time across multiple replications. These were simulated using `epidemic_driver` with parameters `seed = 1234, days = 30, n_reps = 20, n_cores = 4, pop_size = 1000, initial_infected = 20, death_prob = .05, contacts_per_day = 5, recovery_days = 3` and `infection_probs` = (.05, .15, .25, .3). Higher infection rates bring more intense trajectories and longer epidemics. Code that produced Figure \@ref(fig:epidemic-nomig), and Figure \@ref(fig:epidemic-mig) later in this chapter, can be found in the script `plot_epidemic_panels.py` in the book's code repository.
 
 
 ```{r epidemic-nomig, echo=FALSE, fig.cap="Epidemic trajectories across four processors without migration", out.width="80%", out.height = "80%", fig.align="center", fig.show='hold'}
