@@ -93,8 +93,9 @@ setup.R                   installs the required R packages
 requirements.txt          installs the required Python packages
 ```
 
-The GPU example from Chapter 8 (`cauchy_gpu_worker.py`,
-`timed_cauchy_driver.py`) will be added here as well.
+The GPU example from Chapter 8 lives in `python/cauchy_gpu_worker.py` and
+`python/timed_cauchy_driver.py`; it requires an NVIDIA GPU with CUDA 13 and
+the CuPy package (see the chapter for setup).
 
 The `book/` directory holds the bookdown source for the web version of the
 book; pushes touching it trigger the GitHub Actions workflow in
