@@ -11,3 +11,4 @@ book/_book/
 book/_bookdown_files/
 book/*.rds
 book/*.log
+book/prng_files/
