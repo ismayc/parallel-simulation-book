@@ -10,7 +10,7 @@ Our intended audience consists of data scientists with limited computer resource
 
 To get the most from this book you will want some Statistics in your back pocket. Comfort with the idea of a random sample, the normal and uniform distributions, and standard estimation methods such as least-squares is enough. If you are newer than that the examples in Chapter \@ref(ch-found) still stand on their own. They show what simulation can do.
 
-In terms of code, we restrict attention to two languages: R and Python. For both we recommend [Positron](https://positron.posit.co), a modern IDE that handles R and Python equally well. RStudio remains an excellent choice for R and IDLE is a fine, lightweight option for Python. 
+In terms of code, we restrict attention to two languages: R and Python. For both we recommend [Positron](https://positron.posit.co), a modern IDE that handles R and Python equally well. RStudio remains an excellent choice for R and IDLE is a fine, lightweight option for Python. If you reach for the `reticulate` package to run Python in RStudio, be aware that at the time of this writing it experiences some friction pairing with Python's multiprocessing module. 
 
 This book pulls together ideas and methods for parallel simulation that are otherwise scattered across the literature and online into one practical resource. Our hope is that it serves you well as a springboard for your own more creative work.
 

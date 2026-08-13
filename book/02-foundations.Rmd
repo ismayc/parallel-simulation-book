@@ -65,6 +65,33 @@ Return the transformed values as a sample from the target distribution
 
 \end{algobox}
 
+An illustration of the algorithm at work is provided by Figure \@ref(fig:tranhist). There are two histograms in the figure. The top one corresponds to a random sample of 100,000 uniform random variables. The bottom one is the same sample after transformation using R's standard normal quantile function `qnorm`. The transformed data is therefore a pseudo-random sample from the standard normal distribution. The histogram certainly exhibits the characteristics we would expect from a normal random sample and goodness-of-fit tests do not reject that hypothesis.
+
+```{r tranhist, eval = TRUE, echo = FALSE, fig.width=6, out.width="80%", fig.align="center", fig.cap="Uniform and normal histograms."}
+
+par(mfrow = c(2, 1), mar = c(4, 4, 2, 1))
+set.seed(1234)
+library(dqrng)
+dqRNGkind("pcg64")
+dqset.seed(generateSeedVectors(1)[[1]], generateSeedVectors(1)[[1]]) 
+
+
+U <- dqrunif(100000)
+X <- qnorm(U)
+hist(U,
+     main = "Uniforms",
+     prob = TRUE,
+     xlab = "U",
+     breaks = 100)
+
+hist(X,
+     main = "Standard normals",
+     breaks = 100,
+    prob = TRUE,
+          xlab = "X")
+
+```
+
 We will have occasion to use this algorithm in Chapters \@ref(ch-R) and \@ref(ch-python).  
 
 ## Accessible Warm-Up Examples
