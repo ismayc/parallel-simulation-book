@@ -645,7 +645,7 @@ The `apply` family can serve two different purposes in our simulation code. Insi
 
 The tidyverse also provides tools for iteration, notably `purrr::map()` and related functions. The `furrr` package can run this style of code in parallel using the `future` framework. We do not use those tools here for two reasons. First, `apply` is part of base R, and the `parallel` package containing `parLapply` is included with R. Although our simulations require packages such as `dqrng` and `matrixStats`, no additional iteration or parallel-processing framework is needed. Second, an explicit cluster keeps the workers, chunks, and transfer of information visible which is our preference.
 
-None of this is a verdict against the tidyverse, which provides excellent tools for data manipulation and functional programming. Readers who want to learn it properly will find a friendly, example-driven treatment in Ismay et al. (2024).
+None of this is a verdict against the tidyverse, which provides excellent tools for data manipulation and functional programming. Readers who want to learn it properly will find a friendly, example-driven treatment in @moderndive.
 
 The strongest reason for our approach is that the relevant correctness issues remain out in the open. When work is split among processes, the subtle part is not the splitting but giving each process an independent random-number stream—the exact pitfall discussed in Chapter 2. Building the cluster explicitly keeps the seeding operation next to the code that uses it.
 

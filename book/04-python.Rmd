@@ -309,22 +309,15 @@ tab <-
     "asus_speedup"
   )]
 
-col.names = c(
-  "Cores",
-  "iMac M4 Median (IQR)",
-  "Speedup",
-  "ASUS i7 Median (IQR)",
-  "Speedup"
-)
 knitr::kable(
   tab,
   digits = 3,
   align = c("r", "r", "r", "r", "r"),
   col.names = c(
     "Cores",
-    "iMac Median (IQR)",
+    "iMac M4 Median (IQR)",
     "Speedup",
-    "ASUS Median (IQR)",
+    "ASUS i7 Median (IQR)",
     "Speedup"
   ),
   caption =

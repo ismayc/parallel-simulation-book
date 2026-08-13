@@ -257,7 +257,7 @@ def initialize_population(rg, pop_size, initial_infected, death_prob,
     return population, recovery_time, death_day
 
 ```
-The beginning step in to create arrays that will hold the infection status of each population element, their dates for recovery or their dates of death. The Python constant `None` is used to indicate that no recovery or death date has been assigned. This is preferable to using 0 because day 0 is a legitimate simulation day, whereas `None` clearly indicates the absence of a value.
+The beginning step is to create arrays that will hold the infection status of each population element, their dates for recovery or their dates of death. The Python constant `None` is used to indicate that no recovery or death date has been assigned. This is preferable to using 0 because day 0 is a legitimate simulation day, whereas `None` clearly indicates the absence of a value.
 
 The random number generator is used for three distinct purposes in constructing these arrays. First, its `choice` method is employed to select `initial_infected` subjects from the `pop_size` population elements for infection. The selected indices are toggled from 0 to 1 in `population`.
 

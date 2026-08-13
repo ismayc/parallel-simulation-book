@@ -170,7 +170,7 @@ There are two reasons we have focused on PCG64 in this book: 1) it has an excell
 For a generator to be effective in parallel we need the generated number streams to be distinct across processors. PCG generators accomplish this. The increments of their LCGs act as stream selectors. Each odd increment gives a full-period 
 sequence and, as noted in the previous appendix, changing the increment alters the
 underlying orbit of states thereby producing distinct streams. These streams are deterministic and therefore
-not "independent" in any probabilistic sense. But, they are constructed to be non-overlapping
+not "independent" in any probabilistic sense. But, they are constructed to be distinct sequences
 and to have good empirical statistical behavior. 
 
 Each admissible odd 128-bit increment selects a different transition rule. The resulting full-period state sequences may visit the same individual states, but sequences with different increments cannot be shifted copies of one another. PCG64 has period \(2^{128}\) for each stream and supports \(2^{127}\) possible streams. These streams are deterministic; “independence” refers to their construction and empirical statistical behavior, not probabilistic independence.
