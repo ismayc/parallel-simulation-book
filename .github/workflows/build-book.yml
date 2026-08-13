@@ -1,0 +1,57 @@
+name: Build book
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "book/**"
+      - ".github/workflows/build-book.yml"
+  workflow_dispatch:
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install R packages
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::bookdown
+            any::dqrng
+            any::matrixStats
+            any::bench
+            any::downlit
+            any::xml2
+          working-directory: book
+
+      - name: Render book (gitbook HTML)
+        run: Rscript -e 'bookdown::render_book("index.Rmd", "bookdown::gitbook")'
+        working-directory: book
+
+      - name: Upload built site as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-html
+          path: book/_book
+
+      # Deploys only when the Netlify secrets are configured
+      # (Settings -> Secrets and variables -> Actions):
+      #   NETLIFY_AUTH_TOKEN  personal access token from app.netlify.com
+      #   NETLIFY_SITE_ID     the site's API ID
+      - name: Deploy to Netlify
+        if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes netlify-cli deploy --dir=book/_book --prod

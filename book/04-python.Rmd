@@ -1,0 +1,371 @@
+# Parallel Simulation in Python {#ch:python}
+
+The goal of this chapter is much the same as the previous one. We have a parallel program, `sim_template.py`, for running a simulation experiment on a computer with only a few cores such as a personal machine. The development this time is in Python. In the next section we give a listing for the code and provide a cursory explanation of how to use it. Then, in the subsequent sections, we illustrate its use with a couple of examples and give a more detailed treatment of how the code works.
+
+## sim_template.py {#simtemplatepy}
+The code listing below, `sim_template.py`, represents a Python version of the program `sim_template.R` developed in the previous chapter.
+
+**Listing 4.1.** Python simulation template.
+```{python, eval = FALSE}
+from sim_worker import worker
+from numpy.random import default_rng, SeedSequence
+from multiprocessing import Pool
+
+def sim_template(seed, n, n_reps, n_cores, *args):
+    # create a list of random number generators
+    ss = SeedSequence(seed)
+    child_seeds = ss.spawn(n_cores)
+    rg_list = [default_rng(s) for s in child_seeds]
+    
+    # calculate the number of replications for each core  
+    base_reps = n_reps // n_cores
+    remainder = n_reps % n_cores
+    reps = [base_reps] * n_cores
+
+    # load balance
+    for i in range(remainder):
+        reps[i] += 1
+
+    # information to be passed to workers
+    set_up = [[0] * 4 for _ in range(n_cores)]
+    for i in range(n_cores):
+        set_up[i][0] = rg_list[i]
+        set_up[i][1] = n
+        set_up[i][2] = reps[i]
+        set_up[i][3] = args
+
+    with Pool(processes = n_cores) as pool:
+        result = pool.starmap(worker, set_up)
+
+    return result
+```
+
+
+Much like its R analog, understanding this Python spin on parallel simulation reduces to understanding the function signature:
+```{python, eval=FALSE}
+sim_template(seed, n, n_reps, n_cores, *args)
+```
+The arguments are
+
+ -  `seed:` the user supplied seed for the random number generator used in the program,
+
+ -  `n:` the size for each sample,
+
+ -  `n_reps:` the number of replicate samples of size `n` to be used in the simulation experiment,
+
+ -  `n_cores:` the number of worker processes to apply to the computations and
+
+ -  `*args`: the ubiquitous Python catch-all for a variable number of arguments. The purpose of `*args` here is to pass in parameters that are needed to create data from a statistical model.
+
+Beyond `sim_template` we need a Python module `sim_worker.py` that implements your particular estimation methodology. A sketch of what it should look like is given below.
+```{python, python.reticulate = FALSE, eval=FALSE}
+def worker(rg, n, n_reps, param_tuple):
+    U = rg.random((n, n_reps))
+    YOUR CODE GOES HERE
+```
+The function takes four arguments: the random number generator, the sample size, the number of samples, and a tuple deriving from the `*args` `sim_template` argument. The first line of code uses the `random` method for the random number generator to create an `n` by `n_reps` array of random uniform deviates. These values will then be used along with possibly a quantile function transformation from Section \@ref(sec:rangen) and parameter values in `args` to create data following some statistical model and compute values for a corresponding statistic. That's what your code will do. The Python scripts `sim_template.py` and `sim_worker.py` should be in the same directory.
+
+## Estimating $\pi$ revisited
+In Chapter \@ref(ch:found) we saw that we could estimate $\pi$ by throwing darts at a square two units on a side centered at the origin with a circle drawn in its interior. We tossed the darts and then counted the fraction falling in the circle. Four times this fraction serves as an estimator of $\pi$. 
+
+This section carries out a virtual version of dart throwing on a computer. Specifically, we randomly generate dart coordinates and check if they fall in the unit circle. The Python worker code below performs this estimation operation.
+```{python, eval=FALSE}
+def worker(rg, n, n_reps, param_tuple):
+    x = 2 * rg.random((n, n_reps)) - 1
+    y = 2 * rg.random((n, n_reps)) - 1
+
+    inside = x*x + y*y <= 1
+    pi_hat = 4 * inside.mean(axis = 0)
+
+    return pi_hat
+```
+
+Running `sim_template` from the IDLE console with this worker function produces results like
+```{python, eval=FALSE}
+import numpy as np
+out = sim_template(1234, 100, 1000000, 4)
+out
+```
+
+```
+## [array([3.2 , 3.4 , 3.08, ..., 2.92, 3.12, 3.  ], shape=(250000,)),
+## array([3.24, 3.2 , 3.04, ..., 3.32, 3.12, 3.44], shape=(250000,)),
+## array([3.24, 3.12, 3.16, ..., 3.08, 3.28, 3.28], shape=(250000,)),
+## array([3.2 , 3.28, 3.36, ..., 3.08, 3.4 , 3.12], shape=(250000,))]
+```
+
+```{python, eval=FALSE}
+pi_hat = np.concatenate(out).mean()
+pi_hat
+```
+
+```
+## np.float64(3.14141632)
+```
+Here we ran `sim_template` with 4 processes and the output is a 4 component list. Each element of the list is an array of 250000 estimates of $\pi$ obtained from 100 virtual dart throws. The arrays are concatenated and the mean of all the  million estimators is the resulting approximation to $\pi$. Again, the square-root law from Chapter \@ref(ch:found) means we only achieved three decimals of accuracy with a hundred million dart throws.
+
+Some timing experiments that employed the `perf_counter` timer from the Python `time` module produced the results in Table \@ref(tab:pi-python-timing-table).
+The table gives the median execution times across 10 runs for computing $\pi$  estimates  with `sim_template` when the sample size is 100 and there are a million replications. The worker count varies from 1 to 8. The ASUS machine reaches a speedup of about 3.25 with seven or eight processes, while the iMac reaches a maximum speedup of about 2.5 with seven processes.
+
+```{r pi-python-timing-table, echo=FALSE}
+
+tab <- data.frame(
+  cores = 1:8,
+
+  imac = c(1.4515031459741300,
+1.020452541532000,
+0.7742417078698050,
+0.6676581870997330,
+0.6137531875865530,
+0.5875616458943110,
+0.5827457295963540,
+0.596751437522471),
+  imac_iqr = c(0.01149819849524650,
+0.046267843106761600,
+0.016032573068514500,
+0.013313624949660200,
+0.005216052115429190,
+0.004411781148519370,
+0.01020201004575940,
+0.0064812187920324500),
+  imac_speedup = c(1.0,
+1.4224112213930100,
+1.8747416100428000,
+2.174021339091750,
+2.3649622932010200,
+2.4703844373041700,
+2.4908001419067100,
+2.432341264229420),
+
+  asus = c(1.972219999996010,
+1.154265750083140,
+0.9027122501283880,
+0.7686915000667800,
+0.6815773999551310,
+0.6304571500513700,
+0.6074338001199070,
+0.6056052000494670),
+  asus_iqr = c(0.01059424999402840,
+0.004735675058327620,
+0.0039558501448482300,
+0.007967524696141480,
+0.017927850014530100,
+0.006779624964110550,
+0.005179924773983660,
+0.008978425059467550),
+  asus_speedup = c(1.0,
+1.708635987729820,
+2.18477150356109,
+2.5656846730121000,
+2.893611202668760,
+3.1282379775299800,
+3.246806482626910,
+3.256610081675190)
+)
+
+tab$`iMac Median (IQR)` <-
+  sprintf("%.3f (%.3f)", tab$imac, tab$imac_iqr)
+
+tab$`ASUS Median (IQR)` <-
+  sprintf("%.3f (%.3f)", tab$asus, tab$asus_iqr)
+
+tab <-
+  tab[, c(
+    "cores",
+    "iMac Median (IQR)",
+    "imac_speedup",
+    "ASUS Median (IQR)",
+    "asus_speedup"
+  )]
+
+knitr::kable(
+  tab,
+  digits = 3,
+  align = c("r", "r", "r", "r", "r"),
+  col.names = c(
+    "Cores",
+    "iMac M4 Median (IQR)",
+    "Speedup",
+    "ASUS i7 Median (IQR)",
+    "Speedup"
+  ),
+  caption =
+    paste(
+      "Median elapsed execution times (seconds) for the parallel",
+      "$\\pi$ simulation. Interquartile ranges are shown in",
+      "parentheses. Speedup is computed relative to the one-core",
+      "execution on the same machine."
+    )
+)
+```
+
+## Cauchy Data Revisited {#sec:cauchyagain}
+Let us now return to the Cauchy scale parameter model of Section \@ref(sec:cauchy). In that instance data is obtained by sampling from the Cauchy distribution with the objective being estimation of the scale parameter $\theta$. The estimator we consider is half of the sample interquartile range. The corresponding `sim_worker.py` code in this instance might look like
+```{python, python.reticulate = FALSE, eval=FALSE}
+import numpy as np
+
+def worker(rg, n, n_reps, param_tuple):
+    theta = param_tuple[0]
+
+    U = rg.random((n, n_reps))
+    # quantile transformation
+    X = theta * np.tan(np.pi * (U - 0.5))
+
+    Q = np.quantile(X, [0.25, 0.75], axis=0)
+    theta_hat = (Q[1] - Q[0]) / 2
+
+    return theta_hat
+```
+Here a trial or postulated value for the true scale parameter comes in from the `*args` argument to `sim_template` and is passed on to `worker` in `theta = param_tuple[0]`. Then, 
+```
+X = theta * np.tan(np.pi * (U - 0.5))
+```
+uses the Cauchy quantile function to transform the uniform random numbers in the `U` array into Cauchy random variates with scale parameter `theta`. That generates the data. To compute the parameter estimators we use the vectorized (sample) quantile function from the NumPy library to compute the two quartiles and take half their difference as the estimator. Note that `axis` = 0 applies the function to the columns of `X`.
+
+This choice of `sim_worker` produces results like
+```{python, eval=FALSE}
+sim_template(1234, 100, 20, 4, 5)
+```
+
+```
+## [array([5.62082898, 5.9548292 , 5.25999085, 4.61180851, 5.32471512]),
+## array([4.69824636, 5.99497178, 6.15112504, 5.02016374, 5.01611561]),
+## array([5.35159213, 6.2273778 , 4.5618758 , 5.2565794 , 5.83274694]),
+## array([4.80614598, 5.43726919, 4.91259206, 5.42029505, 5.47352615])]
+```
+The results correspond to Cauchy scale parameter estimators for 20 samples of size 100 using four processes with the true value of the scale parameter set to 5.
+
+Some timing experiments produced results like those in Table \@ref(tab:cauchy-iqr-python-timing-table) that shows the median elapsed execution time across ten runs for `sim_template` using the Cauchy interquartile range version of `sim_worker` with samples of size 100, 1,000,000 replications and anywhere from 1 to 8 cores on our 8-core iMac and 20-core Windows ASUS laptop machines. The best speed-up, ratio of serial time to parallel time, is 3.78 for the iMac using 7 or 8 processes and 4.74 for the ASUS using 8. 
+
+
+```{r cauchy-iqr-python-timing-table, echo=FALSE}
+
+tab <- data.frame(
+  cores = 1:8,
+
+  imac = c(3.4884204999543700,
+2.100753479055130,
+1.5346000835998000,
+1.222445853985850,
+1.0428285835078000,
+0.9495703539578240,
+0.9238964164396750,
+0.9239018961088730),
+  imac_iqr = c(0.021346083492972000,
+0.03786777058849110,
+0.01627797877881680,
+0.008030166558455680,
+0.0047583959531039,
+0.013207343698013600,
+0.013975281559396500,
+0.013594645541161300),
+  imac_speedup = c(1.0,
+1.6605568119889000,
+2.273178880435990,
+2.853640092589950,
+3.345152362644540,
+3.6736830350848500,
+3.775770138169110,
+3.775747744047590),
+
+  asus = c(3.235605249996300,
+1.746784400078470,
+1.2989997999975500,
+1.0373638999881200,
+0.8891834999667480,
+0.7810399999143560,
+0.7139165999833490,
+0.6829316999064760),
+  asus_iqr = c(0.01593190000858160,
+0.03015734994551170,
+0.0032545499852858500,
+0.01174502493813630,
+0.013518149848096100,
+0.010290274920407700,
+0.0244505750015378,
+0.007301750127226110),
+  asus_speedup = c(1.0,
+1.8523208988189700,
+2.4908435320793800,
+3.1190648238610800,
+3.6388498550831100,
+4.142688275057740,
+4.532189404297030,
+4.7378167545003400)
+)
+
+tab$`iMac Median (IQR)` <-
+  sprintf("%.3f (%.3f)", tab$imac, tab$imac_iqr)
+
+tab$`ASUS Median (IQR)` <-
+  sprintf("%.3f (%.3f)", tab$asus, tab$asus_iqr)
+
+tab <-
+  tab[, c(
+    "cores",
+    "iMac Median (IQR)",
+    "imac_speedup",
+    "ASUS Median (IQR)",
+    "asus_speedup"
+  )]
+
+col.names = c(
+  "Cores",
+  "iMac M4 Median (IQR)",
+  "Speedup",
+  "ASUS i7 Median (IQR)",
+  "Speedup"
+)
+knitr::kable(
+  tab,
+  digits = 3,
+  align = c("r", "r", "r", "r", "r"),
+  col.names = c(
+    "Cores",
+    "iMac Median (IQR)",
+    "Speedup",
+    "ASUS Median (IQR)",
+    "Speedup"
+  ),
+  caption =
+    paste(
+      "Median elapsed execution times (seconds) for the parallel",
+      "Cauchy simulation. Interquartile ranges are shown in",
+      "parentheses. Speedup is computed relative to the one-core",
+      "execution on the same machine."
+    )
+)
+```
+
+## Program Details
+Let us now describe how `sim_template` works. The program begins by bringing in the code for constructing data and computing estimators that resides in the file `sim_worker.py`. From the `numpy.random` module the default random number generator is then imported. NumPy's default generator uses a PCG64 bit generator: c.f. Appendix \@ref(app:pcg).
+
+We want different processors to have their own random number generators that produce number streams that behave as independent sequences with no detectable correlation or overlap. The recommended approach for accomplishing this is to use the `SeedSequence` method, from the `numpy.random` module. `SeedSequence` plays the same role in the Python version of `sim_template` as that of `generateSeedVectors` in its R implementation. It uses hashing techniques to transform user-provided seeds into high-quality initial states for BitGenerators, the low level objects NumPy uses to produce raw random bits.
+
+The `n_reps` samples must be allocated to the workers appropriately. In general, `n_reps` is not a multiple of `n_cores`, and there will be additional samples that must be treated by some of the processes. The next step is to load balance and portion out the additional samples to the first few workers. A list `set_up` of `n_cores` lists is then populated with a random number generator for each process, the sample size, the number of replications to be treated by each worker and the elements of the tuple `args` argument.
+
+Finally, before going parallel, a pool of `n_cores` worker processes is created and `starmap` from the `multiprocessing` module is used to apply the `worker` function from `sim_worker.py` to `set_up`. This has the effect that each process in the pool will receive one of the sublists from `set_up` and that list's content will be used as the arguments for `sim_worker.`
+
+Because Python starts worker processes differently across operating systems, executable code that calls `sim_template` should be protected by an `if __name__ == "__main__":` guard: e.g., 
+```
+from sim_template import sim_template
+
+if __name__ == "__main__":
+    result = sim_template(1234, 100, 1000000, 4)
+```
+On systems that use the spawn method, each worker imports the main module when it starts. Without the guard, the imported module may call sim_template again, recursively creating new process pools. The guard ensures that the simulation is started only by the original Python process.
+
+## The GIL and Multiprocessing
+
+One aspect of Python that is relevant for parallel computation is the presence of the Global Interpreter Lock (GIL). In a conventional GIL-enabled CPython build, only one thread at a time can execute Python bytecode. Compiled extensions such as NumPy may release the GIL while performing computations outside the interpreter. In other words, on most machines, multiple threads do not run Python code simultaneously.
+
+The primary reason for the GIL is to simplify memory management. It accomplishes that by only allowing one thread to execute at any one moment. Multiple threads simply take turns executing, rather than running concurrently on different cores.
+
+For this reason, we have avoided threads and instead relied on the multiprocessing module. This approach creates separate processes (rather than threads) each of which has its own Python interpreter and GIL thereby allowing computations to proceed in parallel. The `Pool` object used in `sim_template.py` manages these worker processes, distributes the simulation tasks, and controls the pool’s lifetime. When execution leaves the `with` block, Python shuts down the worker processes and releases their associated resources.
+
+## Chapter Summary
+In this chapter we developed a Python program  `sim_template.py` for running parallel simulation experiments. We illustrated its use by estimating $\pi$ and computing interquartile range estimators of a Cauchy scale parameter. The speed-up from using multiple processes was notable. 
+
+The basic Python template can be used directly for a wide variety of simulation problems requiring only the choice of a suitable worker function. In Chapter \@ref(ch:pandemic) we show how it can be adapted for problems that require node-to-node communication. 
+
+The next chapter returns us to R. The point and interval estimation of a regression change point is investigated which provides a case study of how to use the R `sim_template` for a problem of research substance.  

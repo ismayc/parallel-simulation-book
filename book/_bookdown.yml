@@ -1,0 +1,26 @@
+book_filename: "prng"
+output_dir: "_book"
+delete_merged_file: true
+
+rmd_files:
+  - index.Rmd
+  - 00-preface.Rmd
+  - 01-introduction.Rmd
+  - 02-foundations.Rmd
+  - 03-R.Rmd
+  - 04-python.Rmd
+  - 05-case-r.Rmd
+  - 06-case-epidemic.Rmd
+  - 07-practical.Rmd
+  - 08-beyond.Rmd
+  - 09-conclusion.Rmd
+  - 10-appendix-run.Rmd
+  - 11-appendix-alt.Rmd
+  - 12-appendix-pcg64.Rmd
+  - 99-references.Rmd
+
+output:
+  bookdown::pdf_book:
+    highlight: tango
+    includes:
+      in_header: preamble.tex

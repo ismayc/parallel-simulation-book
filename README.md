@@ -96,6 +96,12 @@ requirements.txt          installs the required Python packages
 The GPU example from Chapter 8 (`cauchy_gpu_worker.py`,
 `timed_cauchy_driver.py`) will be added here as well.
 
+The `book/` directory holds the bookdown source for the web version of the
+book; pushes touching it trigger the GitHub Actions workflow in
+`.github/workflows/build-book.yml`, which renders the HTML and deploys it to
+Netlify (when the `NETLIFY_AUTH_TOKEN` / `NETLIFY_SITE_ID` repository secrets
+are configured).
+
 ## Reproducibility notes
 
 - Every example seeds its generators explicitly, so results are reproducible

@@ -7,3 +7,7 @@ venv/
 .Rproj.user/
 .DS_Store
 epidemic_plot.png
+book/_book/
+book/_bookdown_files/
+book/*.rds
+book/*.log
