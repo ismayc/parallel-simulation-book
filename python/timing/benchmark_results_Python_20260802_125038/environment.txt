@@ -1,0 +1,10 @@
+Platform: macOS-26.5.2-arm64-arm-64bit-Mach-O
+Processor: arm
+Machine: arm64
+Python: 3.13.3
+NumPy: 2.2.5
+Sample size: 100
+Replications per run: 1000000
+Cauchy scale parameter: 5.0
+Timed runs per core count: 10
+Warm-up runs per core count: 1

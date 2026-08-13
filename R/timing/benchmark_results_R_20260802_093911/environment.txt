@@ -1,0 +1,11 @@
+Platform: aarch64-apple-darwin20
+Operating system: Darwin 25.5.0
+Machine: arm64
+R: R version 4.5.3 (2026-03-11)
+dqrng: 0.4.1
+matrixStats: 1.5.0
+Sample size: 100
+Replications per run: 1e+06
+Cauchy scale parameter: 5
+Timed runs per core count: 10
+Warm-up runs per core count: 1

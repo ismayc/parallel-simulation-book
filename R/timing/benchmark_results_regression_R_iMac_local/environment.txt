@@ -1,0 +1,18 @@
+Platform: aarch64-apple-darwin20
+Operating system: Darwin 25.5.0
+Machine: arm64
+Computer name: iMac.local
+R: R version 4.5.3 (2026-03-11)
+dqrng: 0.4.1
+Diagnostic mode: FALSE
+ASUS resume mode: FALSE
+Seed: 1234
+Sample size: 200
+Simulation replications: 500
+Change point: 0.5
+Error standard deviation: 0.25
+Left slope: 1
+Right slope: 1.5
+Bootstrap replications: 500
+Timed runs per process count: 10
+Warm-up runs per process count: 1

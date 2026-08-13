@@ -1,0 +1,9 @@
+# Python packages for "Parallel Simulation Experiments on a Personal Computer"
+# Install once from the repository root:
+#   python3 -m pip install -r requirements.txt
+numpy
+matplotlib
+
+# Optional, only for the GPU example in Chapter 8 (requires an NVIDIA GPU
+# with CUDA 13; see the chapter for full setup instructions):
+# cupy-cuda13x[ctk]
