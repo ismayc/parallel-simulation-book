@@ -32,6 +32,10 @@ jobs:
             any::dqrng
             any::matrixStats
             any::bench
+            any::latex2exp
+            any::lattice
+            any::parallelly
+            any::purrr
             any::downlit
             any::xml2
           working-directory: book
