@@ -36,11 +36,5 @@ jobs:
             any::dqrng
             any::matrixStats
             any::bench
-      # KNOWN FAILURES (see review/PUNCHLIST_2026-08-09.md in the project):
-      # the Ch 5 SSE pair and the Ch 3 pi mean printed in the book are stale.
-      # continue-on-error keeps deploys unblocked until RE resolves them;
-      # remove it once the printed values are corrected so regressions fail
-      # the build.
       - name: Re-execute the book's R claims
-        continue-on-error: true
         run: Rscript verify/verify.R

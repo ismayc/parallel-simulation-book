@@ -142,7 +142,7 @@ SSE(.5, t, y)
 ```
 
 ```
-## [1] 13.41574
+## [1] 12.7775
 ```
 
 ```{r, eval=FALSE}
@@ -150,9 +150,9 @@ SSE( 0.5008354, t, y)
 ```
 
 ```
-## [1] 13.23453
+## [1] 12.7775
 ```
-So, this mysterious value  0.5008354 for `theta` actually provides a better fit than the true value of the slope change point parameter. In fact, if we were to search over all of the unit interval we would find that this choice for the break point provides the global minimum of the residual sum-of-squares and that is how we plan to find our estimator $\hat\theta$ of $\theta$ in general.
+So, this mysterious value 0.5008354 for `theta` fits the data exactly as well as the true value of the change point parameter. That is no accident: none of the observed `t` values fall between .5 and 0.5008354, so the two choices produce the same design matrix and hence the same least-squares fit. In fact, if we were to search over all of the unit interval we would find that no break point does better. The value 0.5008354 attains the global minimum of the residual sum-of-squares and that is how we plan to find our estimator $\hat\theta$ of $\theta$ in general.
 
 ```{r sse, fig.cap="Residual Sum of Squares", eval=TRUE, echo = FALSE}
 # assumes SSE() already defined as a function

@@ -42,10 +42,10 @@ dev.off()
 check("Ch5 coefficients + sig_hat (p. 44)",
       round(unname(with(env, c(reg_fit$coefficients, sig_hat))), 7),
       c(1.1406857, 1.5239528, 0.2527598))
-check("Ch5 SSE(.5, t, y) = 13.41574",
-      round(with(env, SSE(.5, t, y)), 5), 13.41574)
-check("Ch5 SSE(0.5008354, t, y) = 13.23453",
-      round(with(env, SSE(0.5008354, t, y)), 5), 13.23453)
+check("Ch5 SSE(.5, t, y) = 12.7775",
+      round(with(env, SSE(.5, t, y)), 5), 12.7775)
+check("Ch5 SSE(0.5008354, t, y) = 12.7775 (same fit)",
+      round(with(env, SSE(0.5008354, t, y)), 5), 12.7775)
 check("Ch5 optim theta_hat = 0.5008354",
       round(env$theta_hat, 7), 0.5008354)
 
@@ -71,7 +71,7 @@ run_sim <- function(worker_file, ...) {
 
 pi_out <- run_sim("R/pi_worker.R", 1234, 100, 1000000, 4)
 check("Ch3 pi: mean(unlist(sim_template(1234,100,1e6,4)))",
-      round(mean(unlist(pi_out)), 6), 3.141386)
+      round(mean(unlist(pi_out)), 6), 3.141554)
 
 cauchy <- run_sim("R/IQR_worker.R", 1234, 100, 20, 4, 5)
 check("Ch3 Cauchy sim_template(1234,100,20,4,5)",

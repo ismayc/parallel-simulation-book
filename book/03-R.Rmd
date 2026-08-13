@@ -211,10 +211,10 @@ mean(unlist(sim_template(1234, 100, 1000000, 4)))
 ```
 
 ```
-## [1] 3.141386
+## [1] 3.141554
 ```
 This averages one million replications, each a collection of 100 virtual dartboard experiments, run across
-four cores. The square-root law from Chapter \@ref(ch-found) is at work here in that a hundred million dart throws bought us only three decimals of accuracy.
+four cores. The square-root law from Chapter \@ref(ch-found) is at work here in that a hundred million dart throws bought us only about four decimals of accuracy.
 
 Some timing experiments (using R's bench library) produced results like those in Table \@ref(tab:pi-R-timing-table). What is being shown there is the median execution time, across ten consecutive runs, for  `sim_template` with the $\pi$ estimation worker when the sample size is 100, the number of replications is 1,000,000 and anywhere from 1 to 8 processors are employed for the computation. Two machines were used for comparison: an 8 core iMac and a 20 core ASUS laptop. The iMac has 4 performance and 4 efficiency cores while the ASUS has 8 performance and 12 efficiency cores. 
 
