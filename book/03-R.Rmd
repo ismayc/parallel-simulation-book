@@ -98,7 +98,7 @@ worker <- function(n, set_up, ...){
   # array of uniforms
   U <- matrix(dqrunif(n * n_reps), nrow = n, ncol = n_reps)
   
-  result <- apply(U, MARGIN = 2, FUN = function(U) {
+  result <- apply(U, MARGIN = 2, FUN = function(u) {
       YOUR CODE GOES HERE
     })
   result
@@ -352,7 +352,7 @@ You might think of `theta` as a trial scale parameter value. Then, the quantile 
 
 Now there are several options and, if we follow the `sim_worker` formula, we would proceed to
 ```
-Q <- apply(X, margin = 2, FUN = quantile, prob = c(.75, .25))
+Q <- apply(X, MARGIN = 2, FUN = quantile, prob = c(.75, .25))
 theta_hat <- .5*(Q[1,] - Q[2,])
 ```
 which computes the first and third sample quartiles of the columns of the `X` array and then takes their difference to get the column-wise interquartile ranges. This is perfectly satisfactory and a solution using `apply` that works quite generally. But, it is slow relative to another option that exists in this case.  
