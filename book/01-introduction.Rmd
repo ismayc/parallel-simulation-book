@@ -1,4 +1,4 @@
-# Introduction: Why Parallel Simulation? {#ch:intro}
+# Introduction: Why Parallel Simulation? {#ch-intro}
 
 This little book was written to solve a little problem. A scientist has data or is about to collect some. From it they compute a single number. Namely, an estimate of something they care about: the average effect of a drug, the size of a population, or the risk in a portfolio. The number itself is easy. The hard question is, How trustworthy is it? How much would it change if the experiment were repeated? Is it close to the truth? Answering such questions almost always takes a simulation experiment: generate data from a known model, and watch how that estimator behaves. For example:
 

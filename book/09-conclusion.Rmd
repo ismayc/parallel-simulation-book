@@ -1,24 +1,24 @@
-# Conclusion {#ch:conc}
+# Conclusion {#ch-conc}
 
-We hope that we've equipped you with a set of plug-and-play "formulas" for running large-scale simulation studies right on your laptop or desktop. In Chapter \@ref(ch:intro), we laid out the book's motivation: scientists often need to understand how an estimator behaves under repeated sampling; but, evaluation of an estimator's performance across thousands of simulated datasets can take hours or days if run serially. By harnessing the multiple cores built into every modern machine, you can slash runtimes nearly in half, a third, or even more, without learning cluster software or low-level languages.
+We hope that we've equipped you with a set of plug-and-play "formulas" for running large-scale simulation studies right on your laptop or desktop. In Chapter \@ref(ch-intro), we laid out the book's motivation: scientists often need to understand how an estimator behaves under repeated sampling; but, evaluation of an estimator's performance across thousands of simulated datasets can take hours or days if run serially. By harnessing the multiple cores built into every modern machine, you can slash runtimes nearly in half, a third, or even more, without learning cluster software or low-level languages.
 
-Chapter \@ref(ch:found) laid the shared architecture that underlies the developments in this book. It described computer simulation and the properties of (pseudo)random number generators and detailed why seeding makes simulations reproducible. It was there that you were introduced to the quantile
+Chapter \@ref(ch-found) laid the shared architecture that underlies the developments in this book. It described computer simulation and the properties of (pseudo)random number generators and detailed why seeding makes simulations reproducible. It was there that you were introduced to the quantile
 function transformation which lets a single uniform random number generator produce samples from any specified distribution. This is where we also showed why naively reusing seeds across processes is unsafe: the reason we adopted
 the random number generator PCG64 throughout.
 
-In Chapter \@ref(ch:R) you met `sim_template.R`, an R function that creates a local parallel cluster, carefully seeds independent random number streams, and dispatches chunks of simulation work via `parLapply`. You saw how to balance loads, pass model parameters through to workers and plug in your own `sim_worker.R` script to generate data and compute estimators.
+In Chapter \@ref(ch-R) you met `sim_template.R`, an R function that creates a local parallel cluster, carefully seeds independent random number streams, and dispatches chunks of simulation work via `parLapply`. You saw how to balance loads, pass model parameters through to workers and plug in your own `sim_worker.R` script to generate data and compute estimators.
 
-Chapter \@ref(ch:python) recast the ideas from Chapter \@ref(ch:R) in a Python script `sim_template.py` based on NumPy's default random number generator that defaults to the PCG64 generator. We used   `multiprocessing.Pool` to create a pool of workers and `starmap` to distribute work across the pool. You learned to spawn independent generators  and build your own worker code. 
+Chapter \@ref(ch-python) recast the ideas from Chapter \@ref(ch-R) in a Python script `sim_template.py` based on NumPy's default random number generator that defaults to the PCG64 generator. We used   `multiprocessing.Pool` to create a pool of workers and `starmap` to distribute work across the pool. You learned to spawn independent generators  and build your own worker code. 
 
-A segmented regression example in Chapter \@ref(ch:csR) demonstrated the application of `sim_template.R` to a complicated exploratory simulation study that required the use of optimization methods and bootstrapping. Timing studies showed going parallel led to substantial speed-up.
+A segmented regression example in Chapter \@ref(ch-csR) demonstrated the application of `sim_template.R` to a complicated exploratory simulation study that required the use of optimization methods and bootstrapping. Timing studies showed going parallel led to substantial speed-up.
 
-In Chapter \@ref(ch:pandemic) we took `sim_template.py` a step further by altering it to accommodate a full SIRD epidemic model. You saw how to pass multiple epidemiological parameters to worker processes, simulate infections, recoveries, and deaths over many days and then compare outcomes to understand the impact of various choices for the model parameters. We then introduced **inter-process communication**—using `multiprocessing.Manager` and `Barrier` to avoid race conditions—and demonstrated how to migrate individuals between cores via shared memory.
+In Chapter \@ref(ch-pandemic) we took `sim_template.py` a step further by altering it to accommodate a full SIRD epidemic model. You saw how to pass multiple epidemiological parameters to worker processes, simulate infections, recoveries, and deaths over many days and then compare outcomes to understand the impact of various choices for the model parameters. We then introduced **inter-process communication**—using `multiprocessing.Manager` and `Barrier` to avoid race conditions—and demonstrated how to migrate individuals between cores via shared memory.
 
-Chapter \@ref(ch:practical) stepped back to the operational realities. How do you count the cores you
+Chapter \@ref(ch-practical) stepped back to the operational realities. How do you count the cores you
 actually have? When does memory, rather than CPU, become the bottleneck? How
 do you spot and stop runaway worker processes, and benchmark parallel code so a
 reported speed-up means something?
-Chapter \@ref(ch:beyond) looked past your standard machine. When has a problem outgrown your personal
+Chapter \@ref(ch-beyond) looked past your standard machine. When has a problem outgrown your personal
 computer? And what do the next steps, GPUs, cloud instances, or a cluster, buy
 you and cost you?
 
@@ -55,7 +55,7 @@ it is worth being specific about why.
 Consider the three things this book spent the most effort on. The first is random
 number stream independence. Ask an assistant for parallel simulation code and it
 will very often just set a different seed on each core, which is precisely the mistake
-Chapter \@ref(ch:found) warned about: assigning arbitrary seeds does not by itself guarantee independent or well-separated streams and the resulting correlation is invisible in the output. The second is the unglamorous edge cases:
+Chapter \@ref(ch-found) warned about: assigning arbitrary seeds does not by itself guarantee independent or well-separated streams and the resulting correlation is invisible in the output. The second is the unglamorous edge cases:
 the leftover replications when the work does not divide evenly, the last chunk, an
 empty result, reproducibility that has to survive being run on a different machine.
 These are skipped far more often than they are handled, because they do not show up

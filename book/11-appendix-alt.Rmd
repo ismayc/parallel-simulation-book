@@ -1,4 +1,4 @@
-# Random Number Generators {#app:rng}
+# Random Number Generators {#app-rng}
 The purpose of this appendix is to give a brief overview of random number generation. Random number generators are a vital tool for cryptography, statistical sampling, video gaming, gambling and lotteries. Our application of interest is the production of artificial data for simulation experiments. Both @gentle and @eandk can be consulted for more thorough treatments of that topic.
 
 The discussion in this and the subsequent appendix requires a little background. First, there is the concept of a bit. Specifically, every nonnegative integer, $x$, has a binary representation as a sum of powers of 2. This looks like

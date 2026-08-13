@@ -1,5 +1,5 @@
 
-# Practical Considerations {#ch:practical}
+# Practical Considerations {#ch-practical}
 
 The earlier chapters gave you a working formula. You write a worker function, hand it
 to `sim_template`, pick a number of cores, and collect the results. For a great deal of
@@ -56,15 +56,15 @@ four-core chip reports eight. Hyperthreads share the underlying arithmetic hardw
 for the compute-bound numerical work in this book they deliver far less than what would be obtained from the addition of another physical core. Counting them as cores and setting `n_cores` to the reported number that includes hyperthreads is a
 common way to be disappointed.
 
-The second reason is the one introduced back in Chapter \@ref(ch:intro): modern machines
+The second reason is the one introduced back in Chapter \@ref(ch-intro): modern machines
 mix performance and efficiency cores. The two iMac and ASUS machines used for timing in
-Chapters \@ref(ch:R) and \@ref(ch:python) make the point. The iMac is an eight-core Apple
+Chapters \@ref(ch-R) and \@ref(ch-python) make the point. The iMac is an eight-core Apple
 M4 with four performance and four efficiency cores; the ASUS is a twenty-core Windows
 laptop with eight performance and twelve efficiency cores. Efficiency cores exist to save
 power on light tasks, not to crunch numbers, and `detectCores` cheerfully counts them
 alongside the rest. 
 
-There is also a subtler point that Chapter \@ref(ch:intro) raised that bears repeating
+There is also a subtler point that Chapter \@ref(ch-intro) raised that bears repeating
 here, because it changes how you read every one of these numbers. When you call
 `makeCluster(n_cores)` in R or open a `Pool(n_cores)` in Python, you are not seizing
 hardware cores directly. You are asking the operating system to start `n_cores` worker
@@ -99,7 +99,7 @@ gets its own copy. If your simulation reads a one-gigabyte dataset and you run i
 workers, you can be holding eight gigabytes of it in RAM at once, plus the original, plus
 the operating system's own needs. The arithmetic is unforgiving, and it is easy to walk
 into. A reviewer of an early draft of this book raised exactly this case: a residual
-bootstrap, of the kind we built in Chapter \@ref(ch:csR), runs not on a teaching dataset but
+bootstrap, of the kind we built in Chapter \@ref(ch-csR), runs not on a teaching dataset but
 on a ten-gigabyte production one. Two or three workers and you are out of memory before the
 processors have broken a sweat.
 
@@ -133,7 +133,7 @@ the cost, is portability: forking is not available on Windows and interacts badl
 multithreaded libraries, so it is a deliberate choice for a specific machine rather than a
 default to reach for blindly. When even forking is not enough, the honest conclusion is that
 the data has outgrown the laptop, which is the memory-bound signal that Chapter
-\@ref(ch:beyond) addresses under when to move beyond a personal machine.
+\@ref(ch-beyond) addresses under when to move beyond a personal machine.
 
 
 ## When Things Go Wrong: Debugging Parallel Code {#sec:debug}
@@ -177,7 +177,7 @@ on.exit(stopCluster(cl))   # runs even if the body errors out
 # ... do the parallel work ...
 ```
 
-The `sim_template` listings in Chapters \@ref(ch:R) and \@ref(ch:python) shut their clusters
+The `sim_template` listings in Chapters \@ref(ch-R) and \@ref(ch-python) shut their clusters
 and pools down for exactly this reason; Python's `with Pool(...) as pool:` form is the same
 idea, guaranteeing the pool is closed when the block exits no matter how that happens. When an orphan
 does still manage to get loose, you find it with the same system monitor from the previous section.
@@ -286,13 +286,13 @@ produce it again.
 
 When `sim_template` divides `n_reps` replications across `n_cores` workers, it splits them as
 evenly as the arithmetic allows, giving each core a base share and parceling out any remainder
-one at a time, as the program-details sections of Chapters \@ref(ch:R) and \@ref(ch:python)
+one at a time, as the program-details sections of Chapters \@ref(ch-R) and \@ref(ch-python)
 described. If every replication took the same time, that would be the end of the matter and
 all cores would finish together. Real work is rarely so tidy, and the gap between an even
 division of *tasks* and an even division of *time* is what load balancing is about.
 
 Two things spoil the tidy picture. The first is that the replications themselves may not be
-equal. In the segmented-regression study of Chapter \@ref(ch:csR), each replication runs a
+equal. In the segmented-regression study of Chapter \@ref(ch-csR), each replication runs a
 random search and an optimization whose running time depends on the data it happens to draw;
 some replications converge quickly and others grind. Hand a process  a job that happens to
 contain several slow tasks and it will still be working long after its neighbors have gone idle,
@@ -320,7 +320,7 @@ to make the chunks smaller and let the fast cores help with the slow work.
 Every chapter of this book has handed `sim_template` a seed, and it is worth ending the
 practical material by being precise about what that seed does and does not buy you. Because
 reproducibility is the entire scientific justification for the care we have taken with random
-numbers. The promise from Chapter \@ref(ch:found) is real: the same seed drives the same
+numbers. The promise from Chapter \@ref(ch-found) is real: the same seed drives the same
 deterministic stream out of the generator, so a simulation run with a fixed seed gives
 bit-for-bit identical results every time it is run. That is what makes a simulated result a
 result at all, something a colleague can check rather than take on faith, and it is the reason
@@ -328,7 +328,7 @@ the seed is the first argument to every template in the book rather than an afte
 
 There is one wrinkle that parallelism introduces and that you should know about before it
 surprises you. Because `sim_template` builds a separate, independent random-number stream for
-each process, as Chapter \@ref(ch:found) and the program details of Chapter \@ref(ch:R) lay out,
+each process, as Chapter \@ref(ch-found) and the program details of Chapter \@ref(ch-R) lay out,
 the exact set of random draws depends on how many cores the work was split across. Run the same
 study with the same seed on four processes and then on eight, and you will get answers that are each
 perfectly reproducible but not identical to each other, because the second run divided the
@@ -370,5 +370,5 @@ parallel run reproduces exactly only when the core count is recorded alongside t
 
 These are the habits that separate code that worked once from code you can stand behind. With
 them in place, the natural next question is what to do when even a well-tuned laptop is no longer
-enough. That is where Chapter \@ref(ch:beyond) turns next, to the cloud, the cluster, and the
+enough. That is where Chapter \@ref(ch-beyond) turns next, to the cloud, the cluster, and the
 GPU.

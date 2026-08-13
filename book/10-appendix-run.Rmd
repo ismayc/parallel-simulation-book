@@ -1,6 +1,6 @@
 # (APPENDIX) Appendices {-}
 
-# Running the Code {#app:run}
+# Running the Code {#app-run}
 
 ## Interactive Execution 
 
@@ -52,7 +52,7 @@ For the purist we should observe that there is one "IDE" that everyone likely ha
 
 ## Plotting Epidemic Trajectories
 
-It's hard to appreciate the material in Chapter \@ref(ch:pandemic) without pictures. The numbers in the output from `epidemic_driver` are overwhelming unless they are summarized in some way and it's hard to beat a picture when it comes to that. The code below will take the output from `epidemic_driver`, the number of the processes/towns and an optional file name as input and create a plot of the data with a specified name (i.e., `f_name`). 
+It's hard to appreciate the material in Chapter \@ref(ch-pandemic) without pictures. The numbers in the output from `epidemic_driver` are overwhelming unless they are summarized in some way and it's hard to beat a picture when it comes to that. The code below will take the output from `epidemic_driver`, the number of the processes/towns and an optional file name as input and create a plot of the data with a specified name (i.e., `f_name`). 
 
 ```{python, eval = FALSE}
 from epidemic_driver import epidemic_driver
@@ -110,7 +110,7 @@ Running the code from the terminal goes something like this. First, enter this o
 ```
 Wait a few seconds and your plot will appear. If you have furnished a file name to `plot_epidemic` a hard copy of the figure will appear in the shell's working directory. In this case it is a file named `epidemic_plot.png`. That is what is shown in Figure \@ref(fig:epidemic-example).
 
-As noted in Chapter \@ref(ch:python) any Python script that creates a Pool, Manager, or other multiprocessing object should protect executable code with an if __name__ == "__main__": block. This is particularly important on macOS and Windows, where child processes are started using the spawn method. Running this code directly from the terminal without the guard will create a chain of spawned processes, hang up and never finish. 
+As noted in Chapter \@ref(ch-python) any Python script that creates a Pool, Manager, or other multiprocessing object should protect executable code with an if __name__ == "__main__": block. This is particularly important on macOS and Windows, where child processes are started using the spawn method. Running this code directly from the terminal without the guard will create a chain of spawned processes, hang up and never finish. 
 ```{r epidemic-example, echo=FALSE, fig.cap="Epidemic trajectories", out.width="80%", out.height = "50%", fig.align="center", fig.show='hold'}
 knitr::include_graphics(
   "epidemic_plot.png"

@@ -35,12 +35,13 @@ jobs:
             any::parallelly
             any::purrr
             any::reticulate
+            any::bslib
             any::downlit
             any::xml2
           working-directory: book
 
       - name: Render book (gitbook HTML)
-        run: Rscript -e 'bookdown::render_book("index.Rmd", "bookdown::gitbook")'
+        run: Rscript -e 'bookdown::render_book("index.Rmd", "bookdown::bs4_book")'
         working-directory: book
 
       - name: Upload built site as artifact

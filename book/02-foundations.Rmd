@@ -1,5 +1,5 @@
-# Random Numbers and Simulation {#ch:found}
-Chapter \@ref(ch:intro) framed the goal. We need to investigate the properties of a statistical measure under repeated sampling. In practice that means running repeated experiments in a
+# Random Numbers and Simulation {#ch-found}
+Chapter \@ref(ch-intro) framed the goal. We need to investigate the properties of a statistical measure under repeated sampling. In practice that means running repeated experiments in a
 controlled environment. The modern venue for such a study is simulation on a computer: the data scientist's laboratory.
 
 ## What is a Simulation?
@@ -33,7 +33,7 @@ how much would the answer change for a new data set? If the statistical procedur
 produces a confidence interval or test statistic, you count how often that interval contains the true value or the test rejects the null model when it is false. Bias is being off-target on average; variability is the scatter of the generated numbers; coverage is how often your stated (confidence) net actually
 catches the numerical "fish"; power is the proportion of times your test rejects a false model.
 
-The driving force behind any computer simulation experiment is its random number generator that produces the data. This suggests we should explore that subject before going further. Appendix \@ref(app:rng) and \@ref(app:pcg) provide some directed discussion of the topic. The next section gives
+The driving force behind any computer simulation experiment is its random number generator that produces the data. This suggests we should explore that subject before going further. Appendix \@ref(app-rng) and \@ref(app-pcg) provide some directed discussion of the topic. The next section gives
 a high level discussion of random number generation that will set the stage for the work that follows.
 
 ## What is a Random Number Generator? {#sec:rangen}
@@ -65,12 +65,12 @@ Return the transformed values as a sample from the target distribution
 
 \end{algobox}
 
-We will have occasion to use this algorithm in Chapters \@ref(ch:R) and \@ref(ch:python).  
+We will have occasion to use this algorithm in Chapters \@ref(ch-R) and \@ref(ch-python).  
 
 ## Accessible Warm-Up Examples
 
 Three small problems place the idea of simulation experiments in familiar settings. The
-first of them, estimating $\pi$, comes back later as real, parallelized code in Chapters \@ref(ch:R) and \@ref(ch:python).
+first of them, estimating $\pi$, comes back later as real, parallelized code in Chapters \@ref(ch-R) and \@ref(ch-python).
 The birthday and power problems stay here as warm-ups.
 
 __Estimating pi by throwing darts.__ Picture a square dartboard two units on a side,
@@ -330,8 +330,8 @@ presence of the extra workers buys you confidence you have not actually earned.
 Throughout this book we use the PCG64 generator developed by @oneill. It produces
 a very large number of independent streams that parallel code can access easily,
 and it passes the modern statistical-test batteries. It is available in R through the
-`dqrng` package, and it is Python's default generator. Appendix \@ref(app:pcg) covers how PCG64
-works internally. Appendix \@ref(app:rng) sketches alternatives for readers who want to compare PCG64 with other viable parallel options like
+`dqrng` package, and it is Python's default generator. Appendix \@ref(app-pcg) covers how PCG64
+works internally. Appendix \@ref(app-rng) sketches alternatives for readers who want to compare PCG64 with other viable parallel options like
 MRG32k3a, Threefry and Philox.
 
 The third step is load balancing:
@@ -354,8 +354,8 @@ barely change from one problem to the next, they can be written once, as a reusa
 template, leaving you to supply only the step that is problem specific. That template is our somewhat generic program `sim_template` presented in subsequent chapters. Its call
 will take the seed, the per-replication sample sizes (`n`), the number of replications (`n_reps`), the
 number of workers (`n_cores`), and any model parameters, which is simply the pseudo-code recipe
-given a function signature. Chapters \@ref(ch:R) and \@ref(ch:python)
-build it in R and Python, and Chapters \@ref(ch:csR) and \@ref(ch:pandemic) show
+given a function signature. Chapters \@ref(ch-R) and \@ref(ch-python)
+build it in R and Python, and Chapters \@ref(ch-csR) and \@ref(ch-pandemic) show
 it carrying real research problems with only the worker being swapped out.
 
 
@@ -364,7 +364,7 @@ it carrying real research problems with only the worker being swapped out.
 Everything in this chapter relies on a fundamental premise: the "uniform random numbers"
 we draw actually behave randomly. That need not be true and the failure to satisfy
 that condition can be hard to diagnose. An illustration of how it can go wrong is provided by the
-tale of the generator RANDU discussed in more detail in Appendix \@ref(app:rng).
+tale of the generator RANDU discussed in more detail in Appendix \@ref(app-rng).
 It shipped on widely used mainframes through the 1960s and 1970s. RANDU's parameters produce streams
 satisfying an exact linear relationship between consecutive triples having the consequence that every
 single point lies on one of just fifteen parallel planes, a stack of thin sheets
@@ -392,6 +392,6 @@ In this chapter we gave a big picture discussion of generating random number str
 
 The fundamental quantile transformation was explained in Section \@ref(sec:rangen). This tool allows us to simulate from any probability distribution if we have a uniform random number generator.   
 
-Several examples of simulation experiments were described that all follow a similar pattern. This feature makes them amenable to treatment from the template perspective of Chapters \@ref(ch:R) and \@ref(ch:python). 
+Several examples of simulation experiments were described that all follow a similar pattern. This feature makes them amenable to treatment from the template perspective of Chapters \@ref(ch-R) and \@ref(ch-python). 
 
 In the next chapter we get specific and turn to running simulations in parallel in R. Let us begin.

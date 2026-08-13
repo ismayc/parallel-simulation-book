@@ -14,24 +14,7 @@ bookdown::pdf_book:
   toc_appendix: true
   quote_footer: ["\\VA{", "}{}"]
   highlight_bw: true
-bookdown::gitbook:
-
-  number_sections: true # Ensure this is true
-
-  split_bib: false
+bookdown::bs4_book:
   css: style.css
-  split_by: "rmd"
-  config:
-    toc:
-      collapse: section
-      scroll_highlight: true
-      before: |
-        <li><a href="./"></a></li>
-      after: |
-        <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
-    # edit:
-    #   link: https://github.com/ismayc/rbasics-book/edit/master/%s
-#bookdown::epub_book: default
-#bookdown::word_document2: default
-header-includes:
-  - \usepackage{float}
+  theme:
+    primary: "#2E5E82"

@@ -1,11 +1,11 @@
-# Case Study: Simulating an Epidemic in Python {#ch:pandemic}
-In this chapter we explore how the parallel Python simulation code of Chapter \@ref(ch:python) can be adapted to another problem of interest. Specifically, we consider using parallel simulation to investigate the properties of a  SIRD (susceptible, infected, recovered, deceased) model from epidemiology. This is an example of a discrete time stochastic process whose states advance daily while experiencing various random events.
+# Case Study: Simulating an Epidemic in Python {#ch-pandemic}
+In this chapter we explore how the parallel Python simulation code of Chapter \@ref(ch-python) can be adapted to another problem of interest. Specifically, we consider using parallel simulation to investigate the properties of a  SIRD (susceptible, infected, recovered, deceased) model from epidemiology. This is an example of a discrete time stochastic process whose states advance daily while experiencing various random events.
 
 The basic premise of the SIRD  model is that we have a population where some number of its members have been infected by a disease. The disease propagates through person-to-person contacts. The goal is to follow the progression of the disease in the population over a period of time and observe its characteristics. For that purpose we could, for example, keep track of the number of infected subjects as time goes forward. Questions we might ask could pertain to how the temporal infection trajectories change under different assumptions about the number of initial infections, the probability of infection, the chance of death or even through movement between towns where the disease is present.    
 
 Simulation provides a means to observe the model in action and thereby realize the consequences of various parameter choices. The use of multiple processes in this setting furnishes a pathway for migration through inter-process communication. In that sense it provides a scenario where parallel computation can be used not just for speed up but as a way to model interacting populations. 
 
-The development that follows has two primary objectives. First, it will demonstrate how a minimally altered `sim_template` program can be used to address a problem that is substantially more complex than the earlier embarrassingly parallel scenarios of Chapters \@ref(ch:found) through \@ref(ch:csR). Secondly, it will speak to the thought process that goes into the construction of algorithms and code that support a rich, involved modelling framework.       
+The development that follows has two primary objectives. First, it will demonstrate how a minimally altered `sim_template` program can be used to address a problem that is substantially more complex than the earlier embarrassingly parallel scenarios of Chapters \@ref(ch-found) through \@ref(ch-csR). Secondly, it will speak to the thought process that goes into the construction of algorithms and code that support a rich, involved modelling framework.       
 
 ## SIRD: Variable Infection Rates {#sec:varinfect}
 
@@ -51,7 +51,7 @@ def epidemic_driver(seed, days, n_reps, n_cores, pop_size,
                         recovery_days, n_migrants, infection_probs)
     
 ```
-The arguments for `epidemic_driver` are the same ones we laid out in our parameter list apart from `infection_probs` which appears to be missing. But, this essential parameter is very much present and will be  passed into `epidemic_driver` through the special `*args` syntax that allows a variable number of arguments. We have used it before in Chapter \@ref(ch:python) to collect model parameters. Its purpose is the same here. It will hold the infection rates for each process in an `n_cores` element tuple.
+The arguments for `epidemic_driver` are the same ones we laid out in our parameter list apart from `infection_probs` which appears to be missing. But, this essential parameter is very much present and will be  passed into `epidemic_driver` through the special `*args` syntax that allows a variable number of arguments. We have used it before in Chapter \@ref(ch-python) to collect model parameters. Its purpose is the same here. It will hold the infection rates for each process in an `n_cores` element tuple.
 
 The `epidemic_driver` function will read in the user parameter choices and pass them on to `sim_template`. Recall that the function signature for `sim_template` looks like
 ```{python, eval = FALSE}
@@ -59,7 +59,7 @@ sim_template(seed, n, n_reps, n_cores, *args)
 ```
 Looking at our parameter list, as reflected in the arguments for `epidemic_driver`, it appears that we must find ways to allocate space for a number of values that aren't obviously reflected in `sim_template`.  Where will we put them all?
 
-First, note that `n_reps` and `n_cores` have the same meaning as in Chapter \@ref(ch:python). So, these two variables are already set. Next, observe that `n` has no specific meaning in the present context. This makes it a free variable and we have opted to take it to be `days`. That leaves `pop_size`, `initial_infected`, `death_prob`, `contacts_per_day`, `recovery_days`, `n_migrants` and the `infection_probs` tuple to all be  passed into `sim_template` through the `*args` collective. 
+First, note that `n_reps` and `n_cores` have the same meaning as in Chapter \@ref(ch-python). So, these two variables are already set. Next, observe that `n` has no specific meaning in the present context. This makes it a free variable and we have opted to take it to be `days`. That leaves `pop_size`, `initial_infected`, `death_prob`, `contacts_per_day`, `recovery_days`, `n_migrants` and the `infection_probs` tuple to all be  passed into `sim_template` through the `*args` collective. 
 
 For now we will ignore the `n_migrants` parameter and defer its choice to Section \@ref(sec:migration). All the remaining parameters are integers that every process will use in the same way except for `infection_probs`. We want to allow each process or town to possibly have a different infection rate. Currently, `sim_template` is not able to accommodate such a feature because the processes do not have individual identities. This is actually easy to fix. One replaces the `sim_template` code block 
 ```{python, eval = FALSE}
@@ -449,7 +449,7 @@ def infect_subjects(
 ```
 
 
-Figure \@ref(fig:epidemic-nomig) shows simulated epidemic trajectories of the number of infected individuals over time across multiple replications. These were simulated using `epidemic_driver` with parameters `seed = 1234, days = 30, n_reps = 20, n_cores = 4, pop_size = 1000, initial_infected = 20, death_prob = .05, contacts_per_day = 5, recovery_days = 3` and `infection_probs` = (.05, .15, .25, .3). Higher infection rates bring more intense trajectories and longer epidemics. Code that produced Figure \@ref(fig:epidemic-nomig) can be found in Appendix \@ref(app:run).
+Figure \@ref(fig:epidemic-nomig) shows simulated epidemic trajectories of the number of infected individuals over time across multiple replications. These were simulated using `epidemic_driver` with parameters `seed = 1234, days = 30, n_reps = 20, n_cores = 4, pop_size = 1000, initial_infected = 20, death_prob = .05, contacts_per_day = 5, recovery_days = 3` and `infection_probs` = (.05, .15, .25, .3). Higher infection rates bring more intense trajectories and longer epidemics. Code that produced Figure \@ref(fig:epidemic-nomig) can be found in Appendix \@ref(app-run).
 
 
 ```{r epidemic-nomig, echo=FALSE, fig.cap="Epidemic trajectories across four processors without migration", out.width="80%", out.height = "80%", fig.align="center", fig.show='hold'}
@@ -606,7 +606,7 @@ def sim_template(seed, n, n_reps, n_cores, *args):
 
     return result
 ```
-There are three primary differences between this `sim_template` and the canonical  version in Chapter \@ref(ch:python). First, the `set_up` list has two additional components: `barrier` and `mailboxes`: a barrier object and shared dictionary as in the mailbox example.  Secondly, it uses the tuple version of `rg_list` presented earlier that furnishes each core with a numeric identifier. The parameter `n_reps` is now constant across cores and load balancing is no longer necessary. That aspect of the old `sim_template` has been omitted. There is also another, hidden, difference in the migration version of `sim_template`. The parameter `n_migrants` we have heretofore ignored will come into play.  
+There are three primary differences between this `sim_template` and the canonical  version in Chapter \@ref(ch-python). First, the `set_up` list has two additional components: `barrier` and `mailboxes`: a barrier object and shared dictionary as in the mailbox example.  Secondly, it uses the tuple version of `rg_list` presented earlier that furnishes each core with a numeric identifier. The parameter `n_reps` is now constant across cores and load balancing is no longer necessary. That aspect of the old `sim_template` has been omitted. There is also another, hidden, difference in the migration version of `sim_template`. The parameter `n_migrants` we have heretofore ignored will come into play.  
 
 Following the pseudo-code outline a Python version of the migration function takes the form
 ```{python, python.reticulate = FALSE, eval=FALSE}
@@ -668,8 +668,8 @@ The `Manager` and `Barrier` objects we relied on here are only two of the tools 
 
 In this chapter, we extended our basic `sim_template` code to incorporate a SIRD epidemic model. This furnishes a means to study the mechanics of disease progression in a virtual environment that resembles what may transpire in the real world. By thinking of the processes as representing towns it became possible to introduce migration into the epidemic framework. This required us to use tools for inter-processor communication such as `Manager` objects for shared memory supervision, `barrier` objects and shared data structures. We saw that the introduction of inter-process communication appreciably changed the infection trajectories from cases where no migration was allowed.
 
-Chapters \@ref(ch:R) through \@ref(ch:pandemic) have walked us through our basic simulation framework along with two case studies.
-The next chapter, Chapter \@ref(ch:practical), steps back to the operational details. We address questions such as how do you count cores
+Chapters \@ref(ch-R) through \@ref(ch-pandemic) have walked us through our basic simulation framework along with two case studies.
+The next chapter, Chapter \@ref(ch-practical), steps back to the operational details. We address questions such as how do you count cores
 correctly on your machine? What happens when memory becomes the bottleneck?
 How do you detect and stop runaway worker processes, and benchmark parallel code
 properly?

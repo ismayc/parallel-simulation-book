@@ -12,6 +12,8 @@ fontsize: '11pt, krantz2'
 monofont: Menlo
 monofontoptions: "Scale=0.85"
 link-citations: yes
+url: https://parallel-simulation-book.netlify.app
+description: "A practical guide to running parallel simulation experiments in R and Python on an ordinary personal computer."
 header-includes:
   - \usepackage{float}
   - \usepackage[most]{tcolorbox}
@@ -29,3 +31,13 @@ header-includes:
 ---
 
 \frontmatter
+
+# Welcome {-}
+
+This is the online edition of *Parallel Simulation Experiments on a Personal
+Computer* by R. L. Eubank and Chester Ismay, published with CRC Press. It is
+built from the same source as the print book.
+
+The accompanying code --- the two simulation templates, every example's
+worker script, and a setup script for the required R and Python packages ---
+is available from the GitHub repository linked in the Preface.

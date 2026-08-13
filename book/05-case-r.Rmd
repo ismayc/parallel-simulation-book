@@ -1,7 +1,7 @@
-# Case Study: Segmented Regression with Bootstrapping in R {#ch:csR}
-The parameter estimation problems in Chapter \@ref(ch:R) were deliberately lightweight. Nonetheless, they illustrated the central idea we have built on here: compute your estimator from data obtained from some specified model, then draw a fresh data set and compute it again, over and over. The resulting estimator values when taken all together provide an empirical assessment of the *sampling distribution* of the estimator. It is that distribution that tells us how much trust to place in any single estimate. The Cauchy example was a rudimentary but thorough illustration of how simulation can approximate the sampling distribution for a parameter estimator.
+# Case Study: Segmented Regression with Bootstrapping in R {#ch-csR}
+The parameter estimation problems in Chapter \@ref(ch-R) were deliberately lightweight. Nonetheless, they illustrated the central idea we have built on here: compute your estimator from data obtained from some specified model, then draw a fresh data set and compute it again, over and over. The resulting estimator values when taken all together provide an empirical assessment of the *sampling distribution* of the estimator. It is that distribution that tells us how much trust to place in any single estimate. The Cauchy example was a rudimentary but thorough illustration of how simulation can approximate the sampling distribution for a parameter estimator.
 
-In general, however, both the modelling and estimation phases of `sim_worker` will be much more involved than what we saw in Chapter \@ref(ch:R). In particular, parameter estimation typically requires optimization of some performance criterion. With that in mind we now expand our horizons and demonstrate how `sim_template` can be used effectively to obtain information about the sampling distributions of point and interval estimators in a more demanding environment.
+In general, however, both the modelling and estimation phases of `sim_worker` will be much more involved than what we saw in Chapter \@ref(ch-R). In particular, parameter estimation typically requires optimization of some performance criterion. With that in mind we now expand our horizons and demonstrate how `sim_template` can be used effectively to obtain information about the sampling distributions of point and interval estimators in a more demanding environment.
 
 ## Problem Setting and Data Generation
 Suppose we can assume there is a linear relationship between a response and an independent variable. But, unlike simple linear regression, the model is segmented. There is one regression line that applies up to a point $\theta$, then there is a jump and a different line takes over on the other side. Figure \@ref(fig:pwlinear) shows a picture of the general idea.
@@ -286,7 +286,7 @@ hist(theta_hat_star,
 
 ## Going Parallel
 
-We are now ready to take what we've learned and parallelize the computation. In doing this we must be careful to follow the advice of Chapter \@ref(ch:found) and use independent streams while sharing the load equally across processes. The `set_up` list constructed in `sim_template` that will be passed to the regression worker function ensures these conditions are satisfied.
+We are now ready to take what we've learned and parallelize the computation. In doing this we must be careful to follow the advice of Chapter \@ref(ch-found) and use independent streams while sharing the load equally across processes. The `set_up` list constructed in `sim_template` that will be passed to the regression worker function ensures these conditions are satisfied.
 
 Expanding on what we did with our example data set suggests that an appropriate worker function for the segmented regression model might look like
 ```{r eval=FALSE}
@@ -551,7 +551,7 @@ The pattern that emerged in this chapter demonstrated how a real research questi
 minimal adjustment. The `sim_worker` function does the substantive work, data generation, estimation, and the residual bootstrap, while `sim_template` repeats it across processes. Simulation also gave us an avenue to fill the theoretical gaps. We empirically evaluated coverage rates and interval lengths across different parameter settings which showed us cases where the estimator worked
 well and where it did not.
 
-Chapter \@ref(ch:pandemic) adapts the same machinery to a different kind of problem: simulating
+Chapter \@ref(ch-pandemic) adapts the same machinery to a different kind of problem: simulating
 an epidemic. There each replication is a stochastic process rather than a parameter
 estimate. The different processes also do more than run independent copies; they represent
 populations that interact.

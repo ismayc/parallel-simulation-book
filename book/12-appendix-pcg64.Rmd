@@ -1,4 +1,4 @@
-# PCG64 {#app:pcg}
+# PCG64 {#app-pcg}
 
 In this appendix we describe our focal random number generator, PCG64, in more detail. A background discussion of binary integer representation and the type of bitwise operators used in the generator is provided in the previous appendix.
 
@@ -226,4 +226,4 @@ The "problem" here is all related to how one interprets the bits for an integer'
 
 Setting the seed and increment for PCG64 in R requires two 2-dimensional vectors of 32-bit integers: one vector for the seed and one for the increment. We have already seen that `generateSeedVectors` can be used to provide such quantities. The vectors obtained in this manner will suffice for setting the seed of the generator and they also can be used to set the increment or stream. There is a safeguard in the underlying C++ `dqrng` code that ensures the increment that is used is odd.
 
-PCG64 is the default random number generator in Python. The seed and increment are derived using SeedSequence, which uses a hashing technique to convert any user input into a high-quality 128-bit internal state and a fixed odd 128-bit increment. For parallel work the PCG64 bit generator utilizes the NumPy.random `SeedSequence.spawn` method. This is the strategy employed in `sim_template.py` in Chapter \@ref(ch:python).
+PCG64 is the default random number generator in Python. The seed and increment are derived using SeedSequence, which uses a hashing technique to convert any user input into a high-quality 128-bit internal state and a fixed odd 128-bit increment. For parallel work the PCG64 bit generator utilizes the NumPy.random `SeedSequence.spawn` method. This is the strategy employed in `sim_template.py` in Chapter \@ref(ch-python).

@@ -1,4 +1,4 @@
-# Into the Beyond {#ch:beyond}
+# Into the Beyond {#ch-beyond}
 The earlier chapters showed how much you can do with a single machine, and for
 most projects that genuinely is the end of the story. A modern laptop with eight or
 twenty cores, used the way this book describes, handles a surprising fraction of real
@@ -38,7 +38,7 @@ cheapest speed-up is almost always in the code, not the hardware. Profile one ru
 find where the time actually goes; it is rarely where you guess. Look for a vectorized inner loop:
 generating the random numbers in one block instead of one at a time, computing the
 estimator without an unnecessary copy of the data, or simply trimming `n_reps` once the
-square-root law from Chapter \@ref(ch:found) says the extra precision is not worth it. Each of these steps can
+square-root law from Chapter \@ref(ch-found) says the extra precision is not worth it. Each of these steps can
 be worth more than doubling your core count, and they cost nothing.
 
 Renting a
@@ -50,7 +50,7 @@ The first real limit is wall-clock time. Suppose the study still takes days even
 working and the code already tightened. To confirm this is the bottleneck, open a
 system monitor while a run is going. If every core is pinned near 100% and it is
 still too slow, you are compute-bound, and the answer is more or faster cores. Be
-realistic about how much that buys you, though. As Chapters \@ref(ch:R), \@ref(ch:python) and \@ref(ch:csR) demonstrated, a
+realistic about how much that buys you, though. As Chapters \@ref(ch-R), \@ref(ch-python) and \@ref(ch-csR) demonstrated, a
 machine with eight cores does not run eight times faster once efficiency cores and
 dispatch overhead are taken into account. A 5,000-resample bootstrap over a large dataset,
 or a 100,000-replication power study, is a typical case: pure compute, embarrassingly
@@ -173,12 +173,12 @@ q1, q3 = np.quantile(elapsed, [0.25, 0.75])
 print("Median time:", np.median(elapsed))
 print("IQR:", q3 - q1)
 ```
-The first of these listings is the worker program that is similar to the Cauchy worker function from Chapter \@ref(ch:python). It generates data from the uniform distribution and then uses the Cauchy quantile function to produce Cauchy data. It computes `n_reps` inter-quartile range statistics on samples of size `n`. 
+The first of these listings is the worker program that is similar to the Cauchy worker function from Chapter \@ref(ch-python). It generates data from the uniform distribution and then uses the Cauchy quantile function to produce Cauchy data. It computes `n_reps` inter-quartile range statistics on samples of size `n`. 
 
 The second listing is a short driver program that times the worker. It performs one untimed warm-up followed by ten timed runs, each with \(n=100\), one million replications, and \(\theta = 5\). The values printed by the driver are the median execution time across ten runs and the interquartile range of those times.
 
 CuPy's random number interface relies on NVIDIA's infrastructure that offers a Philox-family
-generator (see Appendix \@ref(app:rng)) designed for large-scale parallel simulation work. We have
+generator (see Appendix \@ref(app-rng)) designed for large-scale parallel simulation work. We have
 explicitly requested that in our creation of a bit generator.
 
 A typical terminal session that conducts 10 runs computing 1,000,000 inter-quartile ranges for samples
@@ -291,18 +291,18 @@ holds beautifully and where it does not, because the way to handle the latter in
 a useful generalization of everything that came before.
 
 The happy case is worth naming first, because it is so common in data science. The
-bootstrap, which Chapter \@ref(ch:csR) used to put confidence intervals on a change point estimator, is the poster child
+bootstrap, which Chapter \@ref(ch-csR) used to put confidence intervals on a change point estimator, is the poster child
 of embarrassingly parallel work: every resample is drawn and analyzed with no reference
 to any other. So, a 10,000-resample bootstrap is just `sim_template` with the
 resampling in the worker part of the simulation algorithm and nothing new to learn. Cross-validation folds, permutation
 tests, and parameter sweeps have the same shape. If your problem is one of these,
-you are not in "beyond" territory at all; you simply point the Chapter \@ref(ch:found) recipe at it.
+you are not in "beyond" territory at all; you simply point the Chapter \@ref(ch-found) recipe at it.
 
 Markov chain models, including hidden Markov models with large state spaces, are
 the first genuinely different case. Here each step depends on the one before it, so a single
 chain is inherently sequential and cannot be sliced across cores. The independence
 has to be found somewhere else. Often it is at a higher level: run many independent
-chains at once, one per process, which is the original recipe from Chapter \@ref(ch:found) applied to whole chains
+chains at once, one per process, which is the original recipe from Chapter \@ref(ch-found) applied to whole chains
 instead of single replications. Sometimes it is at a lower level: each step is a matrix-vector
 product over the state space, and that linear algebra is itself highly parallel,
 which is exactly the kind of work a GPU accelerates. Large hidden Markov models in
@@ -317,11 +317,11 @@ the between-chain convergence
 diagnostics you need; you can use schemes such as parallel tempering
 that are designed around multiple cooperating chains; and you can parallelize the expensive
 likelihood or gradient evaluation inside each iteration. The agent-based and
-discrete-event models, of which the epidemic in Chapter \@ref(ch:pandemic) is an example, sit in between. Separate runs are independent and parallelize easily, but within a run the
+discrete-event models, of which the epidemic in Chapter \@ref(ch-pandemic) is an example, sit in between. Separate runs are independent and parallelize easily, but within a run the
 agents may have to interact, which is why that chapter had to allow the processes to
 communicate.
 
-The pattern is the recurring one from Chapter \@ref(ch:intro): when a problem resists parallelizing,
+The pattern is the recurring one from Chapter \@ref(ch-intro): when a problem resists parallelizing,
 the independence has not vanished, it has just moved. When the obvious level is
 sequential, look one level up, at many chains, resamples, or runs, or one level down,
 at the vectorized math inside a single step. These directions are beyond our scope here.
@@ -334,4 +334,4 @@ In this chapter we looked past the single laptop. We began with how to tell that
 
 None of these is a recipe to lift straight from the page; each is a direction to explore when the need arises, and the surrounding technology changes quickly. What does not change is the question: which parts of the work are independent, and can those parts be done at the simultaneously? Carry that question with you, and the specific tool, whichever it turns out to be, becomes a detail.
 
-Chapter \@ref(ch:conc) closes the book with a brief look back and a few thoughts on where the tools, and the competition, are headed. Let us end.
+Chapter \@ref(ch-conc) closes the book with a brief look back and a few thoughts on where the tools, and the competition, are headed. Let us end.

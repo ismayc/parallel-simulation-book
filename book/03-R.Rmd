@@ -1,8 +1,8 @@
-# Parallel Simulation in R {#ch:R}
+# Parallel Simulation in R {#ch-R}
 A basic premise of this book is that for some purposes you want a plug-in-and-go "formula" you can fit into your workflow without getting bogged down in extraneous details. Running simulation experiments usually falls into that category and to run them expeditiously on your personal machine will almost surely require exploiting its multiple cores effectively. With that in mind we now present a flexible scheme for doing parallel simulation experiments in R. You'll meet our first incarnation of `sim_template,` a concise extensible R function that creates a local cluster of processors on your computer and sends out simulations to be done across multiple worker processes. In Section \@ref(sec:simtemplateR), we give a listing of `sim_template` and briefly discuss its use, so you can quickly get code up and running. We follow this with two small examples in Sections \@ref(sec:pi) and \@ref(sec:cauchy) that illustrate using the code. Timing experiments are also carried out to see the speed-up provided by a parallel treatment. We conclude with a read-optional section about how `sim_template` works and the specific choices that were made in its construction.
 
 ## sim_template.R {#sec:simtemplateR}
-The setting is that of Chapter \@ref(ch:found). We have an estimator $\hat\theta$ of a parameter $\theta$ and want to conduct a simulation study to learn how it can be expected to perform in practice.  The estimator will be computed  on each
+The setting is that of Chapter \@ref(ch-found). We have an estimator $\hat\theta$ of a parameter $\theta$ and want to conduct a simulation study to learn how it can be expected to perform in practice.  The estimator will be computed  on each
 of `n_reps` simulated samples of size `n`. Usually `n_reps` is large, so we get a clear picture of how the estimator behaves, and `n` is modest, set by what a real study would collect. The listing that follows
 parallelizes that `n_reps`-fold simulation computation across the processors of a personal machine.
 
@@ -105,7 +105,7 @@ worker <- function(n, set_up, ...){
 }
 ```
 
-This code uses information in the list `set_up` passed in from the calling program (i.e., `sim_template`) to seed a random number generator from the `dqrng` package that is discussed in Appendix \@ref(app:pcg). Then, it creates a matrix of uniform random deviates via `dqrunif:` the `dqrng` package's random uniform generator.
+This code uses information in the list `set_up` passed in from the calling program (i.e., `sim_template`) to seed a random number generator from the `dqrng` package that is discussed in Appendix \@ref(app-pcg). Then, it creates a matrix of uniform random deviates via `dqrunif:` the `dqrng` package's random uniform generator.
 
 The columns of the matrix `U` represent samples of size `n` from the uniform distribution. R's `apply` function is used to transform these uniforms to samples from the focal parametric model and then compute a corresponding parameter estimator.
 
@@ -126,9 +126,9 @@ Most people know that $\pi$ is about 3.14, and R will print a few more digits if
 for pi. But $\pi$ is irrational: its decimal expansion never ends and never repeats. So, we
 can only ever estimate it. 
 
-In Chapter \@ref(ch:found) we considered estimating $\pi$ by throwing darts at a square with a circle drawn inside. The resulting estimator was four times the fraction of darts that landed in the circle.
+In Chapter \@ref(ch-found) we considered estimating $\pi$ by throwing darts at a square with a circle drawn inside. The resulting estimator was four times the fraction of darts that landed in the circle.
 
-We now wish to carry out a computer simulation of the dart throwing experiment. To do that one generates random dart coordinates as pairs of numbers in the interval $[-1, 1]$ and keeps track of the pairs that fall inside the unit circle. Following the recipe from Chapter \@ref(ch:found), each simulated replication corresponds to `n` dartboard throws and the estimate of $\pi$ for that replication is the observed in-circle fraction of hits times four. 
+We now wish to carry out a computer simulation of the dart throwing experiment. To do that one generates random dart coordinates as pairs of numbers in the interval $[-1, 1]$ and keeps track of the pairs that fall inside the unit circle. Following the recipe from Chapter \@ref(ch-found), each simulated replication corresponds to `n` dartboard throws and the estimate of $\pi$ for that replication is the observed in-circle fraction of hits times four. 
 
 An R script that performs the estimation operation is given below.
 ```{r, eval=FALSE}
@@ -157,13 +157,13 @@ worker <- function(n, set_up) {
   pi_hat
   }
 ```
-Reading the worker listing one line at a time, we see this is just the Chapter \@ref(ch:found)
+Reading the worker listing one line at a time, we see this is just the Chapter \@ref(ch-found)
 algorithm spelled out in R code. First we use `set_up` to obtain the value of `n_reps` as well as the seeds and increments for the
 PCG64 generator that make its particular stream distinct from those for other worker processes. Then,
 ```
 dqset.seed(c(seed_1, seed_2), c(stream_1, stream_2))
 ```
-instantiates the worker's random  number stream. This adheres to the advice of Chapter \@ref(ch:found) and carefully selects each stream's
+instantiates the worker's random  number stream. This adheres to the advice of Chapter \@ref(ch-found) and carefully selects each stream's
 parameters.
 
 Next
@@ -203,7 +203,7 @@ In contrast, `colMeans` takes the entire logical array as an argument and evalua
 
 Many functions in R have been vectorized. These include math transformations, logical comparisons and arithmetic. So, an expression like `inside <- x^2 + y^2 <= 1` is vectorized and is array aware in that it maintains the matrix dimensions. While the function `mean` will take arrays as arguments it returns but a single number and must be explicitly applied column-wise for this problem.  
 
-There is a useful lesson here that will appear again in Chapter \@ref(ch:beyond). Parallelization is not the first or only source of speed. Efficient serial work inside each process still matters. Adding cores to a computation that makes hundreds of thousands of interpreted function calls merely distributes inefficient work.
+There is a useful lesson here that will appear again in Chapter \@ref(ch-beyond). Parallelization is not the first or only source of speed. Efficient serial work inside each process still matters. Adding cores to a computation that makes hundreds of thousands of interpreted function calls merely distributes inefficient work.
 
 Running the code produces results like
 ```{r, eval=FALSE}
@@ -214,7 +214,7 @@ mean(unlist(sim_template(1234, 100, 1000000, 4)))
 ## [1] 3.141386
 ```
 This averages one million replications, each a collection of 100 virtual dartboard experiments, run across
-four cores. The square-root law from Chapter \@ref(ch:found) is at work here in that a hundred million dart throws bought us only three decimals of accuracy.
+four cores. The square-root law from Chapter \@ref(ch-found) is at work here in that a hundred million dart throws bought us only three decimals of accuracy.
 
 Some timing experiments (using R's bench library) produced results like those in Table \@ref(tab:pi-R-timing-table). What is being shown there is the median execution time, across ten consecutive runs, for  `sim_template` with the $\pi$ estimation worker when the sample size is 100, the number of replications is 1,000,000 and anywhere from 1 to 8 processors are employed for the computation. Two machines were used for comparison: an 8 core iMac and a 20 core ASUS laptop. The iMac has 4 performance and 4 efficiency cores while the ASUS has 8 performance and 12 efficiency cores. 
 
@@ -497,7 +497,7 @@ lines(x2, fun)
 
 Well, that's all there is to it. Now you can create your own `sim_worker.R` script and simulate away.
 
-In the next section we discuss `sim_template` in detail. But, if that isn't of interest to you, skip ahead to Chapter \@ref(ch:csR) where the use of `sim_template` is more thoroughly illustrated.
+In the next section we discuss `sim_template` in detail. But, if that isn't of interest to you, skip ahead to Chapter \@ref(ch-csR) where the use of `sim_template` is more thoroughly illustrated.
 
 ## Program Details {#details}
 
@@ -651,7 +651,7 @@ The strongest reason for our approach is that the relevant correctness issues re
 
 The `future` ecosystem also supports statistically sound parallel random-number generation, while `doRNG` provides reproducible random-number generation for `foreach` computations. These frameworks handle the machinery at a higher level of abstraction. For a book that aims to show the moving parts, we choose to keep that machinery on the page. In production code built on a familiar framework, the opposite tradeoff may be more appealing.
 
-When should you reach for the other tools? One important case is when you want the same code to run sequentially, across the cores of a laptop, or on a computing cluster by changing only the backend. That portability is one of the purposes of `future` and `furrr`, and it can justify the additional dependency. Chapter \@ref(ch:conc) returns to this point.
+When should you reach for the other tools? One important case is when you want the same code to run sequentially, across the cores of a laptop, or on a computing cluster by changing only the backend. That portability is one of the purposes of `future` and `furrr`, and it can justify the additional dependency. Chapter \@ref(ch-conc) returns to this point.
 
 Until then, the base-R tools keep the parallel structure explicit. A useful mental translation is to read `parLapply(cluster, X, FUN)` as "apply `FUN` to each component of `X`, distributing the components among the worker processes."
 
@@ -659,5 +659,5 @@ Until then, the base-R tools keep the parallel structure explicit. A useful ment
 
 In this chapter, we introduced `sim_template.R`, an R program that launches a local cluster and splits simulation tasks across multiple CPU cores to accelerate computation. We walked through the function signature and showed how to use that information to apply the program to specific parameter estimation problems. Some timing experiments realized speed-up benefits from using a parallel treatment. By following the road maps laid out in this chapter for code plug-in schemes you can arrive at a ready-to-use "formula" for parallel simulations in R that is adaptable to myriad other settings.
 
-Where to next? Chapter \@ref(ch:csR) demonstrates `sim_template` on a substantive estimation
+Where to next? Chapter \@ref(ch-csR) demonstrates `sim_template` on a substantive estimation
 problem with optimization and bootstrapping. Readers can safely proceed there if their interest is only in R. The next chapter serves as the Python counterpart of this chapter.
