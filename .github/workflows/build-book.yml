@@ -36,6 +36,7 @@ jobs:
             any::lattice
             any::parallelly
             any::purrr
+            any::reticulate
             any::downlit
             any::xml2
           working-directory: book
