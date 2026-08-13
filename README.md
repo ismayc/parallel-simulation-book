@@ -98,9 +98,10 @@ The GPU example from Chapter 8 (`cauchy_gpu_worker.py`,
 
 The `book/` directory holds the bookdown source for the web version of the
 book; pushes touching it trigger the GitHub Actions workflow in
-`.github/workflows/build-book.yml`, which renders the HTML and deploys it to
-Netlify (when the `NETLIFY_AUTH_TOKEN` / `NETLIFY_SITE_ID` repository secrets
-are configured).
+`.github/workflows/build-book.yml`, which renders the HTML and pushes it to
+the `site` branch. The Netlify site (parallel-simulation-book.netlify.app) is
+linked to this repository with its production branch set to `site` and no
+build command, so it publishes that branch as-is.
 
 ## Reproducibility notes
 

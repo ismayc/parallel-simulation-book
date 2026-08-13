@@ -12,9 +12,7 @@ jobs:
   build-deploy:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-    env:
-      HAS_NETLIFY: ${{ secrets.NETLIFY_AUTH_TOKEN != '' }}
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -51,14 +49,17 @@ jobs:
           name: book-html
           path: book/_book
 
-      # Deploys only when the Netlify secrets are configured
-      # (Settings -> Secrets and variables -> Actions):
-      #   NETLIFY_AUTH_TOKEN  personal access token from app.netlify.com
-      #   NETLIFY_SITE_ID     the site's API ID
-      - name: Deploy to Netlify
-        if: ${{ env.HAS_NETLIFY == 'true' }}
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: |
-          npx --yes netlify-cli deploy --dir=book/_book --prod
+      # The Netlify site is linked to this repo with its production branch set
+      # to `site`; Netlify publishes that branch verbatim (no build step).
+      - name: Pin publish settings for Netlify
+        run: printf '[build]\n  publish = "."\n' > book/_book/netlify.toml
+
+      - name: Publish HTML to the site branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: site
+          publish_dir: book/_book
+          user_name: "Chester Ismay"
+          user_email: "chester.ismay@gmail.com"
+          force_orphan: true
