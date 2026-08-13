@@ -106,7 +106,7 @@ for $\theta$. Code that does this for the coefficients looks like
 fit_theta <- function(theta, t, y){
   
   # design matrix
-  X_theta =  cbind(t*(t <= theta), t*(t > theta))
+  X_theta <- cbind(t*(t <= theta), t*(t > theta))
   
   # least-squares fit
   lm.fit(X_theta, y)
@@ -254,7 +254,7 @@ What we did once we can do many times to obtain a bootstrap sample of `theta_hat
 
 For the purpose of constructing confidence intervals a common recommendation is to use between 500 and 1000 bootstrap samples. We chose `B` = 500 in the listing below that computes a collection of bootstrap estimators. 
 ```{r eval = TRUE}
-  B = 500
+  B <- 500
   theta_hat_star <- vector("numeric", B)
   for(b in 1:B){
    
