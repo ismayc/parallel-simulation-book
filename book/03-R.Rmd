@@ -576,7 +576,7 @@ Once `worker` receives the information in `set_up` it uses those details to set 
 
 Now let us deal with `sim_template:` the parallel version of `sim_template_serial.` The basic task has not changed. We want to obtain `n_reps` estimator values computed from samples of size `n.` But, the work will now be broken into chunks that will be handled by the individual worker processes.
 
-The start of `sim_template` is much the same as for `sim_template_serial` except that we load the `parallel` package to allow us to do parallel computations. Things change when we get ready to allocate tasks to the workers. If `n_reps` is a multiple of `n_cores,` then each processor will compute the estimator for `n_reps/n_cores` samples. But, that will not always be the case and there may be some left-over samples to be treated. Specifically, there may be a non-zero value for
+The start of `sim_template` is much the same as for `sim_template_serial` except that we load the `parallel` package to allow us to do parallel computations. These `library` calls sit inside the function deliberately: they keep `sim_template` self-contained, and the same convention lets each worker function carry its own package dependencies to the worker processes. Things change when we get ready to allocate tasks to the workers. If `n_reps` is a multiple of `n_cores,` then each processor will compute the estimator for `n_reps/n_cores` samples. But, that will not always be the case and there may be some left-over samples to be treated. Specifically, there may be a non-zero value for
 ```{r eval =FALSE}
 remainder <- n_reps%%n_cores 
 ```
