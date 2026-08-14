@@ -1,5 +1,6 @@
 library(parallel)
 library(dqrng)
+library(bench)
 
 
 SEED <- 1234
@@ -46,7 +47,7 @@ script_directory <- function() {
 }
 
 
-source(file.path(script_directory(), "regression_worker.R"))
+source(file.path(script_directory(), "..", "regression_worker.R"))
 
 
 regression_simulation <- function(n_cores) {
@@ -119,6 +120,7 @@ environment_information <- function() {
     paste("Computer name:", Sys.info()[["nodename"]]),
     paste("R:", R.version.string),
     paste("dqrng:", as.character(packageVersion("dqrng"))),
+    paste("bench:", as.character(packageVersion("bench"))),
     paste("Diagnostic mode:", DIAGNOSTIC_MODE),
     paste("ASUS resume mode:", ASUS_RESUME_MODE),
     paste("Seed:", SEED),
@@ -287,10 +289,18 @@ main <- function() {
         next
       }
 
-      timing <- system.time({
-        result <- regression_simulation(n_cores)
-      })
-      elapsed <- unname(timing[["elapsed"]])
+      # One bench iteration per run so each run still checkpoints
+      # to raw_timings.csv and interrupted sessions can resume
+      bm <- bench::mark(
+        {
+          result <- regression_simulation(n_cores)
+        },
+        iterations = 1,
+        check = FALSE,
+        memory = FALSE,
+        filter_gc = FALSE
+      )
+      elapsed <- as.numeric(bm$time[[1]], units = "secs")
       diagnostics <- summarize_simulation_result(result)
 
       new_row <- data.frame(

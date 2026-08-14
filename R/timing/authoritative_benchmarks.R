@@ -1,6 +1,7 @@
 library(parallel)
 library(dqrng)
 library(matrixStats)
+library(bench)
 
 
 SEED <- 1234
@@ -121,15 +122,25 @@ benchmark_case <- function(case) {
       invisible(run_case(case, n_cores))
     }
 
-    elapsed <- numeric(REPEATS)
     last_result <- NULL
 
-    for (run in seq_len(REPEATS)) {
-      timing <- system.time({
+    bm <- bench::mark(
+      {
         last_result <- run_case(case, n_cores)
-      })
-      elapsed[run] <- unname(timing[["elapsed"]])
+      },
+      iterations = REPEATS,
+      check = FALSE,
+      memory = FALSE,
+      filter_gc = FALSE
+    )
 
+    # Individual execution times, converted to seconds
+    elapsed <- as.numeric(
+      bm$time[[1]],
+      units = "secs"
+    )
+
+    for (run in seq_len(REPEATS)) {
       cat(
         "  run ", sprintf("%2d", run), ": ",
         sprintf("%.6f", elapsed[run]), " seconds\n",
@@ -177,6 +188,7 @@ write_environment <- function(path) {
     paste("R:", R.version.string),
     paste("dqrng:", as.character(packageVersion("dqrng"))),
     paste("matrixStats:", as.character(packageVersion("matrixStats"))),
+    paste("bench:", as.character(packageVersion("bench"))),
     paste("Sample size:", N),
     paste("Replications per run:", N_REPS),
     paste("Cauchy scale parameter:", THETA),
