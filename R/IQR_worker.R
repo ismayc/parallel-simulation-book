@@ -18,7 +18,7 @@ worker <- function(n, set_up, ...){
   U <- matrix(dqrunif(n * n_reps), nrow = n, ncol =  n_reps)
   
   # quantile transformation
-  X <- theta * tan(pi*(U - .5) )
+  X <- theta * tan(pi*(U - .5))
   
   # columnwise quartiles
   Q <- matrixStats::colQuantiles(X, probs = c(0.25, 0.75), type = 7)
