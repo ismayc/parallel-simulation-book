@@ -6,8 +6,9 @@ from epidemic_driver import epidemic_driver
 
 def plot_epidemic_panels(out, infection_probs, f_name=None):
 
-    # one panel per process, sharing the day and count axes
-    fig, axes = plt.subplots(2, 2, figsize=(8, 6),
+    # one panel per process, stacked in a single column so each
+    # trajectory set gets the full width; shared day and count axes
+    fig, axes = plt.subplots(4, 1, figsize=(8, 10),
                              sharex=True, sharey=True)
 
     for k, ax in enumerate(axes.flat):
@@ -21,9 +22,11 @@ def plot_epidemic_panels(out, infection_probs, f_name=None):
             ax.plot(days, history[i, :], alpha=0.2)
 
         ax.set_title(f"Infection probability = {infection_probs[k]:.2f}")
-        ax.set_xlabel("Day")
         ax.set_ylabel("Number infected")
         ax.tick_params(labelleft=True)
+
+    # the panels share one x axis, so label it once at the foot
+    axes.flat[-1].set_xlabel("Day")
 
     fig.tight_layout()
 
