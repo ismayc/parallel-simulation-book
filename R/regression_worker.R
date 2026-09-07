@@ -28,9 +28,7 @@ worker <- function(n, set_up, ...) {
   # error sum-of-squares function
   SSE <- function(theta, y, t) {
     X_theta <- cbind(t * (t <= theta), t * (t > theta))
-    
     reg_fit  <- lm.fit(X_theta, y)
-    
     sum(reg_fit$residuals^2)
   }
   
@@ -42,7 +40,6 @@ worker <- function(n, set_up, ...) {
       
       # search for a starting value
       trial_values <- dqrunif(100)
-      
       theta_start <- trial_values[which.min(sapply(trial_values,
                      SSE, t = t, y = y))]
       
@@ -67,7 +64,6 @@ worker <- function(n, set_up, ...) {
         
         # search for a starting value
         trial_values <- dqrunif(100)
-        
         theta_start <- trial_values[which.min(sapply(trial_values,
                        SSE, t = t, y = y_star))]
         
