@@ -35,9 +35,7 @@ header-includes:
 
 # Welcome {-}
 
-```{r cover, echo=FALSE, out.width="350px", fig.align="center", fig.alt="Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series"}
-knitr::include_graphics("images/cover.png")
-```
+<img src="images/cover.png" width="350" alt="Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series" style="display: block; margin: 0 auto;"/>
 
 <p style="text-align: center; font-size: 0.85em; color: #666;">*Preliminary cover. Final cover art is subject to change by the publisher.*</p>
 
