@@ -1,5 +1,5 @@
 # Random Number Generators {#app-rng}
-The purpose of this appendix is to give a brief overview of random number generation. Random number generators are a vital tool for cryptography, statistical sampling, video gaming, gambling and lotteries. Our application of interest is the production of artificial data for simulation experiments. Both @gentle and @eandk can be consulted for more thorough treatments of that topic.
+The purpose of this appendix is to give a brief overview of random number generation. Random number generators are a vital tool for cryptography, statistical sampling, video gaming, gambling and lotteries. Our application of interest is the production of artificial data for simulation experiments. Both @gentle and @eandk can be consulted for more thorough treatments of that topic, and @ismay2013 for methods that test the independence of parallel streams.
 
 The discussion in this and the subsequent appendix requires a little background. First, there is the concept of a bit. Specifically, every nonnegative integer, $x$, has a binary representation as a sum of powers of 2. This looks like
 \begin{equation}
@@ -159,7 +159,7 @@ $(state_t, state_{t+1}, state_{t+2})$ instead of filling the cube, they fall on 
 
 Figure \@ref(fig:randu-lattice) makes RANDU's failure visible. The trick is that a single viewpoint is not convincing: from most angles the points look like a fuzzy cube. The structure only jumps out when the cube is rotated. The figure shows the two rotations that make it clearest: a steep one, and a nearly edge-on one, where the points separate into about fifteen thin parallel sheets with empty bands between. A good generator would fill the cube uniformly from both angles.
 
-```{r randu-lattice, flowkeep=TRUE, echo=FALSE, fig.height=5.8, fig.width=5.8, fig.cap="RANDU triples viewed from two rotations. The edge-on view reveals approximately fifteen parallel planes."}
+```{r randu-lattice, flowkeep=TRUE, echo=FALSE, fig.height=8.5, fig.width=5.8, out.height="60%", fig.cap="RANDU triples viewed from two rotations. The edge-on view reveals approximately fifteen parallel planes."}
 n <- 4000; m <- 2^31
 s <- numeric(n + 2); s[1] <- 1
 for (t in 1:(n + 1)) s[t + 1] <- (65539 * s[t]) %% m

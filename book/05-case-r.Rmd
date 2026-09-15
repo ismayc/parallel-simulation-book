@@ -22,7 +22,7 @@ t <- 1:n/n
 y <- beta_1*t*(t <= theta) + beta_2*t*(t > theta) + dqrnorm(200, mean = 0, sd = sigma)
 ```
 
-```{r pwlinear, fig.cap="Change-point Data", eval=TRUE, echo=FALSE}
+```{r pwlinear, fig.cap="Change-point Data. At this scale the vertical lines for $\\theta$ and $\\hat\\theta$ overlap almost completely.", eval=TRUE, echo=FALSE, fig.width=6.5, fig.height=6}
 plot(t, y,
      pch = 16, cex = 0.6,
      xlab = "t", ylab = "y")
@@ -61,6 +61,7 @@ legend("topleft",
        lty = c(1, 2, 1, 2),
        lwd = c(1, 1, 2, 2),
        bty = "n")
+
 ```
 
 
@@ -120,7 +121,7 @@ n <- 200
 out <- dat_gen(n, .5, 1, 1.5, .25)
 t <- out$t
 y <- out$y
-reg_fit <- fit_theta( 0.5008354, t, y)
+reg_fit <- fit_theta(0.5008354, t, y)
 sig_hat <- sqrt(sum(reg_fit$residuals^2)/n)
 c(reg_fit$coefficients, sig_hat)
 ```
@@ -130,7 +131,7 @@ But, why use this particular choice for `theta`?
 That question leads us into the problem of how to estimate $\theta$.
 
 We have seen that for any given $\theta$ we can compute the least-squares fit to the data. But, which of all these possible fits should we choose. An intuitive response is to say "select the one that best fits the data." Of course that begs the question of what
-you mean by best. For our purposes we will define "best" as the value $\hat\theta$ that minimizes the residual sum-of-squares
+you mean by best. For our purposes we will define "best" as the estimator $\hat\theta$ of $\theta$ that minimizes the residual sum-of-squares
 ```{r, eval = TRUE}
 SSE <- function(theta, t, y){
   sum(fit_theta(theta, t, y)$residuals^2)
@@ -145,8 +146,9 @@ SSE(.5, t, y)
 ## [1] 12.7775
 ```
 
+
 ```{r, eval=FALSE}
-SSE( 0.5008354, t, y)
+SSE(0.5008354, t, y)
 ```
 
 ```
@@ -154,7 +156,9 @@ SSE( 0.5008354, t, y)
 ```
 So, this mysterious value 0.5008354 for `theta` fits the data exactly as well as the true value of the change point parameter. That is no accident: none of the observed `t` values fall between .5 and 0.5008354, so the two choices produce the same design matrix and hence the same least-squares fit. In fact, if we were to search over all of the unit interval we would find that no break point does better. The value 0.5008354 attains the global minimum of the residual sum-of-squares and that is how we plan to find our estimator $\hat\theta$ of $\theta$ in general.
 
-```{r sse, fig.cap="Residual Sum of Squares", eval=TRUE, echo = FALSE}
+The question now becomes one of optimization of the residual sum-of-squares criterion. A plot of that function for our example data set is shown in Figure \@ref(fig:sse). It has several peaks and valleys which would pose problems for most minimization algorithms, which typically assume a simple bowl-like shape for the function being minimized. Of course, if you start at the right location a local bowl shape can often be expected.
+
+```{r sse, fig.cap="Residual Sum of Squares", eval=TRUE, echo = FALSE, out.width="80%", fig.pos="H"}
 # assumes SSE() already defined as a function
 # Grid of candidate change points
 tau <- seq(0.001, 1, length.out = 1000)  # 1000 points for smoother plot
@@ -169,26 +173,26 @@ plot(tau, sse_vals, type = "l",
      main = "SSE as a function of theta")
 ```
 
-The question now becomes one of optimization of the residual sum-of-squares criterion. A plot of that function for our example data set is shown in Figure \@ref(fig:sse). It has several peaks and valleys which would pose problems for most minimization algorithms, which typically assume a simple bowl-like shape for the function being minimized. Of course, if you start at the right location a local bowl shape can often be expected. The key then is to find the right starting point. For that purpose one can use a global random search. For instance, use a uniform random number generator to scatter points over the interval $[0, 1]$, evaluate the `SSE` criterion at each of them and retain the one that returns the smallest value. Code that accomplishes this with 100 search points takes the form:
+The key then is to find the right starting point. For that purpose one can use a global random search. For instance, use a uniform random number generator to scatter points over the interval $[0, 1]$, evaluate the `SSE` criterion at each of them and retain the one that returns the smallest value. Code that accomplishes this with 100 search points takes the form:
+
+
 ```{r, eval = TRUE}
 trial_values <- dqrunif(100)
 
-#compute SSE for each trial value
+# compute SSE for each trial value
 sse_vals <- sapply(trial_values, function(x) SSE(x, t = t, y = y))
 
-#find the minimizer of sse_vals
+# find the minimizer of sse_vals
 theta_start <- trial_values[which.min(sse_vals)]
 
 ```
 
-For our example data set we find `theta_start` = `r theta_start`. 
-
-The next step is to combine this good starting point with a numerical minimization procedure. For that purpose we choose Brent's method from R's `optim` function.
+For our example data set we find `theta_start` = `r theta_start`. The next step is to combine this good starting point with a numerical minimization procedure. For that purpose we choose Brent's method from R's `optim` function.
 
 Since we know $\theta$ is in the interval $[0, 1]$ we can take `lower` = 0 and `upper` = 1 for those Brent parameters. Combining this with our rough estimator `theta_start` as a starting or initial evaluation point gives
 ```{r eval=TRUE}
-   theta_hat <- optim(theta_start, SSE, y = y, t = t, 
-                      method = "Brent", lower = 0, upper = 1)$par
+theta_hat <- optim(theta_start, SSE, y = y, t = t,
+                   method = "Brent", lower = 0, upper = 1)$par
 ```
 which produces $\hat{\theta}$ = `r theta_hat` as an estimator of the slope change point and solves the mystery.
 
@@ -212,26 +216,23 @@ many bootstrap synthetic data sets that are then fitted with the model.
 
 There is reason for caution when bootstrapping our particular discontinuous regression model. A small alteration of the change point can move an observation abruptly from one regression segment to the other. The residual sum-of-squares is therefore not a smooth function of the change-point parameter, and its minimizer need not have the usual approximately normal sampling distribution. The residual bootstrap also treats the fitted discontinuity at $\hat{\theta}$ as if it were the true one. It can reproduce random variation around that fitted curve, but it may not fully reproduce the uncertainty associated with locating the jump itself. As a result, the bootstrap distribution can understate or otherwise misrepresent the sampling variability of $\hat{\theta}$, particularly when the change point is near a boundary and relatively few observations lie between it and the end of the interval. 
 
-So, how will the bootstrap perform for our least-squares estimator of the regression change point? One option is to just start simulating and find out.
-
-To begin, let us work our way through the construction of bootstrap percentile intervals for the data in Figure \@ref(fig:pwlinear).  
-The first step is to obtain the fitted values and residuals corresponding to the estimated value `theta_hat`= `r theta_hat` as in
+So, how will the bootstrap perform for our least-squares estimator of the regression change point? One option is to just start simulating and find out. To begin, let us work our way through the construction of bootstrap percentile intervals for the data in Figure \@ref(fig:pwlinear). The first step is to obtain the fitted values and residuals corresponding to the estimated value `theta_hat` = `r theta_hat` as in
 ```{r eval = TRUE}
-  # design matrix with estimated change point
-  X_hat <- cbind(t*(t <= theta_hat), t*(t > theta_hat))
+# design matrix with estimated change point
+X_hat <- cbind(t*(t <= theta_hat), t*(t > theta_hat))
 
-  # least squares fit
-  reg_fit <- lm.fit(X_hat, y)
-  
-  # fitted regression function
-  mu_hat <- reg_fit$fitted.values
-  
-  # residuals
-  e <- reg_fit$residuals
+# least squares fit
+reg_fit <- lm.fit(X_hat, y)
+
+# fitted regression function
+mu_hat <- reg_fit$fitted.values
+
+# residuals
+e <- reg_fit$residuals
 ```
 Now we can construct a synthetic or bootstrap response vector
 ```{r eval = TRUE}
-  y_star <- mu_hat +  dqsample(e, length(e), replace = TRUE)
+y_star <- mu_hat + dqsample(e, length(e), replace = TRUE)
 ```
 Here we used the `dqsample` function from the `dqrng` library to sample with replacement from the residual vector. A corresponding bootstrap replication $\hat\theta^{\star}$ of $\hat\theta$ is obtained with the same procedure we used for the original response vector: namely
 ```{r eval=TRUE}
@@ -241,43 +242,42 @@ trial_values <- dqrunif(100)
 # compute SSE for each trial value
 sse_vals <- sapply(trial_values, function(x) SSE(x, t = t, y = y_star))
 
-#find the minimizer of sse_vals
+# find the minimizer of sse_vals
 theta_start <- trial_values[which.min(sse_vals)]
 
 # bootstrap estimator
 theta_hat_star <- optim(theta_start, SSE, y = y_star, t = t, 
-                            method ="Brent", lower = 0, upper = 1)$par
+                        method = "Brent", lower = 0, upper = 1)$par
 ```
 This returns `theta_hat_star` = `r theta_hat_star`.
 
-What we did once we can do many times to obtain a bootstrap sample of `theta_hat_star` values. The spread exhibited by this distribution will provide confidence intervals. So, we will repeat the refitting process some number `B` of times. Then, for example, we can use the percentiles of this empirical distribution for interval estimation.
+What we did once we can do many times to obtain a bootstrap sample of `theta_hat_star` values. The spread exhibited by this distribution will provide confidence intervals. So, we will repeat the refitting process some number `B` of times. Then we can use the percentiles of this empirical distribution for interval estimation.
 
-For the purpose of constructing confidence intervals a common recommendation is to use between 500 and 1000 bootstrap samples. We chose `B` = 500 in the listing below that computes a collection of bootstrap estimators. 
+For the purpose of constructing confidence intervals a common recommendation is to use between 500 and 1000 bootstrap samples. We chose `B` = 500 in the listing below that computes a collection of bootstrap estimators.
 ```{r eval = TRUE}
-  B <- 500
-  theta_hat_star <- vector("numeric", B)
-  for(b in 1:B){
-   
-    # synthetic data
-    y_star <-  mu_hat + dqsample(e, length(e), replace = TRUE)
-   
-    # values for random search
-    trial_values <- dqrunif(100)
-    
-    # compute SSE for each trial value
-    sse_vals <- sapply(trial_values, SSE, t = t, y = y_star)
-    
-    # find a starting value for Brent
-    theta_start <- trial_values[which.min(sse_vals)]
-    
-    # evaluate bootstrap estimators 
-    theta_hat_star[b] <- optim(theta_start, SSE, y = y_star, 
-                    t = t, method = "Brent", lower = 0, upper = 1)$par
-  }
+B <- 500
+theta_hat_star <- vector("numeric", B)
+for(b in 1:B){
+  # synthetic data
+  y_star <- mu_hat + dqsample(e, length(e), replace = TRUE)
+
+  # values for random search
+  trial_values <- dqrunif(100)
+
+  # compute SSE for each trial value
+  sse_vals <- sapply(trial_values, SSE, t = t, y = y_star)
+
+  # find a starting value for Brent
+  theta_start <- trial_values[which.min(sse_vals)]
+
+  # evaluate bootstrap estimators
+  theta_hat_star[b] <- optim(theta_start, SSE, y = y_star,
+                  t = t, method = "Brent", lower = 0, upper = 1)$par
+}
 ```
 A histogram of the resulting bootstrap replications of the change point estimator is shown in Figure \@ref(fig:boothist). The .025 upper and lower tail percentiles, (`r quantile(theta_hat_star, .025, type = 1)`, `r quantile(theta_hat_star, .975, type = 1)`), of this distribution give us a nominal 95% confidence interval that, in this instance, contains the value $\theta = .5$ that produced the data. 
 
-```{r boothist, eval=TRUE, echo=FALSE, fig.cap="Bootstrap replications", fig.height=3, fig.width=5}
+```{r boothist, eval=TRUE, echo=FALSE, fig.cap="Bootstrap replications", fig.height=3, fig.width=5, out.width="3.6in", fig.pos="!b"}
 hist(theta_hat_star,
      breaks = seq(0, 20, by = 2 )/20,
      xlab = expression(hat(theta)^"*"),
@@ -300,7 +300,7 @@ worker <- function(n, set_up, ...) {
   seed_2   <- set_up$seed[[2]]
   
   # set the seed and stream
-  dqset.seed(c(seed_1, seed_2), c(stream_1, stream_2) )
+  dqset.seed(c(seed_1, seed_2), c(stream_1, stream_2))
   
   # unpack the model parameters
   param_list <- list(...)
@@ -319,24 +319,19 @@ worker <- function(n, set_up, ...) {
   
   # error sum-of-squares function
   SSE <- function(theta, y, t) {
-    
     X_theta <- cbind(t * (t <= theta), t * (t > theta))
-    
     reg_fit  <- lm.fit(X_theta, y)
-    
     sum(reg_fit$residuals^2)
   }
   
   # carry out the simulation one replication at a time
   result <- apply(epsilon, MARGIN = 2, FUN = function(error) {
-      
       # create the response data
       y <- beta_1 * t * (t <= theta) + beta_2 * t * (t > theta) +
            error
       
       # search for a starting value
       trial_values <- dqrunif(100)
-      
       theta_start <- trial_values[which.min(sapply(trial_values,
                      SSE, t = t, y = y))]
       
@@ -356,19 +351,18 @@ worker <- function(n, set_up, ...) {
       theta_hat_star <- numeric(B)
       
       for (b in seq_len(B)) {
-        
         # construct bootstrap data
         y_star <- fit + dqsample(e, n, replace = TRUE)
         
         # search for a starting value
         trial_values <- dqrunif(100)
-        
         theta_start <- trial_values[which.min(sapply(trial_values,
                        SSE, t = t, y = y_star))]
         
         # bootstrap estimate
-        theta_hat_star[b] <- optim(theta_start, SSE, y = y_star, t = t,
-                             method = "Brent", lower= 0, upper= 1)$par
+        theta_hat_star[b] <- optim(theta_start, SSE, y = y_star,
+                                   t = t, method = "Brent",
+                                   lower = 0, upper = 1)$par
       }
       
       # estimator and bootstrap confidence interval
@@ -406,7 +400,7 @@ The bootstrap intervals are not uniformly calibrated: coverage is 0.888, 0.982, 
 
 What have we learned?  Taken together, these experiments present a mixed but informative picture. The point estimator appears to locate the change point reasonably well at each of the three parameter values considered. Its sampling distribution, however, is distinctly non-normal and changes shape with the location of the change point. The residual-bootstrap intervals respond to that uncertainty, but their coverage is not reliably close to the nominal 95% level. These findings do not constitute a general assessment of either the estimator or the bootstrap procedure. They instead identify the next questions to investigate: sensitivity to the change-point location, sample size, noise level, and regression slopes, together with alternative interval procedures such as subsampling, an \(m\)-out-of-\(n\) bootstrap, or methods designed specifically for nonregular change-point problems. In this sense, the simulation has done exactly what an exploratory study should do. It has separated an apparently promising point estimator from an interval-estimation problem that requires further work.
 
-```{r thetahist, echo=FALSE, fig.cap="Histograms of change point estimators"}
+```{r thetahist, echo=FALSE, fig.width=6.2, fig.height=7.5, fig.cap="Histograms of change point estimators"}
 
 par(mfrow = c(3, 1), mar = c(4, 4, 2, 1))
 
@@ -417,16 +411,19 @@ out3 <- scan("that3.txt")
 hist(out5,
      main = expression(theta == .5),
      xlab = expression(hat(theta)),
+     ylim = c(0, 300),
      breaks = seq(0, 1000, by = 10)/1000)
 
 hist(out8,
      main = expression(theta == .8),
      xlab = expression(hat(theta)),
+     ylim = c(0, 400),
      breaks = seq(0,1000, by = 10 )/1000)
 
 hist(out3,
      main = expression(theta == .3),
      xlab = expression(hat(theta)),
+     ylim = c(0, 200),
      breaks = seq(0, 1000, by = 10 )/1000)
 
 par(mfrow = c(1, 1))
@@ -524,7 +521,7 @@ knitr::kable(
       "parentheses. Speedup is computed relative to the one-core",
       "execution on the same machine."
     )
-)
+) |> kableExtra::kable_styling(latex_options = "hold_position")
 ```
 
 ## Chapter Summary
@@ -537,7 +534,4 @@ The pattern that emerged in this chapter demonstrated how a real research questi
 minimal adjustment. The `sim_worker` function does the substantive work, data generation, estimation, and the residual bootstrap, while `sim_template` repeats it across processes. Simulation also gave us an avenue to fill the theoretical gaps. We empirically evaluated coverage rates and interval lengths across different parameter settings which showed us cases where the estimator worked
 well and where it did not.
 
-Chapter \@ref(ch-pandemic) adapts the same machinery to a different kind of problem: simulating
-an epidemic. There each replication is a stochastic process rather than a parameter
-estimate. The different processes also do more than run independent copies; they represent
-populations that interact.
+Chapter \@ref(ch-pandemic) adapts the same machinery to a different problem: simulating an epidemic. There each replication is a stochastic process, not a parameter estimate. The processes do more than run independent copies; they represent interacting populations.

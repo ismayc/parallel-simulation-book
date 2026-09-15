@@ -121,7 +121,7 @@ mixed
 ```
 Since, 16 is 00010000 in binary, the rotation amount is zero which leaves `mixed` unchanged. Consequently, the generator returns 2 as its next random number.
 
-Comparing the LCG generator states with the generators output gives
+Comparing the LCG generator states with the generator's output gives
 ```{python, eval=FALSE}
 bin(175)
 bin(128)
@@ -152,16 +152,14 @@ perm <- (bitwXor(state, bitwShiftR(state, 3))) %% 256
 compare <- cbind(state[-1], perm[-1])
 ```
 
+Because the state space has only 256 values, we can enumerate the entire cycle of our simple generator. Figure \@ref(fig:pcg-compare) shows the output from PCG8 as well as the original congruential generator. The permuted output shows less structure than for the LCG.
+
 ```{r pcg-compare, echo=FALSE, fig.cap="Congruential vs permuted generator", fig.pos = 'H', fig.width=6, fig.height=4}
 
 par(mfrow = c(1, 2))
 plot(1:255, compare[, 1], main = "Congruential generator", ylab = "state", xlab = "index")
 plot(1:255, compare[, 2], main = "Permuted generator", ylab = "state", xlab = "index")
 ```
-
-
-Because the state space has only 256 values, we can enumerate the entire cycle of our simple generator. Figure \@ref(fig:pcg-compare) shows the output from PCG8 as well as the original congruential generator. The permuted output shows less structure than for the LCG.
-
 It is not difficult now to understand the workings of the full PCG64 generator. Just like PCG8, this generator advances the state using a congruential generator. Then, it XOR shifts it and rotates the result by an amount determined by the previous LCG state.
 
 ## Independent Streams
@@ -173,7 +171,7 @@ underlying orbit of states thereby producing distinct streams. These streams are
 not "independent" in any probabilistic sense. But, they are constructed to be distinct sequences
 and to have good empirical statistical behavior. 
 
-Each admissible odd 128-bit increment selects a different transition rule. The resulting full-period state sequences may visit the same individual states, but sequences with different increments cannot be shifted copies of one another. PCG64 has period \(2^{128}\) for each stream and supports \(2^{127}\) possible streams. These streams are deterministic; “independence” refers to their construction and empirical statistical behavior, not probabilistic independence.
+Each admissible odd 128-bit increment selects a different transition rule. The resulting full-period state sequences may visit the same individual states, but sequences with different increments cannot be shifted copies of one another. PCG64 has period \(2^{128}\) for each stream and supports \(2^{127}\) possible streams. These streams are deterministic; “independence” refers to their construction and empirical statistical behavior, not probabilistic independence. Statistical tests of this between-stream behavior are developed in @ismay2013.
 
 ## PCG64 in R and Python
 

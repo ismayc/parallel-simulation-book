@@ -62,34 +62,25 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 def plot_epidemic(history, f_name = None):
-
-    # convert list to array 
+    # convert list to array
     history = np.array(history)
-
     if history.ndim == 3:
         history = np.vstack(history)
-
     days = np.arange(history.shape[1])
-
     for i in range(history.shape[0]):
         plt.plot(days, history[i, :], alpha=0.2)
 
     plt.xlabel("Day")
     plt.ylabel("Infected")
     plt.title("Epidemic trajectories")
-
     plt.savefig(f_name, dpi=300)
-
     plt.show()
-
-
 
 if __name__ == "__main__":
 
-
     town = 3  # process to plot
     out = epidemic_driver(
-        1234, #seed
+        1234, # seed
         30,   # days
         30,   # n_reps
         4,    # n_cores
@@ -98,8 +89,8 @@ if __name__ == "__main__":
         0.05, # death_prob
         5,    # contacts_per_day
         3,    # recovery_days
-        10,   #n_migrants
-        0.05, 0.15, 0.25, 0.30 #infection_prob
+        10,   # n_migrants
+        0.05, 0.15, 0.25, 0.30 # infection_prob
     )
 
     plot_epidemic(out[town], "epidemic_plot.png")
@@ -112,9 +103,10 @@ Running the code from the terminal goes something like this. First, enter this o
 ```
 Wait a few seconds and your plot will appear. If you have furnished a file name to `plot_epidemic` a hard copy of the figure will appear in the shell's working directory. In this case it is a file named `epidemic_plot.png`. That is what is shown in Figure \@ref(fig:epidemic-example).
 
-As noted in Chapter \@ref(ch-python) any Python script that creates a Pool, Manager, or other multiprocessing object should protect executable code with an if __name__ == "__main__": block. This is particularly important on macOS and Windows, where child processes are started using the spawn method. Running this code directly from the terminal without the guard will create a chain of spawned processes, hang up and never finish. 
-```{r epidemic-example, echo=FALSE, fig.cap="Epidemic trajectories", out.width="80%", out.height = "50%", fig.align="center", fig.show='hold'}
+```{r epidemic-example, echo=FALSE, fig.cap="Epidemic trajectories", out.width="44%", out.height = "80%", out.extra="keepaspectratio", fig.align="center", fig.show='hold', fig.pos='H'}
 knitr::include_graphics(
   "epidemic_plot.png"
 )
 ```
+
+As noted in Chapter \@ref(ch-python) any Python script that creates a Pool, Manager, or other multiprocessing object should protect executable code with an if __name__ == "__main__": block. This is particularly important on macOS and Windows, where child processes are started using the spawn method. Running this code directly from the terminal without the guard will create a chain of spawned processes, hang up and never finish. 

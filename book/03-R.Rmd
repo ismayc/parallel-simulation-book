@@ -1,5 +1,5 @@
 # Parallel Simulation in R {#ch-R}
-A basic premise of this book is that for some purposes you want a plug-in-and-go "formula" you can fit into your workflow without getting bogged down in extraneous details. Running simulation experiments usually falls into that category and to run them expeditiously on your personal machine will almost surely require exploiting its multiple cores effectively. With that in mind we now present a flexible scheme for doing parallel simulation experiments in R. You'll meet our first incarnation of `sim_template,` a concise extensible R function that creates a local cluster of processors on your computer and sends out simulations to be done across multiple worker processes. In Section \@ref(sec:simtemplateR), we give a listing of `sim_template` and briefly discuss its use, so you can quickly get code up and running. We follow this with two small examples in Sections \@ref(sec:pi) and \@ref(sec:cauchy) that illustrate using the code. Timing experiments are also carried out to see the speed-up provided by a parallel treatment. We conclude with a read-optional section about how `sim_template` works and the specific choices that were made in its construction.
+A basic premise of this book is that for some purposes you want a plug-in-and-go "formula" you can fit into your workflow without getting bogged down in extraneous details. Running simulation experiments usually falls into that category and to run them expeditiously on your personal machine will almost surely require exploiting its multiple cores effectively. With that in mind we now present a flexible scheme for doing parallel simulation experiments in R. You'll meet our first incarnation of `sim_template,` a concise extensible R function that creates a local cluster of processes on your computer and sends out simulations to be done across multiple worker processes. In Section \@ref(sec:simtemplateR), we give a listing of `sim_template` and briefly discuss its use, so you can quickly get code up and running. We follow this with two small examples in Sections \@ref(sec:pi) and \@ref(sec:cauchy) that illustrate using the code. Timing experiments are also carried out to see the speed-up provided by a parallel treatment. We conclude with a read-optional section about how `sim_template` works and the specific choices that were made in its construction.
 
 ## sim_template.R {#sec:simtemplateR}
 The setting is that of Chapter \@ref(ch-found). We have an estimator $\hat\theta$ of a parameter $\theta$ and want to conduct a simulation study to learn how it can be expected to perform in practice.  The estimator will be computed  on each
@@ -201,7 +201,7 @@ The `apply` function is syntactically convenient. Still, it is no better than wr
 
 In contrast, `colMeans` takes the entire logical array as an argument and evaluates it using underlying compiled code. This is called vectorization and is very fast. To be clear, the looping must take place somewhere. But, `colMeans` moves it from the R interpreter to underlying compiled code. 
 
-Many functions in R have been vectorized. These include math transformations, logical comparisons and arithmetic. So, an expression like `inside <- x^2 + y^2 <= 1` is vectorized and is array aware in that it maintains the matrix dimensions. While the function `mean` will take arrays as arguments it returns but a single number and must be explicitly applied column-wise for this problem.  
+Many functions in R have been vectorized. These include math transformations, logical comparisons, and arithmetic. So, an expression like `inside <- x^2 + y^2 <= 1` is vectorized and is array aware in that it maintains the matrix dimensions. While the function `mean` will take arrays as arguments it returns but a single number and must be explicitly applied column-wise for this problem.  
 
 There is a useful lesson here that will appear again in Chapter \@ref(ch-beyond). Parallelization is not the first or only source of speed. Efficient serial work inside each process still matters. Adding cores to a computation that makes hundreds of thousands of interpreted function calls merely distributes inefficient work.
 
@@ -216,7 +216,7 @@ mean(unlist(sim_template(1234, 100, 1000000, 4)))
 This averages one million replications, each a collection of 100 virtual dartboard experiments, run across
 four cores. The square-root law from Chapter \@ref(ch-found) is at work here in that a hundred million dart throws bought us only about four decimals of accuracy.
 
-Some timing experiments (using R's bench library) produced results like those in Table \@ref(tab:pi-R-timing-table). What is being shown there is the median execution time, across ten consecutive runs, for  `sim_template` with the $\pi$ estimation worker when the sample size is 100, the number of replications is 1,000,000 and anywhere from 1 to 8 processors are employed for the computation. Two machines were used for comparison: an 8 core iMac and a 20 core ASUS laptop. The iMac has 4 performance and 4 efficiency cores while the ASUS has 8 performance and 12 efficiency cores. 
+Some timing experiments (using R's bench library) produced results like those in Table \@ref(tab:pi-R-timing-table). What is being shown there is the median execution time, across ten consecutive runs, for  `sim_template` with the $\pi$ estimation worker when the sample size is 100, the number of replications is 1,000,000 and anywhere from 1 to 8 processes are employed for the computation. Two machines were used for comparison: an 8 core iMac and a 20 core ASUS laptop. The iMac has 4 performance and 4 efficiency cores while the ASUS has 8 performance and 12 efficiency cores. 
 
 We obtain a modest increase in speed by going from serial to parallel with up to 4 processes. Going beyond 4 actually results in slower execution.
 
@@ -291,7 +291,8 @@ knitr::kable(
       "parentheses. Speedup is computed relative to the one-core",
       "execution on the same machine."
     )
-)
+) |>
+  kableExtra::kable_styling(latex_options = "hold_position")
 ```
 
 
@@ -328,9 +329,8 @@ worker <- function(n, set_up, ...){
   # set the generator seed and increment
   dqset.seed(c(seed_1, seed_2), c(stream_1, stream_2)) 
   
-  # array of random uniforms 
-  U <- matrix(dqrunif(n * n_reps), nrow = n, ncol =  n_reps)
-  
+  # array of random uniforms
+  U <- matrix(dqrunif(n * n_reps), nrow = n, ncol = n_reps)
   # quantile transformation
   X <- theta * tan(pi*(U - .5))
 
@@ -480,13 +480,14 @@ knitr::kable(
       "parentheses. Speedup is computed relative to the one-core",
       "execution on the same machine."
     )
-)
+) |>
+  kableExtra::kable_styling(latex_options = "hold_position")
 ```
 Figure \@ref(fig:cauchy-hist) shows a histogram created using a million sample IQRs from samples of size 100 obtained using `sim_template` with the Cauchy version of `sim_worker` and $\theta = 5$. Theory predicts our cloud of IQR values should look like a normal cloud centered at 5 with variance 0.6 for large values of `n`. An overlay of this particular normal density is shown with the histogram from which one might conclude that samples of size 100 are not large enough for the normal approximation to be very precise in the upper or lower tails of the IQR sampling distribution.
 
 Looking back it is worthwhile to contrast the objectives of our two examples. The estimation of $\pi$ was primarily a vehicle for introducing parallel simulation and independent random-number streams. The underlying Binomial model there is well understood and exploring the sampling distribution would provide little new information. This is why we gave it rather limited attention. In contrast, the Cauchy example illustrates one of the principal uses of simulation: investigating the finite-sample behavior of estimator sampling distributions when asymptotic theory may be suspect or unreliable.
 
-```{r cauchy-hist, fig.cap="Histogram of 1,000,000 Cauchy Scale Estimators", echo=FALSE, fig.height=3.7}
+```{r cauchy-hist, fig.cap="Histogram of 1,000,000 Cauchy Scale Estimators", echo=FALSE, fig.width=6.5, fig.height=4.8}
 library(latex2exp)
 out <- scan("cauchyIQR.txt")
 hist(out, breaks= 100,prob = TRUE, xlab = TeX(r"($\hat{\theta}$)"),main = "")
@@ -511,7 +512,7 @@ sim_template_serial <- function(seed, n, n_reps, ...){
   # set the seed for R's random number generator
   set.seed(seed)
   
-  #set up the rng
+  # set up the rng
   library(dqrng)
   dqRNGkind("pcg64")
   
@@ -576,9 +577,9 @@ Once `worker` receives the information in `set_up` it uses those details to set 
 
 Now let us deal with `sim_template:` the parallel version of `sim_template_serial.` The basic task has not changed. We want to obtain `n_reps` estimator values computed from samples of size `n.` But, the work will now be broken into chunks that will be handled by the individual worker processes.
 
-The start of `sim_template` is much the same as for `sim_template_serial` except that we load the `parallel` package to allow us to do parallel computations. These `library` calls sit inside the function deliberately: they keep `sim_template` self-contained, and the same convention lets each worker function carry its own package dependencies to the worker processes. Things change when we get ready to allocate tasks to the workers. If `n_reps` is a multiple of `n_cores,` then each processor will compute the estimator for `n_reps/n_cores` samples. But, that will not always be the case and there may be some left-over samples to be treated. Specifically, there may be a non-zero value for
+The start of `sim_template` is much the same as for `sim_template_serial` except that we load the `parallel` package to allow us to do parallel computations. These `library` calls sit inside the function deliberately: they keep `sim_template` self-contained, and the same convention lets each worker function carry its own package dependencies to the worker processes. Things change when we get ready to allocate tasks to the workers. If `n_reps` is a multiple of `n_cores,` then each process will compute the estimator for `n_reps/n_cores` samples. But, that will not always be the case and there may be some left-over samples to be treated. Specifically, there may be a non-zero value for
 ```{r eval =FALSE}
-remainder <- n_reps%%n_cores 
+remainder <- n_reps %% n_cores
 ```
 If this is not zero, it needs to be allocated across the workers in a way that balances the workload. The next bit of code carries out that operation:
 ```{r eval =FALSE}
@@ -586,12 +587,12 @@ If this is not zero, it needs to be allocated across the workers in a way that b
   remainder <- n_reps %% n_cores
   reps <- rep(base_reps, n_cores)
   
-  #load balance
+  # load balance
   for(i in seq_len(remainder)) reps[i] <- reps[i] + 1
 ```
 This code block begins by creating an array composed of the base value returned after integer division of `n_reps` by `n_cores`. If there is no remainder in this division we are done and each worker treats `base_reps` replications. On the other hand, a nonzero remainder causes the number of replications for the first `remainder` processes to be augmented by one.
 
-The next step is to find seeds and increments for each worker process that produce distinct streams. If there are `n_cores` processors to do the work we will need a separate seed and increment for each one's random number generator. The code
+The next step is to find seeds and increments for each worker process that produce distinct streams. If there are `n_cores` processes to do the work we will need a separate seed and increment for each one's random number generator. The code
 ```{r eval=FALSE}
   sv_list <- generateSeedVectors(n_cores)
   stream_list <- generateSeedVectors(n_cores)
@@ -633,7 +634,7 @@ The work is now distributed across the cluster using a parallel version of R's `
 
 This transmits the appropriate sub-lists from `set_up` to the individual processes and applies the `worker` function to each of them. Just as with `sim_template_serial` this information is used to set the seed and the increment of that process's particular version of PCG64 in `sim_worker` and produces an array of uniform random numbers determined by `n` and the number of replicate samples.
 
-The `worker` program performs its task and reports the outcome back to the main program when it is finished. This information is collected up and returned in `result` that contains `n_cores` vectors of values for the estimators and `sim_template` has concluded its work.
+The `worker` program performs its task and reports the outcome back to the main program when it is finished. This information is collected up and returned in `result`, which contains `n_cores` vectors of values for the estimators. At that point `sim_template` has concluded its work.
 
 ## A Note on Apply vs. Tidyverse
 

@@ -1,4 +1,3 @@
-
 # Practical Considerations {#ch-practical}
 
 The earlier chapters gave you a working formula. You write a worker function, hand it
@@ -198,7 +197,7 @@ limits. One stopwatch reading cannot tell signal from noise.
 
 Proper benchmarking tools exist to resolve precisely this issue. In R the two standard choices are
 the `bench` and `microbenchmark` packages and we have used `bench` to obtain the median times, etc., that were reported for our R code. Both libraries run your expression many times and report a
-distribution, a median and a spread, rather than a single number. They handle the details
+distribution, a median, and a spread, rather than a single number. They handle the details
 a hand-rolled timer gets wrong, such as warming up so the first slow run does not skew the
 result and accounting for garbage collection. A typical use looks like
 

@@ -86,7 +86,7 @@ beyond computing with just the CPU. There is an as yet untapped resource: the gr
 
 GPUs were originally developed to accelerate the rendering of images for video games and graphical interfaces. However, the recent growth of machine learning and artificial intelligence has accelerated GPU development to where modern GPUs now possess floating-point computational power that can also be exploited for simulation, numerical linear algebra and statistical computing.
 
-The key architectural difference between a CPU and a GPU lies in how each approaches computational work. A CPU contains a small number of sophisticated cores optimized for sequential tasks, branching logic and general-purpose operating system activity. CPUs excel when a program must make complicated decisions or rapidly switch between different types of operations. In contrast, a GPU contains a very large number of simpler arithmetic units designed to perform the same operation simultaneously across many pieces of data. In effect, a CPU is a small team of highly trained specialists while a GPU is a large workforce of less skilled laborers all performing the same repetitive calculation in tandem.
+The key architectural difference between a CPU and a GPU lies in how each approaches computational work. A CPU contains a small number of sophisticated cores optimized for sequential tasks, branching logic, and general-purpose operating system activity. CPUs excel when a program must make complicated decisions or rapidly switch between different types of operations. In contrast, a GPU contains a very large number of simpler arithmetic units designed to perform the same operation simultaneously across many pieces of data. In effect, a CPU is a small team of highly trained specialists while a GPU is a large workforce of less skilled laborers all performing the same repetitive calculation in tandem.
 
 From a parallel programming perspective, GPUs are fundamentally different from ordinary multicore CPU programming. In CPU-based parallelism we typically launch a modest number of worker processes. In contrast, GPU programming involves launching many lightweight computational tasks simultaneously. Each task may perform only a tiny amount of work, but the aggregate effect can be substantial.
 
@@ -152,7 +152,7 @@ import time
 import numpy as np
 from cauchy_gpu_worker import worker
 
-#simulation parameters
+# simulation parameters
 seed, n, n_reps, theta, n_runs = 1234, 100, 1000000, 5, 10
 
 # Untimed warmup
@@ -235,8 +235,6 @@ saved. And remember that the data now lives on someone else's computer, which ca
 be disqualifying for sensitive or regulated data regardless of cost. The cloud makes
 the most sense for occasional large or urgent runs, where buying and maintaining
 a big machine of your own would be overkill and you may need the capacity right now.
-
-\clearpage
 
 ## Beyond One Machine: Cluster Computing {#sec:cluster}
 

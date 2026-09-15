@@ -105,7 +105,7 @@ pi_hat
 Here we ran `sim_template` with 4 processes and the output is a 4 component list. Each element of the list is an array of 250000 estimates of $\pi$ obtained from 100 virtual dart throws. The arrays are concatenated and the mean of all the  million estimators is the resulting approximation to $\pi$. Again, the square-root law from Chapter \@ref(ch-found) means we only achieved three decimals of accuracy with a hundred million dart throws.
 
 Some timing experiments that employed the `perf_counter` timer from the Python `time` module produced the results in Table \@ref(tab:pi-python-timing-table).
-The table gives the median execution times across 10 runs for computing $\pi$  estimates  with `sim_template` when the sample size is 100 and there are a million replications. The worker count varies from 1 to 8. The ASUS machine reaches a speedup of about 3.25 with seven or eight processes, while the iMac reaches a maximum speedup of about 2.5 with seven processes.
+The table gives the median execution times across 10 runs for computing $\pi$  estimates  with `sim_template` when the sample size is 100 with a million replications.
 
 ```{r pi-python-timing-table, echo=FALSE}
 
@@ -196,8 +196,12 @@ knitr::kable(
       "parentheses. Speedup is computed relative to the one-core",
       "execution on the same machine."
     )
-)
+) |>
+  kableExtra::kable_styling(latex_options = "HOLD_position")
 ```
+
+The worker count varies from 1 to 8. The ASUS machine reaches a speedup of about 3.25 with seven or eight processes, while the iMac reaches a maximum speedup of about 2.5 with seven processes.
+
 
 ## Cauchy Data Revisited {#sec:cauchyagain}
 Let us now return to the Cauchy scale parameter model of Section \@ref(sec:cauchy). In that instance data is obtained by sampling from the Cauchy distribution with the objective being estimation of the scale parameter $\theta$. The estimator we consider is half of the sample interquartile range. The corresponding `sim_worker.py` code in this instance might look like
@@ -216,7 +220,9 @@ def worker(rg, n, n_reps, param_tuple):
 
     return theta_hat
 ```
-Here a trial or postulated value for the true scale parameter comes in from the `*args` argument to `sim_template` and is passed on to `worker` in `theta = param_tuple[0]`. Then, 
+Here a trial or postulated value for the true scale parameter comes in from the `*args` argument to `sim_template` and is passed on to `worker` in `theta = param_tuple[0]`.
+
+Then, 
 ```
 X = theta * np.tan(np.pi * (U - 0.5))
 ```
@@ -312,6 +318,7 @@ tab <-
 knitr::kable(
   tab,
   digits = 3,
+  position = "H",
   align = c("r", "r", "r", "r", "r"),
   col.names = c(
     "Cores",
@@ -342,7 +349,6 @@ Finally, before going parallel, a pool of `n_cores` worker processes is created 
 Because Python starts worker processes differently across operating systems, executable code that calls `sim_template` should be protected by an `if __name__ == "__main__":` guard: e.g., 
 ```
 from sim_template import sim_template
-
 if __name__ == "__main__":
     result = sim_template(1234, 100, 1000000, 4)
 ```

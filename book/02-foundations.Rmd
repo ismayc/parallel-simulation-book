@@ -7,7 +7,7 @@ If you have acquired a copy of this book it is very likely that you have an idea
 
 A simulation is an imitation of a real-world process. It can be a physical event; but, our focus is on virtual, statistical simulations that are carried out on a computer. In that context a simulation is merely this: you build an artificial data set under conditions you control, you compute the number (or numbers) you care about, and you repeat that many times. Each new data set represents an experiment and in combination they comprise a simulation experiment.  
 
-The conditions you control are the (assumed) probability framework that models the collection of data in some real world setting. The numbers you compute are statistics: quantitative information computed using only the (simulated) data values such as summary measures like the average, confidence intervals and test statistics.  If you can describe how your data are generated and write down
+The conditions you control are the (assumed) probability framework that models the collection of data in some real world setting. The numbers you compute are statistics: quantitative information computed using only the (simulated) data values such as summary measures like the average, confidence intervals, and test statistics.  If you can describe how your data are generated and write down
 the number you want from them, you can run a simulation experiment.
 
 Why repeat? Because any single data set is but a single draw from a random process
@@ -39,7 +39,7 @@ a high level discussion of random number generation that will set the stage for 
 ## What is a Random Number Generator? {#sec:rangen}
 In its simplest form, a random number generator is a numerical algorithm that is
 designed to produce a stream of numbers that behaves like a random sample from
-the uniform distribution. Random number generators have myriad practical applications in areas like digital security, computer gaming, sampling, gambling and lotteries and artificial intelligence. Our interest here is in using them for statistical simulation. 
+the uniform distribution. Random number generators have myriad practical applications in areas like digital security, computer gaming, sampling, gambling and lotteries, and artificial intelligence. Our interest here is in using them for statistical simulation. 
 
 Despite their name, random number generators are deterministic. The generated numbers depend on a value (or values) called the seed. Assuming it is
 implemented correctly, the sequence of values you produce with a random number generator is completely determined
@@ -47,11 +47,11 @@ by the choice of the seed. That is, given an identical seed, you'll always repla
 kind of generation is usually called pseudorandom rather than random. We'll often use the
 term "random" going forward; but, keep in mind that it's really pseudorandom.
 
-Although random number generators cannot produce truly random values, the numbers can appear random and pass statistical tests for randomness. That is, in fact, how generators are evaluated and there are suites of tests developed solely for that purpose. The classic example of such a suite is the Diehard tests developed by George Marsaglia. A more recent test battery is TestU01 from @lecuyer and we take it to be the modern standard for evaluating a generator. TestU01 contains three batteries of tests: Small Crush, Crush and Big Crush which contain 10, 96 and 106 tests, respectively.
+Although random number generators cannot produce truly random values, the numbers can appear random and pass statistical tests for randomness. That is, in fact, how generators are evaluated and there are suites of tests developed solely for that purpose. The classic example of such a suite is the Diehard tests developed by George Marsaglia. A more recent test battery is TestU01 from @lecuyer and we take it to be the modern standard for evaluating a generator. TestU01 contains three batteries of tests: Small Crush, Crush, and Big Crush which contain 10, 96, and 106 tests, respectively.
 
 Of course, we need to be able to simulate from probability distributions other than the uniform. Fortunately, that is not difficult. 
 
-Every probability distribution has a quantile or percentile function $Q$. The value of $Q(p)$ is the $p$th percentile of the distribution. In particular, $Q(.25), Q(.5)$ and $Q(.75)$ are the first quartile, median and third quartile, respectively. 
+Every probability distribution has a quantile or percentile function $Q$. The value of $Q(p)$ is the $p$th percentile of the distribution. In particular, $Q(.25), Q(.5)$, and $Q(.75)$ are the first quartile, median, and third quartile, respectively. 
 
 A key feature of the quantile function is that, if $U$ is uniformly distributed on $[0, 1]$, $Q(U)$ has the same distribution as the random variable $X$ with quantile function $Q$. So, suppose we have a target probability distribution in mind. To obtain a random sample from that statistical model we can proceed as follows.
 \begin{algobox}
@@ -65,9 +65,9 @@ Return the transformed values as a sample from the target distribution
 
 \end{algobox}
 
-An illustration of the algorithm at work is provided by Figure \@ref(fig:tranhist). There are two histograms in the figure. The top one corresponds to a random sample of 100,000 uniform random variables. The bottom one is the same sample after transformation using R's standard normal quantile function `qnorm`. The transformed data is therefore a pseudo-random sample from the standard normal distribution. The histogram certainly exhibits the characteristics we would expect from a normal random sample and goodness-of-fit tests do not reject that hypothesis.
+An illustration of the algorithm at work is provided by Figure \@ref(fig:tranhist). There are two histograms in the figure. The top one corresponds to a random sample of 100,000 uniform random variables. The bottom one is the same sample after transformation using R's standard normal quantile function `qnorm`. The transformed data is therefore a pseudo-random sample from the standard normal distribution. The histogram certainly exhibits the characteristics we would expect from a normal random sample and goodness-of-fit tests do not reject that hypothesis. We use this algorithm again in Chapters \@ref(ch-R) and \@ref(ch-python).
 
-```{r tranhist, eval = TRUE, echo = FALSE, fig.width=6, out.width="80%", fig.align="center", fig.cap="Uniform and normal histograms."}
+```{r tranhist, eval = TRUE, echo = FALSE, fig.width=6, out.width="57%", fig.align="center", fig.cap="Uniform and normal histograms."}
 
 par(mfrow = c(2, 1), mar = c(4, 4, 2, 1))
 set.seed(1234)
@@ -80,19 +80,17 @@ U <- dqrunif(100000)
 X <- qnorm(U)
 hist(U,
      main = "Uniforms",
-     prob = TRUE,
-     xlab = "U",
-     breaks = 100)
+       prob = TRUE,
+       xlab = "U",
+       breaks = 100)
 
 hist(X,
      main = "Standard normals",
-     breaks = 100,
-    prob = TRUE,
-          xlab = "X")
+       breaks = 100,
+      prob = TRUE,
+            xlab = "X")
 
 ```
-
-We will have occasion to use this algorithm in Chapters \@ref(ch-R) and \@ref(ch-python).  
 
 ## Accessible Warm-Up Examples
 
@@ -143,27 +141,27 @@ Return $\widehat{\pi}$
 It is worth reading this listing one line at a time, because most of the examples in the book
 have this same shape. The steps are:
 
-• Set the random seed to fix the starting point of the random number generator so
-the whole experiment can be reproduced exactly later.
+- Set the random seed to fix the starting point of the random number generator so
+  the whole experiment can be reproduced exactly later.
 
-• Start with hits set to 0 and use it to keep a running tally of virtual darts that land in the circle.
+- Start with hits set to 0 and use it to keep a running tally of virtual darts that land in the circle.
 
-• Throwing the dart `n` times is the experiment: each pass through the
-loop is one virtual dart thrown and one independent trial.
+- Throwing the dart `n` times is the experiment: each pass through the
+  loop is one virtual dart thrown and one independent trial.
 
-• In the interior loop the two uniform random numbers in $[-1, 1]$ locate the dart:
-a uniform draw means every position in that interval is equally likely, and using
-the interval from -1 to 1 for both $x$ and $y$ coordinates makes the dart land anywhere in the
-2-by-2 square with equal chance.
+- In the interior loop the two uniform random numbers in $[-1, 1]$ locate the dart:
+  a uniform draw means every position in that interval is equally likely, and using
+  the interval from -1 to 1 for both $x$ and $y$ coordinates makes the dart land anywhere in the
+  2-by-2 square with equal chance.
 
-• The logical `if` test asks whether the dart is inside the unit circle, because a
-point is in the circle when its distance from the origin is at most 1.
+- The logical `if` test asks whether the dart is inside the unit circle, because a
+  point is in the circle when its distance from the origin is at most 1.
 
-• When the test returns true we add one to hits so that, after the inside loop, the ratio of hits to `n`
-is the fraction of darts landing in the circle. Average the ones (in) and zeros (out) and multiply by 4 to have
-an estimate of $\pi$.
+- When the test returns true we add one to hits so that, after the inside loop, the ratio of hits to `n`
+  is the fraction of darts landing in the circle. Average the ones (in) and zeros (out) and multiply by 4 to have
+  an estimate of $\pi$.
 
-• The outer loop represents repeats of the basic experiment. It returns a vector of `n_reps` $\pi$ estimates that can be combined for a composite estimator and/or further analyzed to gain insight into the estimator's sampling distribution.
+- The outer loop represents repeats of the basic experiment. It returns a vector of `n_reps` $\pi$ estimates that can be combined for a composite estimator and/or further analyzed to gain insight into the estimator's sampling distribution.
 
 Because the estimator is an average of zeros and ones, its accuracy improves the way averages do:
 the error shrinks roughly like one divided by the square root of the number of darts or `n`.
@@ -210,18 +208,18 @@ Return matches / n\_reps
 This skeleton code is almost identical to the dartboard example. Only the middle
 section changes. Dissecting this line by line produces
 
-• Draw room_size birthdays, each uniformly distributed on the integers from 1 to 365, to fill a
-virtual room. Each virtual person gets a day of the year chosen uniformly, ignoring
-leap years and the small real-world bumps in the birth calendar, both of which
-barely move the answer.
+- Draw room_size birthdays, each uniformly distributed on the integers from 1 to 365, to fill a
+  virtual room. Each virtual person gets a day of the year chosen uniformly, ignoring
+  leap years and the small real-world bumps in the birth calendar, both of which
+  barely move the answer.
 
-• Determining if any two birthdays are equal again produces yes-or-no outcomes for the room;
+- Determining if any two birthdays are equal again produces yes-or-no outcomes for the room;
 
-• Each coincident birthday adds one to matches, and at the end the matches to
-n_reps fraction is the estimated probability of a shared birthday for that room size.
+- Each coincident birthday adds one to matches, and at the end the matches to
+  n_reps fraction is the estimated probability of a shared birthday for that room size.
 
-• Run this experiment to estimate the probability of a birthday match for a given room size. Then repeat the same basic experiment across a range of room sizes and you will see the curve rise steeply,
-passing one half at 23 people in the room and exceeding 99% by about 57.
+- Run this experiment to estimate the probability of a birthday match for a given room size. Then repeat the same basic experiment across a range of room sizes and you will see the curve rise steeply,
+  passing one half at 23 people in the room and exceeding 99% by about 57.
 
 __Will the experiment even detect the effect?__ This third example is closer to
 day-to-day data science. Before running an A/B test or a small study, you would like
@@ -353,13 +351,15 @@ each other's values; and even when they never overlap, one worker's stream is ju
 another's shifted along the same fixed list. In either case the draws are deterministically linked
 rather than independent and several workers quietly do related work. The
 presence of the extra workers buys you confidence you have not actually earned.
+Nor is the problem easy to catch: streams with strong built-in dependence can
+pass every test in the standard batteries [@ismay2013].
 
 Throughout this book we use the PCG64 generator developed by @oneill. It produces
 a very large number of independent streams that parallel code can access easily,
 and it passes the modern statistical-test batteries. It is available in R through the
 `dqrng` package, and it is Python's default generator. Appendix \@ref(app-pcg) covers how PCG64
 works internally. Appendix \@ref(app-rng) sketches alternatives for readers who want to compare PCG64 with other viable parallel options like
-MRG32k3a, Threefry and Philox.
+MRG32k3a, Threefry, and Philox.
 
 The third step is load balancing:
 the `n_reps` repetitions are split among the workers so that they finish at about the same time, which is what actually
@@ -409,7 +409,7 @@ The general lesson outlasts the specific generator: looking random in one dimens
 is not the same as being random and damaging correlations can lurk in higher
 dimensions where no one is looking. This is why serious generators are now vetted
 against demanding test batteries: the Diehard tests and especially TestU01 from
-L'Ecuyer and Simard (2007), whose Small, Medium, and Big Crush suites probe
+L'Ecuyer and Simard (2007), whose Small Crush, Crush, and Big Crush suites probe
 exactly these higher-dimensional structures. It is also why this book standardizes
 on the PCG64 random number generator rather than whatever a language happens to ship by default.
 
