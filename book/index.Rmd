@@ -1,6 +1,6 @@
 ---
 title: "Parallel Simulation Experiments on a Personal Computer"
-author: "R. L. Eubank and Chester Ismay"
+author: "Randall L. Eubank and Chester Ismay"
 date: "`r Sys.Date()`"
 knit: bookdown::render_book
 site: bookdown::bookdown_site
@@ -41,7 +41,7 @@ header-includes:
 <p style="text-align: center; font-size: 0.85em; color: #666;">*Preliminary cover. Final cover art is subject to change by the publisher.*</p>
 
 This is the online edition of *Parallel Simulation Experiments on a Personal
-Computer* by R. L. Eubank and Chester Ismay, published with CRC Press. It is
+Computer* by Randall L. Eubank and Chester Ismay, published with CRC Press. It is
 built from the same source as the print book.
 
 The accompanying code is available from the book's GitHub repository at
