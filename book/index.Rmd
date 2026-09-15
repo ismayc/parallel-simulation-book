@@ -45,6 +45,7 @@ This is the online edition of *Parallel Simulation Experiments on a Personal
 Computer* by R. L. Eubank and Chester Ismay, published with CRC Press. It is
 built from the same source as the print book.
 
-The accompanying code is available from the GitHub repository linked in the
-Preface. It includes the two simulation templates, every example's worker
-script, and a setup script for the required R and Python packages.
+The accompanying code is available from the book's GitHub repository at
+<https://github.com/ismayc/parallel-simulation-book>. It includes the two
+simulation templates, every example's worker script, and a setup script for
+the required R and Python packages.
