@@ -44,6 +44,15 @@ jobs:
         run: Rscript -e 'bookdown::render_book("index.Rmd", "bookdown::bs4_book")'
         working-directory: book
 
+      # Static assets referenced only from the HTML <head> (favicons, the
+      # social og-image) and the raw <img> cover are not picked up by
+      # bookdown's resource scan, so copy the images folder into the output.
+      - name: Copy static images (cover, og-image, favicons)
+        run: |
+          mkdir -p _book/images
+          cp images/*.png _book/images/
+        working-directory: book
+
       - name: Upload built site as artifact
         uses: actions/upload-artifact@v4
         with:

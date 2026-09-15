@@ -13,7 +13,6 @@ monofont: Menlo
 monofontoptions: "Scale=0.85"
 link-citations: yes
 url: https://parallel-simulation-book.netlify.app
-cover-image: images/cover.png
 description: "A practical guide to running parallel simulation experiments in R and Python on an ordinary personal computer."
 header-includes:
   - \usepackage{float}
@@ -35,7 +34,9 @@ header-includes:
 
 # Welcome {-}
 
-<img src="images/cover.png" width="350" alt="Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series" style="display: block; margin: 0 auto;"/>
+<div style="text-align: center; margin: 1em 0 1.25em;">
+  <img src="images/cover.png" width="350" alt="Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series" style="display: inline-block;"/>
+</div>
 
 <p style="text-align: center; font-size: 0.85em; color: #666;">*Preliminary cover. Final cover art is subject to change by the publisher.*</p>
 

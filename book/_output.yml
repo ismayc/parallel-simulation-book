@@ -16,5 +16,7 @@ bookdown::pdf_book:
   highlight_bw: true
 bookdown::bs4_book:
   css: style.css
+  includes:
+    in_header: head_custom.html
   theme:
     primary: "#2E5E82"
