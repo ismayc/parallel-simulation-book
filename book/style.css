@@ -37,3 +37,7 @@ pre code {
   display: inline-block;
   margin: 0;
 }
+/* alt text is kept on the <img> for accessibility; hide the visible caption */
+.book-cover .figcaption {
+  display: none;
+}
