@@ -30,6 +30,7 @@ jobs:
             any::dqrng
             any::matrixStats
             any::bench
+            any::kableExtra
             any::latex2exp
             any::lattice
             any::parallelly
