@@ -13,6 +13,7 @@ monofont: Menlo
 monofontoptions: "Scale=0.85"
 link-citations: yes
 url: https://parallel-simulation-book.netlify.app
+cover-image: images/cover.png
 description: "A practical guide to running parallel simulation experiments in R and Python on an ordinary personal computer."
 header-includes:
   - \usepackage{float}
@@ -33,6 +34,12 @@ header-includes:
 \frontmatter
 
 # Welcome {-}
+
+```{r cover, echo=FALSE, out.width="350px", fig.align="center", fig.alt="Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series"}
+knitr::include_graphics("images/cover.png")
+```
+
+<p style="text-align: center; font-size: 0.85em; color: #666;">*Preliminary cover. Final cover art is subject to change by the publisher.*</p>
 
 This is the online edition of *Parallel Simulation Experiments on a Personal
 Computer* by R. L. Eubank and Chester Ismay, published with CRC Press. It is
