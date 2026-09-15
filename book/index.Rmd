@@ -34,9 +34,9 @@ header-includes:
 
 # Welcome {-}
 
-<div style="text-align: center; margin: 1em 0 1.25em;">
-  <img src="images/cover.png" width="350" alt="Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series" style="display: inline-block;"/>
-</div>
+::: {.book-cover}
+![Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series](images/cover.png){width=350}
+:::
 
 <p style="text-align: center; font-size: 0.85em; color: #666;">*Preliminary cover. Final cover art is subject to change by the publisher.*</p>
 

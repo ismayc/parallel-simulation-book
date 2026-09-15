@@ -24,3 +24,16 @@ pre {
 pre code {
   white-space: inherit;
 }
+
+/* Cover on the Welcome page: centered, no figure box (bs4_book puts a
+   2px border on every .inline-figure; suppress it just for the cover). */
+.book-cover {
+  text-align: center;
+  margin: 1.25em 0 1.5em;
+}
+.book-cover .inline-figure {
+  border: none;
+  width: auto;
+  display: inline-block;
+  margin: 0;
+}
