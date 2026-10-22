@@ -16,26 +16,26 @@ argument instead of reading it from a fixed file name, and each ships the
 book's example workers, the timing helper, and a test suite pinned to the
 numbers printed in the book.
 
-- R: [simtemplate](https://github.com/ismayc/simtemplate)
+- R: [simstreams](https://github.com/ismayc/simstreams)
 
   ```r
   # install.packages("remotes")
-  remotes::install_github("ismayc/simtemplate")
+  remotes::install_github("ismayc/simstreams")
 
-  library(simtemplate)
+  library(simstreams)
   out <- sim_template(pi_worker, 1234, 100, 1000000, 4)
   mean(bind_results(out))
   ```
 
-- Python: [simtemplate-python](https://github.com/ismayc/simtemplate-python)
+- Python: [simstreams-python](https://github.com/ismayc/simstreams-python)
 
   ```
-  python3 -m pip install git+https://github.com/ismayc/simtemplate-python
+  python3 -m pip install git+https://github.com/ismayc/simstreams-python
   ```
 
   ```python
   import numpy as np
-  from simtemplate import sim_template, pi_worker
+  from simstreams import sim_template, pi_worker
 
   if __name__ == "__main__":
       out = sim_template(pi_worker, 1234, 100, 1000000, 4)
