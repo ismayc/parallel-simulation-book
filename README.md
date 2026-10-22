@@ -8,6 +8,43 @@ the book — `sim_template.R` (Chapter 3) and `sim_template.py` (Chapter 4) —
 together with the worker scripts for every example, the epidemic case study,
 the timing/benchmark drivers behind the book's tables, and the appendix code.
 
+## Packages
+
+The templates and workers are also available as installable packages, one
+per language. Each generalizes the book's template by taking the worker as an
+argument instead of reading it from a fixed file name, and each ships the
+book's example workers, the timing helper, and a test suite pinned to the
+numbers printed in the book.
+
+- R: [simtemplate](https://github.com/ismayc/simtemplate)
+
+  ```r
+  # install.packages("remotes")
+  remotes::install_github("ismayc/simtemplate")
+
+  library(simtemplate)
+  out <- sim_template(pi_worker, 1234, 100, 1000000, 4)
+  mean(bind_results(out))
+  ```
+
+- Python: [simtemplate-python](https://github.com/ismayc/simtemplate-python)
+
+  ```
+  python3 -m pip install git+https://github.com/ismayc/simtemplate-python
+  ```
+
+  ```python
+  import numpy as np
+  from simtemplate import sim_template, pi_worker
+
+  if __name__ == "__main__":
+      out = sim_template(pi_worker, 1234, 100, 1000000, 4)
+      print(np.concatenate(out).mean())
+  ```
+
+The scripts in this repository stay as printed in the book; the packages are
+for readers who want to run their own simulations without copying files.
+
 ## Setup
 
 Clone the repository, then install the packages the examples depend on
