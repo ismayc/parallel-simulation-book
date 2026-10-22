@@ -16,7 +16,8 @@ argument instead of reading it from a fixed file name, and each ships the
 book's example workers, the timing helper, and a test suite pinned to the
 numbers printed in the book.
 
-- R: [simstreams](https://github.com/ismayc/simstreams)
+- R: [simstreams](https://github.com/ismayc/simstreams), documented at
+  <https://ismayc.github.io/simstreams/>
 
   ```r
   # install.packages("remotes")
@@ -27,7 +28,8 @@ numbers printed in the book.
   mean(bind_results(out))
   ```
 
-- Python: [simstreams-python](https://github.com/ismayc/simstreams-python)
+- Python: [simstreams-python](https://github.com/ismayc/simstreams-python),
+  documented at <https://ismayc.github.io/simstreams-python/>
 
   ```
   python3 -m pip install git+https://github.com/ismayc/simstreams-python
