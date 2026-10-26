@@ -218,10 +218,10 @@ generateSeedVectors(1)
 ## [1] -1622172679  -597384213
 ```
 
-There are a couple of things this output demonstrates. First, `generateSeedVectors` returns the 2-dimensional vector of integers for seeding the generator in a list. Secondly, and somewhat surprisingly, it can produce negative numbers. But, the seeds for the generator are supposed to be non-negative!
+There are a couple of things this output demonstrates. First, `generateSeedVectors` returns the two-dimensional vector of integers for seeding the generator in a list. Secondly, and somewhat surprisingly, it can produce negative numbers. But, the seeds for the generator are supposed to be non-negative!
 
 The "problem" here is all related to how one interprets the bits for an integer's representation. R stores integers in a 32-bit 2's complement format with the most significant bit determining the sign. In contrast, the C++ implementation that underlies the code in `dqrng` views values received from R as unsigned 32-bit integers. The sign bit simply becomes the coefficient for $2^{31}$ in their binary representation.
 
-Setting the seed and increment for PCG64 in R requires two 2-dimensional vectors of 32-bit integers: one vector for the seed and one for the increment. We have already seen that `generateSeedVectors` can be used to provide such quantities. The vectors obtained in this manner will suffice for setting the seed of the generator and they also can be used to set the increment or stream. There is a safeguard in the underlying C++ `dqrng` code that ensures the increment that is used is odd.
+Setting the seed and increment for PCG64 in R requires a pair of two-dimensional vectors of 32-bit integers: one vector for the seed and one for the increment. We have already seen that `generateSeedVectors` can be used to provide such quantities. The vectors obtained in this manner will suffice for setting the seed of the generator, and they also can be used to set the increment or stream. There is a safeguard in the underlying C++ `dqrng` code that ensures the increment that is used is odd.
 
 PCG64 is the default random number generator in Python. The seed and increment are derived using SeedSequence, which uses a hashing technique to convert any user input into a high-quality 128-bit internal state and a fixed odd 128-bit increment. For parallel work the PCG64 bit generator utilizes the NumPy.random `SeedSequence.spawn` method. This is the strategy employed in `sim_template.py` in Chapter \@ref(ch-python).

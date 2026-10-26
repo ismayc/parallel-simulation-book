@@ -60,7 +60,7 @@ the speed-up you can actually expect by running some small experiments and then 
 The second limit is memory as described in Section \@ref(sec:memory) rather than speed. Each worker process gets its own
 copy of the data, so running on `n_cores` cores can mean `n_cores` copies in RAM at once. You will
 recognize this case because memory use climbs while adding cores and that actually makes things slower. The fix is therefore not more parallelism but more RAM, fewer simultaneous
-workers, or a leaner data layout: for example loading the shared data set once in a
+workers, or a leaner data layout: for example, loading the shared data set once in a
 form the workers can read without duplicating it.
 
 The third limit is breadth. You have a whole grid of parameter settings, say 500
@@ -86,7 +86,7 @@ beyond computing with just the CPU. There is an as yet untapped resource: the gr
 
 GPUs were originally developed to accelerate the rendering of images for video games and graphical interfaces. However, the recent growth of machine learning and artificial intelligence has accelerated GPU development to where modern GPUs now possess floating-point computational power that can also be exploited for simulation, numerical linear algebra and statistical computing.
 
-The key architectural difference between a CPU and a GPU lies in how each approaches computational work. A CPU contains a small number of sophisticated cores optimized for sequential tasks, branching logic, and general-purpose operating system activity. CPUs excel when a program must make complicated decisions or rapidly switch between different types of operations. In contrast, a GPU contains a very large number of simpler arithmetic units designed to perform the same operation simultaneously across many pieces of data. In effect, a CPU is a small team of highly trained specialists while a GPU is a large workforce of less skilled laborers all performing the same repetitive calculation in tandem.
+The key architectural difference between a CPU and a GPU lies in how each approaches computational work. A CPU contains a small number of sophisticated cores optimized for sequential tasks, branching logic, and general-purpose operating system activity. CPUs excel when a program must make complicated decisions or rapidly switch between different types of operations. In contrast, a GPU contains a very large number of simpler arithmetic units designed to perform the same operation simultaneously across many pieces of data. In effect, a CPU is a small team of highly trained specialists, while a GPU is a large workforce of less skilled laborers all performing the same repetitive calculation in tandem.
 
 From a parallel programming perspective, GPUs are fundamentally different from ordinary multicore CPU programming. In CPU-based parallelism we typically launch a modest number of worker processes. In contrast, GPU programming involves launching many lightweight computational tasks simultaneously. Each task may perform only a tiny amount of work, but the aggregate effect can be substantial.
 
@@ -210,7 +210,7 @@ shared. You run exactly the same `sim_template` call you have been running and y
 copy the results back, often just a small file of summaries. Then you terminate the
 rental. That last step is not optional housekeeping; it is where the cost is decided.
 Cost is the decision that matters most, and a back-of-the-envelope number makes it
-concrete. Cloud machines are priced at roughly a few cents per core-hour. A 64-core machine for a three-hour run
+concrete. Cloud machines are priced at roughly a few cents per core-hour. A 64-core machine for a 3-hour run
 is then somewhere around ten dollars, which is trivial next to the days of your time it
 saves. The genuine money sink is not the run; it is a powerful machine left switched
 on and idle for a week because someone forgot about it. Treat automatic shutdown at the
@@ -328,7 +328,7 @@ and can that part be done at the same time?
 
 ## Chapter Summary
 
-In this chapter we looked past the single laptop. We began with how to tell that you have genuinely outgrown your machine, rather than merely written slow code, and what the cheapest next step is in each case. From there we surveyed the options. A GPU pays off for large, highly repetitive numerical work, though not for the branching, sequential logic of a model like the epidemic in Section \@ref(sec:migration). A cloud instance gives you more cores or memory for a while, and the `sim_template` code runs on it unchanged. A computing cluster goes further still, coordinating many machines through a job scheduler when one is no longer enough. We also stepped beyond the kinds of problems the rest of the book has assumed, to Markov chains, hidden Markov models, Markov chain Monte Carlo, and agent-based and discrete-event simulations, where the independence that makes parallelism easy is partly hidden and has to be sought out.
+In this chapter, we looked past the single laptop. We began with how to tell that you have genuinely outgrown your machine, rather than merely written slow code, and what the cheapest next step is in each case. From there we surveyed the options. A GPU pays off for large, highly repetitive numerical work, though not for the branching, sequential logic of a model like the epidemic in Section \@ref(sec:migration). A cloud instance gives you more cores or memory for a while, and the `sim_template` code runs on it unchanged. A computing cluster goes further still, coordinating many machines through a job scheduler when one is no longer enough. We also stepped beyond the kinds of problems the rest of the book has assumed, to Markov chains, hidden Markov models, Markov chain Monte Carlo, and agent-based and discrete-event simulations, where the independence that makes parallelism easy is partly hidden and has to be sought out.
 
 None of these is a recipe to lift straight from the page; each is a direction to explore when the need arises, and the surrounding technology changes quickly. What does not change is the question: which parts of the work are independent, and can those parts be done at the simultaneously? Carry that question with you, and the specific tool, whichever it turns out to be, becomes a detail.
 

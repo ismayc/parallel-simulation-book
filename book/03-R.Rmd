@@ -184,7 +184,7 @@ draws all the  random numbers the worker needs to do its computations. The `x` a
 ```  
 pi_hat <- 4 * colMeans(x^2 + y^2 <= 1)
 ```
-puts everything together. It computes a logical array with `TRUE` for points that fall in the circle and `FALSE` otherwise. The logicals evaluate numerically as 1 and 0 respectively so that `colMeans` returns the proportion of hits in the circle for that particular replication or column. Finally `pi_hat` is returned as an `n_reps` long vector, with one estimate per replication. 
+puts everything together. It computes a logical array with `TRUE` for points that fall in the circle and `FALSE` otherwise. The logicals evaluate numerically as 1 and 0, respectively, so that `colMeans` returns the proportion of hits in the circle for that particular replication or column. Finally `pi_hat` is returned as an `n_reps` long vector, with one estimate per replication. 
 
 An alternative way to compute the $\pi$ estimators here is
 ```
@@ -305,9 +305,9 @@ These timing results are a bit disappointing but not unexpected. The problem is 
 ## Cauchy Data {#sec:cauchy}
 In underwater acoustics random "pops" or noise bursts from sources such as marine life, equipment, or geological activity produce occasional spikes in the received signal strength. We can model these amplitude outliers with a Cauchy distribution. Then, simulation experiments allow us to explore such things as detector thresholds and false-alarm rates in sonar arrays.
 
-To use `sim_template` in this setting we must generate data by sampling from a Cauchy distribution with $\theta$ a scale parameter that must be estimated. An estimator one might consider in this setting is half of the sample interquartile range (IQR).
+To use `sim_template` in this setting, we must generate data by sampling from a Cauchy distribution with $\theta$, a scale parameter that must be estimated. An estimator one might consider in this setting is half of the sample interquartile range (IQR).
 
-Why the IQR instead of something more familiar? The mean and standard deviation for the Cauchy distribution do not exist and their sample parallels are unstable statistics. In contrast the sample IQR remains an interpretable, well-behaved summary measure.
+Why the IQR instead of something more familiar? The mean and standard deviation for the Cauchy distribution do not exist, and their sample parallels are unstable statistics. In contrast, the sample IQR remains an interpretable, well-behaved summary measure.
 
 An appropriate `sim_worker` function for the Cauchy case might now take the form
 ```{r, eval=FALSE}
@@ -387,7 +387,7 @@ This produces 20 estimators (5 per process) of $\theta$ from samples of 100 Cauc
 
 Observe that the `...` argument of `sim_template` has now been replaced by 5. This is passed on to become the value of the corresponding argument for `worker`. So, 5 is the value and sole component of the `param_list` variable in `sim_worker` and we are assessing how well our scale parameter estimator performs when the true scale parameter is 5.
 
-Some timing experiments produced results like those given in Table \@ref(tab:cauchy-R-timing-table). Realistically, this problem is too small to merit a parallel treatment and one has to boost the number of samples fairly high to get any benefit out of using more than one worker process. Still, when the number of samples is large enough there is a substantial time improvement and even the efficiency cores appear to contribute at a somewhat reduced rate. The maximum speedup is about 3.2 on the iMac using six processes and 4.7 on the ASUS using eight processes.
+Some timing experiments produced results like those given in Table \@ref(tab:cauchy-R-timing-table). Realistically, this problem is too small to merit a parallel treatment, and one has to boost the number of samples fairly high to get any benefit out of using more than one worker process. Still, when the number of samples is large enough, there is a substantial time improvement, and even the efficiency cores appear to contribute at a somewhat reduced rate. The maximum speedup is about 3.2 on the iMac using six processes and 4.7 on the ASUS using eight processes.
 
 ```{r cauchy-R-timing-table, echo=FALSE}
 
@@ -555,7 +555,7 @@ creates a list, `set_up,` that holds the number of samples to be generated and t
   worker(n, set_up, ...)
 ```
 
-Note that the `...` argument to `sim_template_serial` is also sent on to `worker.` Recall we used this to set the value of the scale parameter in the Cauchy example of the previous section and this is its purpose more generally: namely, to specify the values of the model parameters that will be used in the simulation experiment.
+Note that the `...` argument to `sim_template_serial` is also sent on to `worker.` Recall we used this to set the value of the scale parameter in the Cauchy example of the previous section, and this is its purpose more generally: namely, to specify the values of the model parameters that will be used in the simulation experiment.
 
 Once `worker` receives the information in `set_up` it uses those details to set the seed and increment of the PCG64 generator via the `dqset.seed` function from the `dqrng` package. The `...` argument is turned into a list of model parameters and the `n` by `n_reps` array of uniform random samples is created. The body of the worker function would therefore contain code of the form
 

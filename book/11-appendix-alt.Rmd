@@ -139,7 +139,7 @@ It is readily available in R through the parallel package but is not part of Pyt
 
 A different approach is represented by counter-based generators such as Threefry and Philox from @salmon. These generators do not advance by a recurrence in the usual sense. Instead, they apply a deterministic transformation to a counter. A commonly used version of Threefry has a period of $2^{128}$ and produces $2^{64}$ independent streams. Philox has period $2^{256}$ and produces at least $2^{64}$ non-overlapping number streams. These generators are available in R through the `dqrng` package. In Python Philox can be found in NumPy.random with Threefry in the `randomgen` module.
 
-## The tale of RANDU
+## The Tale of RANDU
 
 The infamous RANDU is an LCG used on IBM mainframes in the 1960s and 1970s that became the default random number generator in some widely used software.
 It provides a notorious example of a poorly chosen linear congruential generator whose outputs, when viewed in three dimensions, lie on a small number of planes rather than filling the space uniformly. Its widespread use led to unreliable simulation results and motivated the development of more rigorous tests for random number generators such as TestU01.
@@ -157,9 +157,9 @@ state_{t+2} = 6\cdot state_{t+1} - 9\cdot state_t \pmod{2^{31}}
 This has the consequence that when you plot the triples
 $(state_t, state_{t+1}, state_{t+2})$ instead of filling the cube, they fall on only 15 parallel planes. This was discovered by @marsaglia1968.
 
-Figure \@ref(fig:randu-lattice) makes RANDU's failure visible. The trick is that a single viewpoint is not convincing: from most angles the points look like a fuzzy cube. The structure only jumps out when the cube is rotated. The figure shows the two rotations that make it clearest: a steep one, and a nearly edge-on one, where the points separate into about fifteen thin parallel sheets with empty bands between. A good generator would fill the cube uniformly from both angles.
+Figure \@ref(fig:randu-lattice) makes RANDU's failure visible. The trick is that a single viewpoint is not convincing: from most angles the points look like a fuzzy cube. The structure only jumps out when the cube is rotated. The figure shows the two rotations that make it clearest: a steep one, and a nearly edge-on one, where the points separate into about 15 thin parallel sheets with empty bands between. A good generator would fill the cube uniformly from both angles.
 
-```{r randu-lattice, flowkeep=TRUE, echo=FALSE, fig.height=8.5, fig.width=5.8, out.height="60%", fig.cap="RANDU triples viewed from two rotations. The edge-on view reveals approximately fifteen parallel planes."}
+```{r randu-lattice, flowkeep=TRUE, echo=FALSE, fig.height=8.5, fig.width=5.8, out.height="60%", fig.cap="RANDU triples viewed from two rotations. The edge-on view reveals approximately 15 parallel planes."}
 n <- 4000; m <- 2^31
 s <- numeric(n + 2); s[1] <- 1
 for (t in 1:(n + 1)) s[t + 1] <- (65539 * s[t]) %% m

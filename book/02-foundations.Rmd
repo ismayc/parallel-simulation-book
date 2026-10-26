@@ -2,8 +2,8 @@
 Chapter \@ref(ch-intro) framed the goal. We need to investigate the properties of a statistical measure under repeated sampling. In practice that means running repeated experiments in a
 controlled environment. The modern venue for such a study is simulation on a computer: the data scientist's laboratory.
 
-## What is a Simulation?
-If you have acquired a copy of this book it is very likely that you have an idea of what the term simulation means. But, it is worthwhile to give it a precise meaning here. In particular, it is useful to clarify the difference between the general definition and the connotation we will use in the book. 
+## What Is a Simulation?
+If you have acquired a copy of this book, it is very likely that you have an idea of what the term "simulation" means. But, it is worthwhile to give it a precise meaning here. In particular, it is useful to clarify the difference between the general definition and the connotation we will use in the book. 
 
 A simulation is an imitation of a real-world process. It can be a physical event; but, our focus is on virtual, statistical simulations that are carried out on a computer. In that context a simulation is merely this: you build an artificial data set under conditions you control, you compute the number (or numbers) you care about, and you repeat that many times. Each new data set represents an experiment and in combination they comprise a simulation experiment.  
 
@@ -33,10 +33,10 @@ how much would the answer change for a new data set? If the statistical procedur
 produces a confidence interval or test statistic, you count how often that interval contains the true value or the test rejects the null model when it is false. Bias is being off-target on average; variability is the scatter of the generated numbers; coverage is how often your stated (confidence) net actually
 catches the numerical "fish"; power is the proportion of times your test rejects a false model.
 
-The driving force behind any computer simulation experiment is its random number generator that produces the data. This suggests we should explore that subject before going further. Appendix \@ref(app-rng) and \@ref(app-pcg) provide some directed discussion of the topic. The next section gives
-a high level discussion of random number generation that will set the stage for the work that follows.
+The driving force behind any computer simulation experiment is its random number generator that produces the data. This suggests we should explore that subject before going further. Appendices \@ref(app-rng) and \@ref(app-pcg) provide some directed discussion of the topic. The next section gives
+a high-level discussion of random number generation that will set the stage for the work that follows.
 
-## What is a Random Number Generator? {#sec:rangen}
+## What Is a Random Number Generator? {#sec:rangen}
 In its simplest form, a random number generator is a numerical algorithm that is
 designed to produce a stream of numbers that behaves like a random sample from
 the uniform distribution. Random number generators have myriad practical applications in areas like digital security, computer gaming, sampling, gambling and lotteries, and artificial intelligence. Our interest here is in using them for statistical simulation. 
@@ -151,7 +151,7 @@ have this same shape. The steps are:
 
 - In the interior loop the two uniform random numbers in $[-1, 1]$ locate the dart:
   a uniform draw means every position in that interval is equally likely, and using
-  the interval from -1 to 1 for both $x$ and $y$ coordinates makes the dart land anywhere in the
+  the interval from $-1$ to 1 for both $x$ and $y$ coordinates makes the dart land anywhere in the
   2-by-2 square with equal chance.
 
 - The logical `if` test asks whether the dart is inside the unit circle, because a
@@ -168,7 +168,7 @@ the error shrinks roughly like one divided by the square root of the number of d
 That square-root law is worth internalizing because it governs almost every Monte
 Carlo estimate you will ever compute. It means accuracy is expensive. To halve the
 error you must quadruple the work. A few thousand darts pin down only the first
-digit or two of pi, and getting a couple more digits reliably takes on the order of a
+digit or two of $\pi$, and getting a couple more digits reliably takes on the order of a
 million throws. Slow convergence like this is precisely why we need a way to speed up the computation.
 
 __The birthday problem.__ How many people must be in a room before two of them

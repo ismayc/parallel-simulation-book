@@ -1,7 +1,7 @@
 # Case Study: Segmented Regression with Bootstrapping in R {#ch-csR}
 The parameter estimation problems in Chapter \@ref(ch-R) were deliberately lightweight. Nonetheless, they illustrated the central idea we have built on here: compute your estimator from data obtained from some specified model, then draw a fresh data set and compute it again, over and over. The resulting estimator values when taken all together provide an empirical assessment of the *sampling distribution* of the estimator. It is that distribution that tells us how much trust to place in any single estimate. The Cauchy example was a rudimentary but thorough illustration of how simulation can approximate the sampling distribution for a parameter estimator.
 
-In general, however, both the modelling and estimation phases of `sim_worker` will be much more involved than what we saw in Chapter \@ref(ch-R). In particular, parameter estimation typically requires optimization of some performance criterion. With that in mind we now expand our horizons and demonstrate how `sim_template` can be used effectively to obtain information about the sampling distributions of point and interval estimators in a more demanding environment.
+In general, however, both the modeling and estimation phases of `sim_worker` will be much more involved than what we saw in Chapter \@ref(ch-R). In particular, parameter estimation typically requires optimization of some performance criterion. With that in mind we now expand our horizons and demonstrate how `sim_template` can be used effectively to obtain information about the sampling distributions of point and interval estimators in a more demanding environment.
 
 ## Problem Setting and Data Generation
 Suppose we can assume there is a linear relationship between a response and an independent variable. But, unlike simple linear regression, the model is segmented. There is one regression line that applies up to a point $\theta$, then there is a jump and a different line takes over on the other side. Figure \@ref(fig:pwlinear) shows a picture of the general idea.
@@ -96,7 +96,7 @@ the `generateSeedVectors` function. The next step is to generate the vector of n
 
 The independent variable in the model, `t`, is composed of `n` uniformly spaced points in the interval $[0, 1]$ with `n` the sample size. This vector of values is translated into two "predictor" variables: `t*(t <= theta)` and `t*(t > theta)`. These are products of `t` with vectors of `TRUE/FALSE` values indicating the location of the elements of `t` relative to `theta`. The logical constants assume values of 1 and 0 in the products to create the piecewise linear regression curve.
 
-By choosing `sigma` = .25, `beta_1` = 1, `beta_2` = 1.5 and `theta` = .5 in `dat_gen` we arrive at the data in Figure \@ref(fig:pwlinear).
+By choosing `sigma` = .25, `beta_1` = 1, `beta_2` = 1.5, and `theta` = .5 in `dat_gen` we arrive at the data in Figure \@ref(fig:pwlinear).
 
 ## Model Fitting
 
@@ -378,7 +378,7 @@ worker <- function(n, set_up, ...) {
 }
 ```
 
-The first step in the above listing is to set the seed and increment of the generator using the information in `set_up`. Then, the model parameters are recovered from the `...` argument. Next the array of random normal errors are created using `dqrnorm`. Each column of this matrix is then transformed into data from the change point model using the imported parameter values for the two slopes `beta_1` and `beta_2`, the standard deviation `sigma` and the change-point `theta`. From there the sum-of-squares function is minimized using a 100 point blind random search for a starting value followed by an application of the Brent method in `optim.`
+The first step in the above listing is to set the seed and increment of the generator using the information in `set_up`. Then, the model parameters are recovered from the `...` argument. Next the array of random normal errors are created using `dqrnorm`. Each column of this matrix is then transformed into data from the change point model using the imported parameter values for the two slopes `beta_1` and `beta_2`, the standard deviation `sigma` and the change-point `theta`. From there the sum-of-squares function is minimized using a 100-point blind random search for a starting value followed by an application of the Brent method in `optim.`
 
 That brings us to the bootstrap step. The fit to the response vector and the vector of residuals are calculated and then used to create `B` bootstrap response vectors. For each one of these a corresponding bootstrap estimator `theta_hat_star` is calculated and the .025 and .975 percentiles of the resulting distribution are evaluated. This produces `n_reps` estimators of $\theta$ and their associated 95% bootstrap confidence intervals that are returned by the program.
 
@@ -526,9 +526,8 @@ knitr::kable(
 
 ## Chapter Summary
 
-In this chapter we put `sim_template` to work on a more substantive problem: esti-
-mating the change point in a segmented regression model. Standard large-sample
-theory does not suggest confidence interval formulas in this case and we instead tried a bootstrap approach.
+In this chapter we put `sim_template` to work on a more substantive problem: estimating the change point in a segmented regression model. Standard large-sample
+theory does not suggest confidence interval formulas in this case, and we instead tried a bootstrap approach.
 
 The pattern that emerged in this chapter demonstrated how a real research question can be formulated to fit the parallel framework with
 minimal adjustment. The `sim_worker` function does the substantive work, data generation, estimation, and the residual bootstrap, while `sim_template` repeats it across processes. Simulation also gave us an avenue to fill the theoretical gaps. We empirically evaluated coverage rates and interval lengths across different parameter settings which showed us cases where the estimator worked

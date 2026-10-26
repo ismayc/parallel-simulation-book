@@ -34,7 +34,7 @@ Every parallel call in this book asks you for the same number, `n_cores`.  The q
 that choice does more for your wall-clock time than almost anything else. To choose well
 you have to know what you are selecting from, and in this instance the machine can be less than forthcoming.
 
-The obvious move is to ask the computer how many cores it has. In R that is
+The obvious move is to ask the computer how many cores it has. In R, that is
 
 ```{r, eval = FALSE}
 library(parallel)
@@ -276,8 +276,7 @@ project/
   data/       inputs, treated as read-only
 ```
 
-is enough. The value is not tidiness for its own sake; it is that anyone, including you in six
-months, can see at a glance where the simulation is defined, how it was run, and where its
+is enough. The value is not tidiness for its own sake; it is that anyone, including you in 6 months, can see at a glance where the simulation is defined, how it was run, and where its
 output went. That is the difference between code that produced a result once and code that can
 produce it again.
 

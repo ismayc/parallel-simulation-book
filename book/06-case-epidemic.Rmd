@@ -5,7 +5,7 @@ The basic premise of the SIRD  model is that we have a population where some num
 
 Simulation provides a means to observe the model in action and thereby realize the consequences of various parameter choices. The use of multiple processes in this setting furnishes a pathway for migration through inter-process communication. In that sense it provides a scenario where parallel computation can be used not just for speed up but as a way to model interacting populations. 
 
-The development that follows has two primary objectives. First, it will demonstrate how a minimally altered `sim_template` program can be used to address a problem that is substantially more complex than the earlier embarrassingly parallel scenarios of Chapters \@ref(ch-found) through \@ref(ch-csR). Secondly, it will speak to the thought process that goes into the construction of algorithms and code that support a rich, involved modelling framework.       
+The development that follows has two primary objectives. First, it will demonstrate how a minimally altered `sim_template` program can be used to address a problem that is substantially more complex than the earlier embarrassingly parallel scenarios of Chapters \@ref(ch-found) through \@ref(ch-csR). Secondly, it will speak to the thought process that goes into the construction of algorithms and code that support a rich, involved modeling framework.       
 
 ## SIRD: Variable Infection Rates {#sec:varinfect}
 
@@ -513,7 +513,7 @@ if __name__ == "__main__":
     print(mailbox_demo())
 ```
 
-The listing creates a shared dictionary object for three worker processes. Recall, that a dictionary is a data structure composed of (key, value) pairs. In this instance, the keys are the process identification numbers, either 0, 1 or 2, and the value or data components are lists. There is also a shared `barrier` object whose purpose is to synchronize writing and reading operations. Both the shared dictionary and barrier objects are created in the calling program `mailbox_demo`, bundled into a `set_up` list and sent to  the worker function via `starmap`. On return to `mailbox_demo` the dictionary comprehension for `final_mailboxes` creates an ordinary (not shared) dictionary whose values are ordinary (not shared) lists that persist after the manager is shut down. `items()` is a dictionary method. It returns the dictionary’s key-value pairs.
+The listing creates a shared dictionary object for three worker processes. Recall that a dictionary is a data structure composed of (key, value) pairs. In this instance, the keys are the process identification numbers, either 0, 1, or 2, and the value or data components are lists. There is also a shared `barrier` object whose purpose is to synchronize writing and reading operations. Both the shared dictionary and barrier objects are created in the calling program `mailbox_demo`, bundled into a `set_up` list and sent to  the worker function via `starmap`. On return to `mailbox_demo` the dictionary comprehension for `final_mailboxes` creates an ordinary (not shared) dictionary whose values are ordinary (not shared) lists that persist after the manager is shut down. `items()` is a dictionary method. It returns the dictionary’s key-value pairs.
 
 Once we enter the worker function, process 0 writes to the process 1 list and then process 1 assigns the process 1 mailbox contents to process 2. Process 2 merely appends 200 to the data for process 0. The output from the program should look like
 ```
