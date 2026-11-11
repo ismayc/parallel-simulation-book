@@ -109,4 +109,4 @@ knitr::include_graphics(
 )
 ```
 
-As noted in Chapter \@ref(ch-python) any Python script that creates a Pool, Manager, or other multiprocessing object should protect executable code with an if __name__ == "__main__": block. This is particularly important on macOS and Windows, where child processes are started using the spawn method. Running this code directly from the terminal without the guard will create a chain of spawned processes, hang up and never finish. 
+As noted in Chapter \@ref(ch-python) any Python script that creates a Pool, Manager, or other multiprocessing object should protect executable code with an `if __name__ == "__main__":` block. This is particularly important on macOS and Windows, where child processes are started using the spawn method. Running this code directly from the terminal without the guard will create a chain of spawned processes, hang up and never finish. 
