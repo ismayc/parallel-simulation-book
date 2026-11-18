@@ -54,6 +54,17 @@ jobs:
           cp images/*.png _book/images/
         working-directory: book
 
+      # bs4_book's template hard-codes <meta name="twitter:card" content="summary">,
+      # and head_custom.html adds summary_large_image for the og-image. Drop the
+      # template's tag so each page carries exactly one twitter:card.
+      - name: Remove the duplicate twitter:card tag
+        run: |
+          perl -0pi -e 's{<meta name="twitter:card" content="summary"\s*/?>\s*}{}g' _book/*.html
+          dup=$(grep -L 'twitter:card" content="summary_large_image"' _book/*.html || true)
+          left=$(grep -l 'twitter:card" content="summary"' _book/*.html || true)
+          if [ -n "$dup$left" ]; then echo "twitter:card check failed: $dup $left"; exit 1; fi
+        working-directory: book
+
       - name: Upload built site as artifact
         uses: actions/upload-artifact@v4
         with:
