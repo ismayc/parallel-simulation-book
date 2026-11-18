@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>A Running the Code | Parallel Simulation Experiments on a Personal Computer</title>
+<meta name="author" content="Randall L. Eubank and Chester Ismay">
+<meta name="description" content="A.1 Interactive Execution Our recommended IDEs follow those stated in the Preface: Positron, which handles both R and Python; RStudio, which remains a solid choice for R alone; and IDLE, the bare...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="A Running the Code | Parallel Simulation Experiments on a Personal Computer">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://parallel-simulation-book.netlify.app/app-run.html">
+<meta property="og:description" content="A.1 Interactive Execution Our recommended IDEs follow those stated in the Preface: Positron, which handles both R and Python; RStudio, which remains a solid choice for R alone; and IDLE, the bare...">
+<meta name="twitter:title" content="A Running the Code | Parallel Simulation Experiments on a Personal Computer">
+<meta name="twitter:description" content="A.1 Interactive Execution Our recommended IDEs follow those stated in the Preface: Positron, which handles both R and Python; RStudio, which remains a solid choice for R alone; and IDLE, the bare...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<!-- Favicons and web icons --><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#02172C">
+<!-- Social share (Open Graph + Twitter) --><meta property="og:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Running the Code | Parallel Simulation Experiments on a Personal Computer, Chapman &amp; Hall/CRC Data Science Series">
+<meta name="twitter:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Parallel Simulation Experiments on a Personal Computer</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="preface.html">Preface</a></li>
+<li><a class="" href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></li>
+<li><a class="" href="ch-found.html"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="" href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></li>
+<li><a class="" href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></li>
+<li><a class="" href="ch-csR.html"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="" href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></li>
+<li><a class="" href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></li>
+<li><a class="" href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="" href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></li>
+<li class="book-part">Appendices</li>
+<li><a class="active" href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="" href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="" href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="app-run" class="section level1" number="10">
+<h1>
+<span class="header-section-number">A</span> Running the Code<a class="anchor" aria-label="anchor" href="#app-run"><i class="fas fa-link"></i></a>
+</h1>
+<div id="interactive-execution" class="section level2" number="10.1">
+<h2>
+<span class="header-section-number">A.1</span> Interactive Execution<a class="anchor" aria-label="anchor" href="#interactive-execution"><i class="fas fa-link"></i></a>
+</h2>
+<p>Our recommended IDEs follow those stated in the Preface: Positron, which handles both R and
+Python; RStudio, which remains a solid choice for R alone; and IDLE, the
+bare bones Python option. There are certainly fancier development environments. But, these are relatively simple and do the job. Code can be loaded and run interactively from the console command line. This is a plus because interactive execution encourages experimentation. Simulation studies are rarely run once. Parameters change, bugs are corrected, and new questions emerge during the analysis. Working directly from the console provides a workflow that supports this exploratory process.</p>
+<p>To work interactively one loads the function of interest into the console with <code>source</code> in R and <code>import</code> in Python and then runs the program by entering the function’s name with its associated arguments. For example, in R</p>
+<div class="sourceCode" id="cb87"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="st">"sim_template.R"</span><span class="op">)</span></span>
+<span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu">sim_template</span><span class="op">(</span><span class="fl">1234</span>, <span class="fl">100</span>, <span class="fl">20</span>, <span class="fl">4</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">out</span>, <span class="va">round</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [[1]]
+## [1] 5.930 4.992 4.470 4.336 4.306
+##
+## [[2]]
+## [1] 4.627 6.108 4.543 4.708 4.395
+##
+## [[3]]
+## [1] 5.243 5.121 4.692 4.362 3.357
+##
+## [[4]]
+## [1] 4.281 7.403 5.368 5.100 5.264</code></pre>
+<p>repeats, with rounded output, our Cauchy example of Section <a href="ch-R.html#sec:cauchy">3.3</a>. Similarly in Python</p>
+<div class="sourceCode" id="cb89"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb89-1"><a href="app-run.html#cb89-1" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb89-2"><a href="app-run.html#cb89-2" tabindex="-1"></a><span class="im">from</span> sim_template <span class="im">import</span> sim_template</span>
+<span id="cb89-3"><a href="app-run.html#cb89-3" tabindex="-1"></a>out <span class="op">=</span> sim_template(<span class="dv">1234</span>, <span class="dv">100</span>, <span class="dv">20</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
+<span id="cb89-4"><a href="app-run.html#cb89-4" tabindex="-1"></a>np.<span class="bu">round</span>(out, <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>## array([[5.621, 5.955, 5.26 , 4.612, 5.325],
+##        [4.698, 5.995, 6.151, 5.02 , 5.016],
+##        [5.352, 6.227, 4.562, 5.257, 5.833],
+##        [4.806, 5.437, 4.913, 5.42 , 5.474]])</code></pre>
+<p>recreates (with rounding) the Cauchy example from Section <a href="ch-python.html#sec:cauchyagain">4.3</a>.</p>
+<p>A caveat here is that you must be in the directory that contains the file you <code>source</code> or <code>import</code>. In R you use <code>getwd</code> and <code>setwd</code> to find and set the current working directory. For Python you must first import the <code>os</code> module and then the parallels of the R commands are <code>os.getcwd</code> and <code>os.chdir</code>.</p>
+<p>In the book’s code repository the R and Python scripts live in <code>R/</code> and <code>python/</code> subdirectories, so “the directory that contains the file” means one of those two after cloning. Each of these directories contains a copy of <code>sim_worker</code>—holding the <span class="math inline">\(\pi\)</span> worker, our first running example—alongside the named workers for the other examples (<code>IQR_worker.R</code>, <code>regression_worker.R</code>, <code>cauchy_worker.py</code>, <code>epidemic_worker.py</code>, and so on). To reproduce a particular example, copy the corresponding named worker over <code>sim_worker.R</code> or <code>sim_worker.py</code> and run <code>sim_template</code> as shown above; the Cauchy transcripts in this appendix were produced exactly that way, with the contents of <code>IQR_worker.R</code> standing in as <code>sim_worker.R</code>.</p>
+<p>For the purist we should observe that there is one “IDE” that everyone likely has where both R and Python code can be executed: namely, the terminal (MacOS and Linux) or Windows terminal (Windows). Set the shell directory to the place where your code resides. Then, enter R or python3 on the command line to start an R or Python session. After that the source/import commands will load your code and you can run it directly.</p>
+</div>
+<div id="plotting-epidemic-trajectories" class="section level2" number="10.2">
+<h2>
+<span class="header-section-number">A.2</span> Plotting Epidemic Trajectories<a class="anchor" aria-label="anchor" href="#plotting-epidemic-trajectories"><i class="fas fa-link"></i></a>
+</h2>
+<p>It’s hard to appreciate the material in Chapter <a href="ch-pandemic.html#ch-pandemic">6</a> without pictures. The numbers in the output from <code>epidemic_driver</code> are overwhelming unless they are summarized in some way and it’s hard to beat a picture when it comes to that. The code below will take the output from <code>epidemic_driver</code>, the number of the processes/towns and an optional file name as input and create a plot of the data with a specified name (i.e., <code>f_name</code>).</p>
+<div class="sourceCode" id="cb91"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb91-1"><a href="app-run.html#cb91-1" tabindex="-1"></a><span class="im">from</span> epidemic_driver <span class="im">import</span> epidemic_driver</span>
+<span id="cb91-2"><a href="app-run.html#cb91-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb91-3"><a href="app-run.html#cb91-3" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb91-4"><a href="app-run.html#cb91-4" tabindex="-1"></a></span>
+<span id="cb91-5"><a href="app-run.html#cb91-5" tabindex="-1"></a><span class="kw">def</span> plot_epidemic(history, f_name <span class="op">=</span> <span class="va">None</span>):</span>
+<span id="cb91-6"><a href="app-run.html#cb91-6" tabindex="-1"></a>    <span class="co"># convert list to array</span></span>
+<span id="cb91-7"><a href="app-run.html#cb91-7" tabindex="-1"></a>    history <span class="op">=</span> np.array(history)</span>
+<span id="cb91-8"><a href="app-run.html#cb91-8" tabindex="-1"></a>    <span class="cf">if</span> history.ndim <span class="op">==</span> <span class="dv">3</span>:</span>
+<span id="cb91-9"><a href="app-run.html#cb91-9" tabindex="-1"></a>        history <span class="op">=</span> np.vstack(history)</span>
+<span id="cb91-10"><a href="app-run.html#cb91-10" tabindex="-1"></a>    days <span class="op">=</span> np.arange(history.shape[<span class="dv">1</span>])</span>
+<span id="cb91-11"><a href="app-run.html#cb91-11" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(history.shape[<span class="dv">0</span>]):</span>
+<span id="cb91-12"><a href="app-run.html#cb91-12" tabindex="-1"></a>        plt.plot(days, history[i, :], alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb91-13"><a href="app-run.html#cb91-13" tabindex="-1"></a></span>
+<span id="cb91-14"><a href="app-run.html#cb91-14" tabindex="-1"></a>    plt.xlabel(<span class="st">"Day"</span>)</span>
+<span id="cb91-15"><a href="app-run.html#cb91-15" tabindex="-1"></a>    plt.ylabel(<span class="st">"Infected"</span>)</span>
+<span id="cb91-16"><a href="app-run.html#cb91-16" tabindex="-1"></a>    plt.title(<span class="st">"Epidemic trajectories"</span>)</span>
+<span id="cb91-17"><a href="app-run.html#cb91-17" tabindex="-1"></a>    plt.savefig(f_name, dpi<span class="op">=</span><span class="dv">300</span>)</span>
+<span id="cb91-18"><a href="app-run.html#cb91-18" tabindex="-1"></a>    plt.show()</span>
+<span id="cb91-19"><a href="app-run.html#cb91-19" tabindex="-1"></a></span>
+<span id="cb91-20"><a href="app-run.html#cb91-20" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb91-21"><a href="app-run.html#cb91-21" tabindex="-1"></a></span>
+<span id="cb91-22"><a href="app-run.html#cb91-22" tabindex="-1"></a>    town <span class="op">=</span> <span class="dv">3</span>  <span class="co"># process to plot</span></span>
+<span id="cb91-23"><a href="app-run.html#cb91-23" tabindex="-1"></a>    out <span class="op">=</span> epidemic_driver(</span>
+<span id="cb91-24"><a href="app-run.html#cb91-24" tabindex="-1"></a>        <span class="dv">1234</span>, <span class="co"># seed</span></span>
+<span id="cb91-25"><a href="app-run.html#cb91-25" tabindex="-1"></a>        <span class="dv">30</span>,   <span class="co"># days</span></span>
+<span id="cb91-26"><a href="app-run.html#cb91-26" tabindex="-1"></a>        <span class="dv">30</span>,   <span class="co"># n_reps</span></span>
+<span id="cb91-27"><a href="app-run.html#cb91-27" tabindex="-1"></a>        <span class="dv">4</span>,    <span class="co"># n_cores</span></span>
+<span id="cb91-28"><a href="app-run.html#cb91-28" tabindex="-1"></a>        <span class="dv">1000</span>, <span class="co"># pop_size</span></span>
+<span id="cb91-29"><a href="app-run.html#cb91-29" tabindex="-1"></a>        <span class="dv">20</span>,   <span class="co"># initial_infected</span></span>
+<span id="cb91-30"><a href="app-run.html#cb91-30" tabindex="-1"></a>        <span class="fl">0.05</span>, <span class="co"># death_prob</span></span>
+<span id="cb91-31"><a href="app-run.html#cb91-31" tabindex="-1"></a>        <span class="dv">5</span>,    <span class="co"># contacts_per_day</span></span>
+<span id="cb91-32"><a href="app-run.html#cb91-32" tabindex="-1"></a>        <span class="dv">3</span>,    <span class="co"># recovery_days</span></span>
+<span id="cb91-33"><a href="app-run.html#cb91-33" tabindex="-1"></a>        <span class="dv">10</span>,   <span class="co"># n_migrants</span></span>
+<span id="cb91-34"><a href="app-run.html#cb91-34" tabindex="-1"></a>        <span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.30</span> <span class="co"># infection_prob</span></span>
+<span id="cb91-35"><a href="app-run.html#cb91-35" tabindex="-1"></a>    )</span>
+<span id="cb91-36"><a href="app-run.html#cb91-36" tabindex="-1"></a></span>
+<span id="cb91-37"><a href="app-run.html#cb91-37" tabindex="-1"></a>    plot_epidemic(out[town], <span class="st">"epidemic_plot.png"</span>)</span></code></pre></div>
+<p>By modifying the epidemic parameters you can see how they affect trajectories. The program is currently set to show the trajectories for process 3.</p>
+<p>Running the code from the terminal goes something like this. First, enter this on the command line:</p>
+<pre><code>% python3 plot_epidemic.py</code></pre>
+<p>Wait a few seconds and your plot will appear. If you have furnished a file name to <code>plot_epidemic</code> a hard copy of the figure will appear in the shell’s working directory. In this case it is a file named <code>epidemic_plot.png</code>. That is what is shown in Figure <a href="app-run.html#fig:epidemic-example">A.1</a>.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:epidemic-example"></span>
+<img src="epidemic_plot.png" alt="Epidemic trajectories" width="44%" height="80%" keepaspectratio><p class="caption">
+Figure A.1: Epidemic trajectories
+</p>
+</div>
+<p>As noted in Chapter <a href="ch-python.html#ch-python">4</a> any Python script that creates a Pool, Manager, or other multiprocessing object should protect executable code with an <code>if __name__ == "__main__":</code> block. This is particularly important on macOS and Windows, where child processes are started using the spawn method. Running this code directly from the terminal without the guard will create a chain of spawned processes, hang up and never finish.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></div>
+<div class="next"><a href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#app-run"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="nav-link" href="#interactive-execution"><span class="header-section-number">A.1</span> Interactive Execution</a></li>
+<li><a class="nav-link" href="#plotting-epidemic-trajectories"><span class="header-section-number">A.2</span> Plotting Epidemic Trajectories</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Parallel Simulation Experiments on a Personal Computer</strong>" was written by Randall L. Eubank and Chester Ismay. It was last built on 2026-11-18.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

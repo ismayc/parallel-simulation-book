@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>5 Case Study: Segmented Regression with Bootstrapping in R | Parallel Simulation Experiments on a Personal Computer</title>
+<meta name="author" content="Randall L. Eubank and Chester Ismay">
+<meta name="description" content="The parameter estimation problems in Chapter 3 were deliberately lightweight. Nonetheless, they illustrated the central idea we have built on here: compute your estimator from data obtained from...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="5 Case Study: Segmented Regression with Bootstrapping in R | Parallel Simulation Experiments on a Personal Computer">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://parallel-simulation-book.netlify.app/ch-csR.html">
+<meta property="og:description" content="The parameter estimation problems in Chapter 3 were deliberately lightweight. Nonetheless, they illustrated the central idea we have built on here: compute your estimator from data obtained from...">
+<meta name="twitter:title" content="5 Case Study: Segmented Regression with Bootstrapping in R | Parallel Simulation Experiments on a Personal Computer">
+<meta name="twitter:description" content="The parameter estimation problems in Chapter 3 were deliberately lightweight. Nonetheless, they illustrated the central idea we have built on here: compute your estimator from data obtained from...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<!-- Favicons and web icons --><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#02172C">
+<!-- Social share (Open Graph + Twitter) --><meta property="og:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="5 Case Study: Segmented Regression with Bootstrapping in R | Parallel Simulation Experiments on a Personal Computer, Chapman &amp; Hall/CRC Data Science Series">
+<meta name="twitter:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Parallel Simulation Experiments on a Personal Computer</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="preface.html">Preface</a></li>
+<li><a class="" href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></li>
+<li><a class="" href="ch-found.html"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="" href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></li>
+<li><a class="" href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></li>
+<li><a class="active" href="ch-csR.html"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="" href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></li>
+<li><a class="" href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></li>
+<li><a class="" href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="" href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></li>
+<li class="book-part">Appendices</li>
+<li><a class="" href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="" href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="" href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="ch-csR" class="section level1" number="5">
+<h1>
+<span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R<a class="anchor" aria-label="anchor" href="#ch-csR"><i class="fas fa-link"></i></a>
+</h1>
+<p>The parameter estimation problems in Chapter <a href="ch-R.html#ch-R">3</a> were deliberately lightweight. Nonetheless, they illustrated the central idea we have built on here: compute your estimator from data obtained from some specified model, then draw a fresh data set and compute it again, over and over. The resulting estimator values when taken all together provide an empirical assessment of the <em>sampling distribution</em> of the estimator. It is that distribution that tells us how much trust to place in any single estimate. The Cauchy example was a rudimentary but thorough illustration of how simulation can approximate the sampling distribution for a parameter estimator.</p>
+<p>In general, however, both the modeling and estimation phases of <code>sim_worker</code> will be much more involved than what we saw in Chapter <a href="ch-R.html#ch-R">3</a>. In particular, parameter estimation typically requires optimization of some performance criterion. With that in mind we now expand our horizons and demonstrate how <code>sim_template</code> can be used effectively to obtain information about the sampling distributions of point and interval estimators in a more demanding environment.</p>
+<div id="problem-setting-and-data-generation" class="section level2" number="5.1">
+<h2>
+<span class="header-section-number">5.1</span> Problem Setting and Data Generation<a class="anchor" aria-label="anchor" href="#problem-setting-and-data-generation"><i class="fas fa-link"></i></a>
+</h2>
+<p>Suppose we can assume there is a linear relationship between a response and an independent variable. But, unlike simple linear regression, the model is segmented. There is one regression line that applies up to a point <span class="math inline">\(\theta\)</span>, then there is a jump and a different line takes over on the other side. Figure <a href="ch-csR.html#fig:pwlinear">5.1</a> shows a picture of the general idea.</p>
+<div class="figure">
+<span style="display:block;" id="fig:pwlinear"></span>
+<img src="prng_files/figure-html/pwlinear-1.png" alt="Change-point Data. At this scale the vertical lines for $\theta$ and $\hat\theta$ overlap almost completely." width="624"><p class="caption">
+Figure 5.1: Change-point Data. At this scale the vertical lines for <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\hat\theta\)</span> overlap almost completely.
+</p>
+</div>
+<p>There is a lot going on in Figure <a href="ch-csR.html#fig:pwlinear">5.1</a>. But, focus your attention on the solid curve that represents the population mean function. Here we see random scatter around a broken line with a discontinuity at <span class="math inline">\(\theta\)</span> = .5. Models like this arise in a variety of contexts. For example, in Economics changes in regulations or tariffs can produce sharp changes in regression regimes. Simulating from such models facilitates forecasting the progression of interest rates, economic indicators, etc.</p>
+<p>To make life simple we will assume normal random disturbances or errors for our regression model with some associated, unknown, standard deviation. The code listing below will produce data from such a model given choices for its parameters.</p>
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dat_gen</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">theta</span>, <span class="va">beta_1</span>, <span class="va">beta_2</span>, <span class="va">sigma</span><span class="op">)</span><span class="op">{</span></span>
+<span></span>
+<span>  <span class="co"># set the seed for R's random number generator</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
+<span>  </span>
+<span>  <span class="co"># install and seed the PCG64 random number generator</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqRNGkind</a></span><span class="op">(</span><span class="st">"pcg64"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fu"><a href="https://daqana.github.io/dqrng/reference/generateSeedVectors.html">generateSeedVectors</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, <span class="fu"><a href="https://daqana.github.io/dqrng/reference/generateSeedVectors.html">generateSeedVectors</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> </span>
+<span></span>
+<span>  <span class="co"># array of normals with standard deviation sigma</span></span>
+<span>  <span class="va">epsilon</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqrnorm</a></span><span class="op">(</span><span class="va">n</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="va">sigma</span><span class="op">)</span></span>
+<span>  </span>
+<span>  <span class="co"># uniformly spaced predictor variable</span></span>
+<span>  <span class="va">t</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="va">n</span><span class="op">/</span><span class="va">n</span></span>
+<span>  </span>
+<span>  <span class="co"># response vector with slopes beta_1, beta_2 and change point theta</span></span>
+<span>  <span class="va">y</span> <span class="op">&lt;-</span> <span class="va">beta_1</span><span class="op">*</span><span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&lt;=</span> <span class="va">theta</span><span class="op">)</span> <span class="op">+</span> <span class="va">beta_2</span><span class="op">*</span><span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&gt;</span> <span class="va">theta</span><span class="op">)</span> <span class="op">+</span> <span class="va">epsilon</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html">return</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>t <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>The beginning of the listing follows the now familiar pattern of invoking the PCG64 generator from the <code>dqrng</code> package and then setting its seed and increment with
+the <code>generateSeedVectors</code> function. The next step is to generate the vector of normal random errors. That is accomplished with the <code>dqrnorm</code> function from the <code>dqrng</code> library. The way we have done it by first specifying <code>dqRNGkind("pcg64")</code> means that the bit sequence produced by PCG64 will be used along with a fast algorithm to produce pseudo-random normal deviates with standard deviation <code>sigma</code>. The independent streams aspect of PCG64 therefore carries over to the sequences of random normals.</p>
+<p>The independent variable in the model, <code>t</code>, is composed of <code>n</code> uniformly spaced points in the interval <span class="math inline">\([0, 1]\)</span> with <code>n</code> the sample size. This vector of values is translated into two “predictor” variables: <code>t*(t &lt;= theta)</code> and <code>t*(t &gt; theta)</code>. These are products of <code>t</code> with vectors of <code>TRUE/FALSE</code> values indicating the location of the elements of <code>t</code> relative to <code>theta</code>. The logical constants assume values of 1 and 0 in the products to create the piecewise linear regression curve.</p>
+<p>By choosing <code>sigma</code> = .25, <code>beta_1</code> = 1, <code>beta_2</code> = 1.5, and <code>theta</code> = .5 in <code>dat_gen</code> we arrive at the data in Figure <a href="ch-csR.html#fig:pwlinear">5.1</a>.</p>
+</div>
+<div id="model-fitting" class="section level2" number="5.2">
+<h2>
+<span class="header-section-number">5.2</span> Model Fitting<a class="anchor" aria-label="anchor" href="#model-fitting"><i class="fas fa-link"></i></a>
+</h2>
+<p>The goal of all this is estimation of <span class="math inline">\(\theta\)</span>. But, there are other parameters that must also be estimated. The trick for doing that is to observe that suitable values for <code>beta_1</code>, <code>beta_2</code> and <code>sigma</code> can be calculated directly given any specific choice
+for <span class="math inline">\(\theta\)</span>. Code that does this for the coefficients looks like</p>
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fit_theta</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">theta</span>, <span class="va">t</span>, <span class="va">y</span><span class="op">)</span><span class="op">{</span></span>
+<span>  </span>
+<span>  <span class="co"># design matrix</span></span>
+<span>  <span class="va">X_theta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&lt;=</span> <span class="va">theta</span><span class="op">)</span>, <span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&gt;</span> <span class="va">theta</span><span class="op">)</span><span class="op">)</span></span>
+<span>  </span>
+<span>  <span class="co"># least-squares fit</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/lmfit.html">lm.fit</a></span><span class="op">(</span><span class="va">X_theta</span>, <span class="va">y</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>This creates the design matrix <code>X_theta</code> of “predictor” variables and then uses <code>lm.fit</code> to estimate the regression coefficients conditional on the value of <code>theta</code> used in <code>X_theta</code>. The <code>lm.fit</code> function is a computationally efficient alternative to the model based <code>lm</code> function. This is important when fitting many regressions like we will here.</p>
+<p>The <code>lm.fit</code> function returns several fit related quantities including <code>fitted.values</code> and <code>coefficients</code> as well as <code>residuals</code>. For example, in the case of <code>theta</code> = 0.5008354 the fitted coefficients for the two line segments and the standard deviation estimator are found to be</p>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">200</span></span>
+<span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu">dat_gen</span><span class="op">(</span><span class="va">n</span>, <span class="fl">.5</span>, <span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">.25</span><span class="op">)</span></span>
+<span><span class="va">t</span> <span class="op">&lt;-</span> <span class="va">out</span><span class="op">$</span><span class="va">t</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="va">out</span><span class="op">$</span><span class="va">y</span></span>
+<span><span class="va">reg_fit</span> <span class="op">&lt;-</span> <span class="fu">fit_theta</span><span class="op">(</span><span class="fl">0.5008354</span>, <span class="va">t</span>, <span class="va">y</span><span class="op">)</span></span>
+<span><span class="va">sig_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">reg_fit</span><span class="op">$</span><span class="va">residuals</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">/</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">reg_fit</span><span class="op">$</span><span class="va">coefficients</span>, <span class="va">sig_hat</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##        x1        x2           
+## 1.1406857 1.5239528 0.2527598</code></pre>
+<p>These correspond to the estimated mean curve in Figure <a href="ch-csR.html#fig:pwlinear">5.1</a>. The estimated values can be compared to 1, 1.5 and .25 which were the true values that produced the data.</p>
+<p>But, why use this particular choice for <code>theta</code>?
+That question leads us into the problem of how to estimate <span class="math inline">\(\theta\)</span>.</p>
+<p>We have seen that for any given <span class="math inline">\(\theta\)</span> we can compute the least-squares fit to the data. But, which of all these possible fits should we choose. An intuitive response is to say “select the one that best fits the data.” Of course that begs the question of what
+you mean by best. For our purposes we will define “best” as the estimator <span class="math inline">\(\hat\theta\)</span> of <span class="math inline">\(\theta\)</span> that minimizes the residual sum-of-squares</p>
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">SSE</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">theta</span>, <span class="va">t</span>, <span class="va">y</span><span class="op">)</span><span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu">fit_theta</span><span class="op">(</span><span class="va">theta</span>, <span class="va">t</span>, <span class="va">y</span><span class="op">)</span><span class="op">$</span><span class="va">residuals</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Using this function we find</p>
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">SSE</span><span class="op">(</span><span class="fl">.5</span>, <span class="va">t</span>, <span class="va">y</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 12.7775</code></pre>
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">SSE</span><span class="op">(</span><span class="fl">0.5008354</span>, <span class="va">t</span>, <span class="va">y</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 12.7775</code></pre>
+<p>So, this mysterious value 0.5008354 for <code>theta</code> fits the data exactly as well as the true value of the change point parameter. That is no accident: none of the observed <code>t</code> values fall between .5 and 0.5008354, so the two choices produce the same design matrix and hence the same least-squares fit. In fact, if we were to search over all of the unit interval we would find that no break point does better. The value 0.5008354 attains the global minimum of the residual sum-of-squares and that is how we plan to find our estimator <span class="math inline">\(\hat\theta\)</span> of <span class="math inline">\(\theta\)</span> in general.</p>
+<p>The question now becomes one of optimization of the residual sum-of-squares criterion. A plot of that function for our example data set is shown in Figure <a href="ch-csR.html#fig:sse">5.2</a>. It has several peaks and valleys which would pose problems for most minimization algorithms, which typically assume a simple bowl-like shape for the function being minimized. Of course, if you start at the right location a local bowl shape can often be expected.</p>
+<div class="figure">
+<span style="display:block;" id="fig:sse"></span>
+<img src="prng_files/figure-html/sse-1.png" alt="Residual Sum of Squares" width="80%"><p class="caption">
+Figure 5.2: Residual Sum of Squares
+</p>
+</div>
+<p>The key then is to find the right starting point. For that purpose one can use a global random search. For instance, use a uniform random number generator to scatter points over the interval <span class="math inline">\([0, 1]\)</span>, evaluate the <code>SSE</code> criterion at each of them and retain the one that returns the smallest value. Code that accomplishes this with 100 search points takes the form:</p>
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">trial_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># compute SSE for each trial value</span></span>
+<span><span class="va">sse_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">trial_values</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">SSE</span><span class="op">(</span><span class="va">x</span>, t <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># find the minimizer of sse_vals</span></span>
+<span><span class="va">theta_start</span> <span class="op">&lt;-</span> <span class="va">trial_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="va">sse_vals</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<p>For our example data set we find <code>theta_start</code> = 0.5009544. The next step is to combine this good starting point with a numerical minimization procedure. For that purpose we choose Brent’s method from R’s <code>optim</code> function.</p>
+<p>Since we know <span class="math inline">\(\theta\)</span> is in the interval <span class="math inline">\([0, 1]\)</span> we can take <code>lower</code> = 0 and <code>upper</code> = 1 for those Brent parameters. Combining this with our rough estimator <code>theta_start</code> as a starting or initial evaluation point gives</p>
+<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">theta_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/optim.html">optim</a></span><span class="op">(</span><span class="va">theta_start</span>, <span class="va">SSE</span>, y <span class="op">=</span> <span class="va">y</span>, t <span class="op">=</span> <span class="va">t</span>,</span>
+<span>                   method <span class="op">=</span> <span class="st">"Brent"</span>, lower <span class="op">=</span> <span class="fl">0</span>, upper <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">par</span></span></code></pre></div>
+<p>which produces <span class="math inline">\(\hat{\theta}\)</span> = 0.5008354 as an estimator of the slope change point and solves the mystery.</p>
+<p>So, now we have a method for estimating <span class="math inline">\(\theta\)</span>. How can we expect this approach to work in practice?</p>
+<p>Some answers exist in the statistics literature. <span class="citation">Bai (<a href="references.html#ref-bai">1996</a>)</span> shows that <span class="math inline">\(\hat\theta\)</span> converges
+to the true change point in a probabilistic sense as the sample size grows large. But, the standard
+textbook recipe for a confidence interval does not apply here. For a 95% interval that recipe pretends that <span class="math inline">\(\hat\theta\)</span> is approximately normal for large <code>n</code>, then adds and subtracts two standard errors.
+Among other things this formulation assumes that the regression function is smooth in <span class="math inline">\(\theta\)</span>, and ours has a discontinuity. So, we need an alternative approach such as the bootstrap which may or may not be effective.</p>
+<p>This places us in new territory. The Cauchy and <span class="math inline">\(\pi\)</span> estimation examples of the previous two chapters used simulation in a confirmatory capacity. The theoretical (e.g., large sample) properties of the estimators were known and the simulation investigated how well they held in practice. In contrast, for the segmented regression problem, the available theory is rather sparse moving our purpose to one of exploration rather than confirmation. We are not attempting to establish general theoretical properties of the estimator. Instead, we will use simulation to identify features that appear promising, diagnose potential problems, and formulate questions for further study. Specific issues to be addressed are</p>
+<ul>
+<li>Does the point estimator appear centered near the true change point?</li>
+<li>Does its sampling distribution resemble a normal distribution?</li>
+<li>Do the bootstrap confidence intervals attain their nominal coverage levels?</li>
+</ul>
+</div>
+<div id="bootstrapping-and-interval-estimation" class="section level2" number="5.3">
+<h2>
+<span class="header-section-number">5.3</span> Bootstrapping and Interval Estimation<a class="anchor" aria-label="anchor" href="#bootstrapping-and-interval-estimation"><i class="fas fa-link"></i></a>
+</h2>
+<p>To this point we have studied an estimator by simulating from a model whose parameters we specify at the outset. For a real physical experiment the parameters are generally unknown and we cannot generate fresh data at will. The <em>bootstrap</em> is a clever way around this seeming impasse. It treats the single data set you actually collected as a stand-in for the population and re-samples from it to mimic the experience of gathering many new data sets. Each re-sample produces another estimate, and the spread of those estimates approximates the estimator’s sampling distribution. One method of bootstrapping in regression models treats the fitted residuals as if they were the real random errors, re-samples from them (with replacement) to make
+many bootstrap synthetic data sets that are then fitted with the model.</p>
+<p>There is reason for caution when bootstrapping our particular discontinuous regression model. A small alteration of the change point can move an observation abruptly from one regression segment to the other. The residual sum-of-squares is therefore not a smooth function of the change-point parameter, and its minimizer need not have the usual approximately normal sampling distribution. The residual bootstrap also treats the fitted discontinuity at <span class="math inline">\(\hat{\theta}\)</span> as if it were the true one. It can reproduce random variation around that fitted curve, but it may not fully reproduce the uncertainty associated with locating the jump itself. As a result, the bootstrap distribution can understate or otherwise misrepresent the sampling variability of <span class="math inline">\(\hat{\theta}\)</span>, particularly when the change point is near a boundary and relatively few observations lie between it and the end of the interval.</p>
+<p>So, how will the bootstrap perform for our least-squares estimator of the regression change point? One option is to just start simulating and find out. To begin, let us work our way through the construction of bootstrap percentile intervals for the data in Figure <a href="ch-csR.html#fig:pwlinear">5.1</a>. The first step is to obtain the fitted values and residuals corresponding to the estimated value <code>theta_hat</code> = 0.5008354 as in</p>
+<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># design matrix with estimated change point</span></span>
+<span><span class="va">X_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&lt;=</span> <span class="va">theta_hat</span><span class="op">)</span>, <span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&gt;</span> <span class="va">theta_hat</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># least squares fit</span></span>
+<span><span class="va">reg_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lmfit.html">lm.fit</a></span><span class="op">(</span><span class="va">X_hat</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># fitted regression function</span></span>
+<span><span class="va">mu_hat</span> <span class="op">&lt;-</span> <span class="va">reg_fit</span><span class="op">$</span><span class="va">fitted.values</span></span>
+<span></span>
+<span><span class="co"># residuals</span></span>
+<span><span class="va">e</span> <span class="op">&lt;-</span> <span class="va">reg_fit</span><span class="op">$</span><span class="va">residuals</span></span></code></pre></div>
+<p>Now we can construct a synthetic or bootstrap response vector</p>
+<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">y_star</span> <span class="op">&lt;-</span> <span class="va">mu_hat</span> <span class="op">+</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqsample.html">dqsample</a></span><span class="op">(</span><span class="va">e</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>Here we used the <code>dqsample</code> function from the <code>dqrng</code> library to sample with replacement from the residual vector. A corresponding bootstrap replication <span class="math inline">\(\hat\theta^{\star}\)</span> of <span class="math inline">\(\hat\theta\)</span> is obtained with the same procedure we used for the original response vector: namely</p>
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># trial values</span></span>
+<span><span class="va">trial_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># compute SSE for each trial value</span></span>
+<span><span class="va">sse_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">trial_values</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">SSE</span><span class="op">(</span><span class="va">x</span>, t <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y_star</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># find the minimizer of sse_vals</span></span>
+<span><span class="va">theta_start</span> <span class="op">&lt;-</span> <span class="va">trial_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="va">sse_vals</span><span class="op">)</span><span class="op">]</span></span>
+<span></span>
+<span><span class="co"># bootstrap estimator</span></span>
+<span><span class="va">theta_hat_star</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/optim.html">optim</a></span><span class="op">(</span><span class="va">theta_start</span>, <span class="va">SSE</span>, y <span class="op">=</span> <span class="va">y_star</span>, t <span class="op">=</span> <span class="va">t</span>, </span>
+<span>                        method <span class="op">=</span> <span class="st">"Brent"</span>, lower <span class="op">=</span> <span class="fl">0</span>, upper <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">par</span></span></code></pre></div>
+<p>This returns <code>theta_hat_star</code> = 0.4217223.</p>
+<p>What we did once we can do many times to obtain a bootstrap sample of <code>theta_hat_star</code> values. The spread exhibited by this distribution will provide confidence intervals. So, we will repeat the refitting process some number <code>B</code> of times. Then we can use the percentiles of this empirical distribution for interval estimation.</p>
+<p>For the purpose of constructing confidence intervals a common recommendation is to use between 500 and 1000 bootstrap samples. We chose <code>B</code> = 500 in the listing below that computes a collection of bootstrap estimators.</p>
+<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">B</span> <span class="op">&lt;-</span> <span class="fl">500</span></span>
+<span><span class="va">theta_hat_star</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">vector</a></span><span class="op">(</span><span class="st">"numeric"</span>, <span class="va">B</span><span class="op">)</span></span>
+<span><span class="kw">for</span><span class="op">(</span><span class="va">b</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="va">B</span><span class="op">)</span><span class="op">{</span></span>
+<span>  <span class="co"># synthetic data</span></span>
+<span>  <span class="va">y_star</span> <span class="op">&lt;-</span> <span class="va">mu_hat</span> <span class="op">+</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqsample.html">dqsample</a></span><span class="op">(</span><span class="va">e</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="co"># values for random search</span></span>
+<span>  <span class="va">trial_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="co"># compute SSE for each trial value</span></span>
+<span>  <span class="va">sse_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">trial_values</span>, <span class="va">SSE</span>, t <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y_star</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="co"># find a starting value for Brent</span></span>
+<span>  <span class="va">theta_start</span> <span class="op">&lt;-</span> <span class="va">trial_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="va">sse_vals</span><span class="op">)</span><span class="op">]</span></span>
+<span></span>
+<span>  <span class="co"># evaluate bootstrap estimators</span></span>
+<span>  <span class="va">theta_hat_star</span><span class="op">[</span><span class="va">b</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/optim.html">optim</a></span><span class="op">(</span><span class="va">theta_start</span>, <span class="va">SSE</span>, y <span class="op">=</span> <span class="va">y_star</span>,</span>
+<span>                  t <span class="op">=</span> <span class="va">t</span>, method <span class="op">=</span> <span class="st">"Brent"</span>, lower <span class="op">=</span> <span class="fl">0</span>, upper <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">par</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>A histogram of the resulting bootstrap replications of the change point estimator is shown in Figure <a href="ch-csR.html#fig:boothist">5.3</a>. The .025 upper and lower tail percentiles, (0.3603713, 0.7258478), of this distribution give us a nominal 95% confidence interval that, in this instance, contains the value <span class="math inline">\(\theta = .5\)</span> that produced the data.</p>
+<div class="figure">
+<span style="display:block;" id="fig:boothist"></span>
+<img src="prng_files/figure-html/boothist-1.png" alt="Bootstrap replications" width="3.6in"><p class="caption">
+Figure 5.3: Bootstrap replications
+</p>
+</div>
+</div>
+<div id="going-parallel" class="section level2" number="5.4">
+<h2>
+<span class="header-section-number">5.4</span> Going Parallel<a class="anchor" aria-label="anchor" href="#going-parallel"><i class="fas fa-link"></i></a>
+</h2>
+<p>We are now ready to take what we’ve learned and parallelize the computation. In doing this we must be careful to follow the advice of Chapter <a href="ch-found.html#ch-found">2</a> and use independent streams while sharing the load equally across processes. The <code>set_up</code> list constructed in <code>sim_template</code> that will be passed to the regression worker function ensures these conditions are satisfied.</p>
+<p>Expanding on what we did with our example data set suggests that an appropriate worker function for the segmented regression model might look like</p>
+<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">worker</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">set_up</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  </span>
+<span>  <span class="co"># unbundle the simulation parameters</span></span>
+<span>  <span class="va">n_reps</span>   <span class="op">&lt;-</span> <span class="va">set_up</span><span class="op">$</span><span class="va">n_reps</span></span>
+<span>  <span class="va">stream_1</span> <span class="op">&lt;-</span> <span class="va">set_up</span><span class="op">$</span><span class="va">stream</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">stream_2</span> <span class="op">&lt;-</span> <span class="va">set_up</span><span class="op">$</span><span class="va">stream</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">seed_1</span>   <span class="op">&lt;-</span> <span class="va">set_up</span><span class="op">$</span><span class="va">seed</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">seed_2</span>   <span class="op">&lt;-</span> <span class="va">set_up</span><span class="op">$</span><span class="va">seed</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
+<span>  </span>
+<span>  <span class="co"># set the seed and stream</span></span>
+<span>  <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">seed_1</span>, <span class="va">seed_2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">stream_1</span>, <span class="va">stream_2</span><span class="op">)</span><span class="op">)</span></span>
+<span>  </span>
+<span>  <span class="co"># unpack the model parameters</span></span>
+<span>  <span class="va">param_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span>
+<span>  <span class="va">theta</span>  <span class="op">&lt;-</span> <span class="va">param_list</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">sigma</span>  <span class="op">&lt;-</span> <span class="va">param_list</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">beta_1</span> <span class="op">&lt;-</span> <span class="va">param_list</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">beta_2</span> <span class="op">&lt;-</span> <span class="va">param_list</span><span class="op">[[</span><span class="fl">4</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">B</span>      <span class="op">&lt;-</span> <span class="va">param_list</span><span class="op">[[</span><span class="fl">5</span><span class="op">]</span><span class="op">]</span></span>
+<span>  </span>
+<span>  <span class="co"># generate normal errors with replications in columns</span></span>
+<span>  <span class="va">epsilon</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqrnorm</a></span><span class="op">(</span><span class="va">n</span> <span class="op">*</span> <span class="va">n_reps</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="va">sigma</span><span class="op">)</span>, </span>
+<span>                    nrow <span class="op">=</span> <span class="va">n</span>, ncol <span class="op">=</span> <span class="va">n_reps</span><span class="op">)</span></span>
+<span>  </span>
+<span>  <span class="co"># independent variable</span></span>
+<span>  <span class="va">t</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="va">n</span><span class="op">)</span> <span class="op">/</span> <span class="va">n</span></span>
+<span>  </span>
+<span>  <span class="co"># error sum-of-squares function</span></span>
+<span>  <span class="va">SSE</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">theta</span>, <span class="va">y</span>, <span class="va">t</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">X_theta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">t</span> <span class="op">*</span> <span class="op">(</span><span class="va">t</span> <span class="op">&lt;=</span> <span class="va">theta</span><span class="op">)</span>, <span class="va">t</span> <span class="op">*</span> <span class="op">(</span><span class="va">t</span> <span class="op">&gt;</span> <span class="va">theta</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="va">reg_fit</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lmfit.html">lm.fit</a></span><span class="op">(</span><span class="va">X_theta</span>, <span class="va">y</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">reg_fit</span><span class="op">$</span><span class="va">residuals</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  </span>
+<span>  <span class="co"># carry out the simulation one replication at a time</span></span>
+<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">epsilon</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">error</span><span class="op">)</span> <span class="op">{</span></span>
+<span>      <span class="co"># create the response data</span></span>
+<span>      <span class="va">y</span> <span class="op">&lt;-</span> <span class="va">beta_1</span> <span class="op">*</span> <span class="va">t</span> <span class="op">*</span> <span class="op">(</span><span class="va">t</span> <span class="op">&lt;=</span> <span class="va">theta</span><span class="op">)</span> <span class="op">+</span> <span class="va">beta_2</span> <span class="op">*</span> <span class="va">t</span> <span class="op">*</span> <span class="op">(</span><span class="va">t</span> <span class="op">&gt;</span> <span class="va">theta</span><span class="op">)</span> <span class="op">+</span></span>
+<span>           <span class="va">error</span></span>
+<span>      </span>
+<span>      <span class="co"># search for a starting value</span></span>
+<span>      <span class="va">trial_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span>
+<span>      <span class="va">theta_start</span> <span class="op">&lt;-</span> <span class="va">trial_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">trial_values</span>,</span>
+<span>                     <span class="va">SSE</span>, t <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span>      </span>
+<span>      <span class="co"># estimate the breakpoint</span></span>
+<span>      <span class="va">theta_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/optim.html">optim</a></span><span class="op">(</span><span class="va">theta_start</span>, <span class="va">SSE</span>, y <span class="op">=</span> <span class="va">y</span>, t <span class="op">=</span> <span class="va">t</span>,</span>
+<span>                   method <span class="op">=</span> <span class="st">"Brent"</span>, lower <span class="op">=</span> <span class="fl">0</span>, upper <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">par</span></span>
+<span>      </span>
+<span>      <span class="co"># obtain residuals and fitted values</span></span>
+<span>      <span class="va">X_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&lt;=</span> <span class="va">theta_hat</span><span class="op">)</span>, <span class="va">t</span><span class="op">*</span><span class="op">(</span><span class="va">t</span> <span class="op">&gt;</span> <span class="va">theta_hat</span><span class="op">)</span><span class="op">)</span></span>
+<span>      </span>
+<span>      <span class="va">reg_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lmfit.html">lm.fit</a></span><span class="op">(</span><span class="va">X_hat</span>, <span class="va">y</span><span class="op">)</span></span>
+<span>      </span>
+<span>      <span class="va">e</span>   <span class="op">&lt;-</span> <span class="va">reg_fit</span><span class="op">$</span><span class="va">residuals</span></span>
+<span>      <span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">reg_fit</span><span class="op">$</span><span class="va">fitted.values</span></span>
+<span>      </span>
+<span>      <span class="co"># collect the bootstrap estimates</span></span>
+<span>      <span class="va">theta_hat_star</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span></span>
+<span>      </span>
+<span>      <span class="kw">for</span> <span class="op">(</span><span class="va">b</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>        <span class="co"># construct bootstrap data</span></span>
+<span>        <span class="va">y_star</span> <span class="op">&lt;-</span> <span class="va">fit</span> <span class="op">+</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqsample.html">dqsample</a></span><span class="op">(</span><span class="va">e</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>        </span>
+<span>        <span class="co"># search for a starting value</span></span>
+<span>        <span class="va">trial_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span>
+<span>        <span class="va">theta_start</span> <span class="op">&lt;-</span> <span class="va">trial_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">trial_values</span>,</span>
+<span>                       <span class="va">SSE</span>, t <span class="op">=</span> <span class="va">t</span>, y <span class="op">=</span> <span class="va">y_star</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span>        </span>
+<span>        <span class="co"># bootstrap estimate</span></span>
+<span>        <span class="va">theta_hat_star</span><span class="op">[</span><span class="va">b</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/optim.html">optim</a></span><span class="op">(</span><span class="va">theta_start</span>, <span class="va">SSE</span>, y <span class="op">=</span> <span class="va">y_star</span>,</span>
+<span>                                   t <span class="op">=</span> <span class="va">t</span>, method <span class="op">=</span> <span class="st">"Brent"</span>,</span>
+<span>                                   lower <span class="op">=</span> <span class="fl">0</span>, upper <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">par</span></span>
+<span>      <span class="op">}</span></span>
+<span>      </span>
+<span>      <span class="co"># estimator and bootstrap confidence interval</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>theta_hat <span class="op">=</span> <span class="va">theta_hat</span>, </span>
+<span>        lower <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">theta_hat_star</span>, <span class="fl">0.025</span>, type <span class="op">=</span> <span class="fl">1</span>, </span>
+<span>                         names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>        upper <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">theta_hat_star</span>, <span class="fl">0.975</span>, type <span class="op">=</span> <span class="fl">1</span>, </span>
+<span>                         names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="op">}</span></span>
+<span>  <span class="op">)</span></span>
+<span>  </span>
+<span>  <span class="va">result</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>The first step in the above listing is to set the seed and increment of the generator using the information in <code>set_up</code>. Then, the model parameters are recovered from the <code>...</code> argument. Next the array of random normal errors are created using <code>dqrnorm</code>. Each column of this matrix is then transformed into data from the change point model using the imported parameter values for the two slopes <code>beta_1</code> and <code>beta_2</code>, the standard deviation <code>sigma</code> and the change-point <code>theta</code>. From there the sum-of-squares function is minimized using a 100-point blind random search for a starting value followed by an application of the Brent method in <code>optim.</code></p>
+<p>That brings us to the bootstrap step. The fit to the response vector and the vector of residuals are calculated and then used to create <code>B</code> bootstrap response vectors. For each one of these a corresponding bootstrap estimator <code>theta_hat_star</code> is calculated and the .025 and .975 percentiles of the resulting distribution are evaluated. This produces <code>n_reps</code> estimators of <span class="math inline">\(\theta\)</span> and their associated 95% bootstrap confidence intervals that are returned by the program.</p>
+</div>
+<div id="an-exploratory-simulation-study" class="section level2" number="5.5">
+<h2>
+<span class="header-section-number">5.5</span> An Exploratory Simulation Study<a class="anchor" aria-label="anchor" href="#an-exploratory-simulation-study"><i class="fas fa-link"></i></a>
+</h2>
+<p>We used <code>sim_template</code> to investigate how the bootstrap confidence intervals performed in the context of our example data set with <code>theta</code> = .5, <code>beta_1</code> = 1, <code>beta_2</code> = 1.5, <code>sigma</code> = .25 with 4 cores. The basic experiment was replicated 500 times with 500 bootstrap samples:</p>
+<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">sim_template</span><span class="op">(</span><span class="fl">1234</span>, <span class="fl">200</span>, <span class="fl">500</span>, <span class="fl">4</span>, <span class="fl">.5</span>, <span class="fl">.25</span>, <span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">500</span><span class="op">)</span></span></code></pre></div>
+<p>We also did this for <span class="math inline">\(\theta\)</span> = .8 and <span class="math inline">\(\theta = .3\)</span> with the same choices for the other parameters. Figure <a href="ch-csR.html#fig:thetahist">5.4</a> shows histograms for <span class="math inline">\(\hat\theta\)</span> and Table <a href="ch-csR.html#tab:ci-performance">5.1</a> collects, for each change-point location, the median estimator value together with the coverage and the median length of the 95% bootstrap percentile interval.</p>
+<p>The prospects for point estimation look encouraging at the three selected parameter values: the median estimates are 0.303, 0.501, and 0.802 and most of the action in the sampling distributions occurs at the true break point.</p>
+<p>On the other hand the likelihood of normal approximations appears remote. The distributions are irregular, and their shapes depend strongly on the change-point location.</p>
+<p>The bootstrap intervals are not uniformly calibrated: coverage is 0.888, 0.982, and 0.866. They overcover in the middle and undercover at the other two locations. The interval widths also change substantially, especially at <span class="math inline">\(\theta=.3\)</span>.</p>
+<p>What have we learned? Taken together, these experiments present a mixed but informative picture. The point estimator appears to locate the change point reasonably well at each of the three parameter values considered. Its sampling distribution, however, is distinctly non-normal and changes shape with the location of the change point. The residual-bootstrap intervals respond to that uncertainty, but their coverage is not reliably close to the nominal 95% level. These findings do not constitute a general assessment of either the estimator or the bootstrap procedure. They instead identify the next questions to investigate: sensitivity to the change-point location, sample size, noise level, and regression slopes, together with alternative interval procedures such as subsampling, an <span class="math inline">\(m\)</span>-out-of-<span class="math inline">\(n\)</span> bootstrap, or methods designed specifically for nonregular change-point problems. In this sense, the simulation has done exactly what an exploratory study should do. It has separated an apparently promising point estimator from an interval-estimation problem that requires further work.</p>
+<div class="figure">
+<span style="display:block;" id="fig:thetahist"></span>
+<img src="prng_files/figure-html/thetahist-1.png" alt="Histograms of change point estimators" width="595.2"><p class="caption">
+Figure 5.4: Histograms of change point estimators
+</p>
+</div>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:ci-performance">Table 5.1: </span>Bootstrap percentile interval performance across change-point locations. In every case <span class="math inline">\(n = 200\)</span> with 500 replications, <span class="math inline">\(B = 500\)</span> bootstrap resamples, and true slopes <span class="math inline">\(\beta_1 = 1\)</span>, <span class="math inline">\(\beta_2 = 1.5\)</span> with <span class="math inline">\(\sigma = .25\)</span>.</caption>
+<thead><tr class="header">
+<th align="right">Change point</th>
+<th align="right">Median estimate</th>
+<th align="right">Coverage</th>
+<th align="right">Median length</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">0.3</td>
+<td align="right">0.303</td>
+<td align="right">0.888</td>
+<td align="right">0.246</td>
+</tr>
+<tr class="even">
+<td align="right">0.5</td>
+<td align="right">0.501</td>
+<td align="right">0.982</td>
+<td align="right">0.043</td>
+</tr>
+<tr class="odd">
+<td align="right">0.8</td>
+<td align="right">0.802</td>
+<td align="right">0.866</td>
+<td align="right">0.050</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some timing runs were carried out for the regression change-point problem with <code>theta</code> = .5, <code>beta_1</code> = 1, <code>beta_2</code> = 1.5, <code>sigma</code> = .25 as before. We used samples of size 200 with 500 replications and 500 bootstrap samples. This produced the results in Table <a href="ch-csR.html#tab:regression-R-timing-table">5.2</a>. These are median execution times across 10 consecutive runs. Here even the efficiency cores contributed to the speedup which was maximized when 8 processes were used on both machines. The relatively large one-process IQR on the iMac reflects a gradual increase in execution time across the ten runs rather than a single anomalous measurement.</p>
+<div class="inline-table"><table class="table" style="margin-left: auto; margin-right: auto;">
+<caption>
+<span id="tab:regression-R-timing-table">Table 5.2: </span><span id="tab:regression-R-timing-table">Table 5.3: </span>Median elapsed execution times (seconds) for the parallel regression simulation. Interquartile ranges are shown in parentheses. Speedup is computed relative to the one-core execution on the same machine.
+</caption>
+<thead><tr>
+<th style="text-align:right;">
+Cores
+</th>
+<th style="text-align:right;">
+iMac M4 Median (IQR)
+</th>
+<th style="text-align:right;">
+Speedup
+</th>
+<th style="text-align:right;">
+ASUS i7 Median (IQR)
+</th>
+<th style="text-align:right;">
+Speedup
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+738.66 (56.23)
+</td>
+<td style="text-align:right;">
+1.00
+</td>
+<td style="text-align:right;">
+685.72 (1.37)
+</td>
+<td style="text-align:right;">
+1.00
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+403.58 (7.34)
+</td>
+<td style="text-align:right;">
+1.83
+</td>
+<td style="text-align:right;">
+340.36 (1.23)
+</td>
+<td style="text-align:right;">
+2.01
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+299.46 (2.18)
+</td>
+<td style="text-align:right;">
+2.47
+</td>
+<td style="text-align:right;">
+238.79 (0.31)
+</td>
+<td style="text-align:right;">
+2.87
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+240.27 (1.22)
+</td>
+<td style="text-align:right;">
+3.07
+</td>
+<td style="text-align:right;">
+182.16 (0.43)
+</td>
+<td style="text-align:right;">
+3.76
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+202.36 (0.21)
+</td>
+<td style="text-align:right;">
+3.65
+</td>
+<td style="text-align:right;">
+155.94 (0.47)
+</td>
+<td style="text-align:right;">
+4.40
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+179.42 (1.20)
+</td>
+<td style="text-align:right;">
+4.12
+</td>
+<td style="text-align:right;">
+137.99 (0.39)
+</td>
+<td style="text-align:right;">
+4.97
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+170.42 (0.85)
+</td>
+<td style="text-align:right;">
+4.33
+</td>
+<td style="text-align:right;">
+124.43 (0.17)
+</td>
+<td style="text-align:right;">
+5.51
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+167.06 (3.94)
+</td>
+<td style="text-align:right;">
+4.42
+</td>
+<td style="text-align:right;">
+115.98 (0.20)
+</td>
+<td style="text-align:right;">
+5.91
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="chapter-summary-2" class="section level2" number="5.6">
+<h2>
+<span class="header-section-number">5.6</span> Chapter Summary<a class="anchor" aria-label="anchor" href="#chapter-summary-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>In this chapter we put <code>sim_template</code> to work on a more substantive problem: estimating the change point in a segmented regression model. Standard large-sample
+theory does not suggest confidence interval formulas in this case, and we instead tried a bootstrap approach.</p>
+<p>The pattern that emerged in this chapter demonstrated how a real research question can be formulated to fit the parallel framework with
+minimal adjustment. The <code>sim_worker</code> function does the substantive work, data generation, estimation, and the residual bootstrap, while <code>sim_template</code> repeats it across processes. Simulation also gave us an avenue to fill the theoretical gaps. We empirically evaluated coverage rates and interval lengths across different parameter settings which showed us cases where the estimator worked
+well and where it did not.</p>
+<p>Chapter <a href="ch-pandemic.html#ch-pandemic">6</a> adapts the same machinery to a different problem: simulating an epidemic. There each replication is a stochastic process, not a parameter estimate. The processes do more than run independent copies; they represent interacting populations.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></div>
+<div class="next"><a href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#ch-csR"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="nav-link" href="#problem-setting-and-data-generation"><span class="header-section-number">5.1</span> Problem Setting and Data Generation</a></li>
+<li><a class="nav-link" href="#model-fitting"><span class="header-section-number">5.2</span> Model Fitting</a></li>
+<li><a class="nav-link" href="#bootstrapping-and-interval-estimation"><span class="header-section-number">5.3</span> Bootstrapping and Interval Estimation</a></li>
+<li><a class="nav-link" href="#going-parallel"><span class="header-section-number">5.4</span> Going Parallel</a></li>
+<li><a class="nav-link" href="#an-exploratory-simulation-study"><span class="header-section-number">5.5</span> An Exploratory Simulation Study</a></li>
+<li><a class="nav-link" href="#chapter-summary-2"><span class="header-section-number">5.6</span> Chapter Summary</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Parallel Simulation Experiments on a Personal Computer</strong>" was written by Randall L. Eubank and Chester Ismay. It was last built on 2026-11-18.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

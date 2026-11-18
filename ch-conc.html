@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>9 Conclusion | Parallel Simulation Experiments on a Personal Computer</title>
+<meta name="author" content="Randall L. Eubank and Chester Ismay">
+<meta name="description" content="We hope that we’ve equipped you with a set of plug-and-play “formulas” for running large-scale simulation studies right on your laptop or desktop. In Chapter 1, we laid out the book’s motivation:...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="9 Conclusion | Parallel Simulation Experiments on a Personal Computer">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://parallel-simulation-book.netlify.app/ch-conc.html">
+<meta property="og:description" content="We hope that we’ve equipped you with a set of plug-and-play “formulas” for running large-scale simulation studies right on your laptop or desktop. In Chapter 1, we laid out the book’s motivation:...">
+<meta name="twitter:title" content="9 Conclusion | Parallel Simulation Experiments on a Personal Computer">
+<meta name="twitter:description" content="We hope that we’ve equipped you with a set of plug-and-play “formulas” for running large-scale simulation studies right on your laptop or desktop. In Chapter 1, we laid out the book’s motivation:...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<!-- Favicons and web icons --><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#02172C">
+<!-- Social share (Open Graph + Twitter) --><meta property="og:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="9 Conclusion | Parallel Simulation Experiments on a Personal Computer, Chapman &amp; Hall/CRC Data Science Series">
+<meta name="twitter:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Parallel Simulation Experiments on a Personal Computer</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="preface.html">Preface</a></li>
+<li><a class="" href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></li>
+<li><a class="" href="ch-found.html"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="" href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></li>
+<li><a class="" href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></li>
+<li><a class="" href="ch-csR.html"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="" href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></li>
+<li><a class="" href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></li>
+<li><a class="" href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="active" href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></li>
+<li class="book-part">Appendices</li>
+<li><a class="" href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="" href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="" href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="ch-conc" class="section level1" number="9">
+<h1>
+<span class="header-section-number">9</span> Conclusion<a class="anchor" aria-label="anchor" href="#ch-conc"><i class="fas fa-link"></i></a>
+</h1>
+<p>We hope that we’ve equipped you with a set of plug-and-play “formulas” for running large-scale simulation studies right on your laptop or desktop. In Chapter <a href="ch-intro.html#ch-intro">1</a>, we laid out the book’s motivation: scientists often need to understand how an estimator behaves under repeated sampling; but, evaluation of an estimator’s performance across thousands of simulated datasets can take hours or days if run serially. By harnessing the multiple cores built into every modern machine, you can slash runtimes nearly in half, a third, or even more, without learning cluster software or low-level languages.</p>
+<p>Chapter <a href="ch-found.html#ch-found">2</a> laid the shared architecture that underlies the developments in this book. It described computer simulation and the properties of (pseudo)random number generators and detailed why seeding makes simulations reproducible. It was there that you were introduced to the quantile
+function transformation which lets a single uniform random number generator produce samples from any specified distribution. This is where we also showed why naively reusing seeds across processes is unsafe: the reason we adopted
+the random number generator PCG64 throughout.</p>
+<p>In Chapter <a href="ch-R.html#ch-R">3</a> you met <code>sim_template.R</code>, an R function that creates a local parallel cluster, carefully seeds independent random number streams, and dispatches chunks of simulation work via <code>parLapply</code>. You saw how to balance loads, pass model parameters through to workers and plug in your own <code>sim_worker.R</code> script to generate data and compute estimators.</p>
+<p>Chapter <a href="ch-python.html#ch-python">4</a> recast the ideas from Chapter <a href="ch-R.html#ch-R">3</a> in a Python script <code>sim_template.py</code> based on NumPy’s default random number generator that defaults to the PCG64 generator. We used <code>multiprocessing.Pool</code> to create a pool of workers and <code>starmap</code> to distribute work across the pool. You learned to spawn independent generators and build your own worker code.</p>
+<p>A segmented regression example in Chapter <a href="ch-csR.html#ch-csR">5</a> demonstrated the application of <code>sim_template.R</code> to a complicated exploratory simulation study that required the use of optimization methods and bootstrapping. Timing studies showed going parallel led to substantial speed-up.</p>
+<p>In Chapter <a href="ch-pandemic.html#ch-pandemic">6</a> we took <code>sim_template.py</code> a step further by altering it to accommodate a full SIRD epidemic model. You saw how to pass multiple epidemiological parameters to worker processes, simulate infections, recoveries, and deaths over many days and then compare outcomes to understand the impact of various choices for the model parameters. We then introduced <strong>inter-process communication</strong>—using <code>multiprocessing.Manager</code> and <code>Barrier</code> to avoid race conditions—and demonstrated how to migrate individuals between cores via shared memory.</p>
+<p>Chapter <a href="ch-practical.html#ch-practical">7</a> stepped back to the operational realities. How do you count the cores you
+actually have? When does memory, rather than CPU, become the bottleneck? How
+do you spot and stop runaway worker processes, and benchmark parallel code so a
+reported speed-up means something?
+Chapter <a href="ch-beyond.html#ch-beyond">8</a> looked past your standard machine. When has a problem outgrown your personal
+computer? And what do the next steps, GPUs, cloud instances, or a cluster, buy
+you and cost you?</p>
+<p>When taken together, these chapters deliver a complete package: whether in R or Python, you can launch reproducible parallel simulations, customize your own data-generating code, visualize outcomes, and even orchestrate inter-core interactions—all on a single machine you already own. No cluster required; just fire up your favorite IDE, plug in one of our “formulas,” and simulate away.</p>
+<div id="the-landscape-of-tools-and-packages" class="section level2" number="9.1">
+<h2>
+<span class="header-section-number">9.1</span> The Landscape of Tools and Packages<a class="anchor" aria-label="anchor" href="#the-landscape-of-tools-and-packages"><i class="fas fa-link"></i></a>
+</h2>
+<p>We chose a deliberately small toolkit, and it is only fair to point at the larger landscape, both so you know it exists and so you can see what our choice cost.
+On the R side, the most prominent alternative is the future framework. Its companions <code>future.apply</code> and <code>doFuture</code> let you write code once and then run it sequentially,
+across cores, or across a cluster just by changing one line that selects the backend.
+The classic loop-oriented style is <code>foreach</code> with <code>doParallel</code>, and <code>doRNG</code> bolts reproducible parallel random numbers onto it, the same correctness problem we solved by hand.</p>
+<p>On the Python side the picture rhymes: <code>joblib</code> wraps parallel loops with
+caching, <code>concurrent.futures</code> is a clean standard-library interface, the Dask library scales array
+and dataframe work past memory and onto clusters, and tools like <code>Ray</code> push further
+into distributed computing. The <code>multiprocessing</code> module we used sits underneath
+much of this.</p>
+<p>We did not reach for these because the goal of this book was the opposite of abstraction. We wanted a short, transparent recipe where every step, the seeding, the stream
+independence, the chunking, the combine, is visible in the code rather than hidden
+behind a backend you have to trust. That choice has a real cost: less portability
+between sequential, multicore, and cluster execution, and more wiring you maintain
+yourself. The trade is deliberate. Once you have understood the moving parts here,
+that understanding transfers directly to any of these packages, and adopting one of
+them is the natural next step when you want backend portability or cluster scale
+rather than a recipe you can read end to end.</p>
+</div>
+<div id="living-with-an-ai-coding-assistant" class="section level2" number="9.2">
+<h2>
+<span class="header-section-number">9.2</span> Living with an AI Coding Assistant<a class="anchor" aria-label="anchor" href="#living-with-an-ai-coding-assistant"><i class="fas fa-link"></i></a>
+</h2>
+<p>It is reasonable to ask why read any of this when an AI assistant will write parallel
+simulation code on request. It often will, and the result will often look right. The
+honest answer is that “looks right” is exactly the failure mode that matters here, and
+it is worth being specific about why.</p>
+<p>Consider the three things this book spent the most effort on. The first is random
+number stream independence. Ask an assistant for parallel simulation code and it
+will very often just set a different seed on each core, which is precisely the mistake
+Chapter <a href="ch-found.html#ch-found">2</a> warned about: assigning arbitrary seeds does not by itself guarantee independent or well-separated streams and the resulting correlation is invisible in the output. The second is the unglamorous edge cases:
+the leftover replications when the work does not divide evenly, the last chunk, an
+empty result, reproducibility that has to survive being run on a different machine.
+These are skipped far more often than they are handled, because they do not show up
+in a quick demo. The third is judgment that is not really a coding question at all: is
+this problem even embarrassingly parallel, and will parallelizing it actually help once
+overhead and slower cores are accounted for? A model that is predicting plausible
+code cannot reliably answer that for your specific problem.
+The reason this matters more here than in ordinary programming is the nature of the
+failure. A web app with a bug usually crashes or misbehaves visibly. A simulation with
+any of the mistakes above does not crash. It returns confident, fast, wrong numbers,
+and you tout them before anyone notices. That is the expensive kind of error,
+and the only durable defense against it is understanding what your code is doing. So
+use the assistants; they are genuinely useful, and you will be faster with them. Just
+keep the understanding, because that is the part that does not expire when the next
+model ships.</p>
+<p>Best wishes on your own research, and may your estimators be ever in your favor!</p>
+
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></div>
+<div class="next"><a href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#ch-conc"><span class="header-section-number">9</span> Conclusion</a></li>
+<li><a class="nav-link" href="#the-landscape-of-tools-and-packages"><span class="header-section-number">9.1</span> The Landscape of Tools and Packages</a></li>
+<li><a class="nav-link" href="#living-with-an-ai-coding-assistant"><span class="header-section-number">9.2</span> Living with an AI Coding Assistant</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Parallel Simulation Experiments on a Personal Computer</strong>" was written by Randall L. Eubank and Chester Ismay. It was last built on 2026-11-18.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

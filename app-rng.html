@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>B Random Number Generators | Parallel Simulation Experiments on a Personal Computer</title>
+<meta name="author" content="Randall L. Eubank and Chester Ismay">
+<meta name="description" content="The purpose of this appendix is to give a brief overview of random number generation. Random number generators are a vital tool for cryptography, statistical sampling, video gaming, gambling and...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="B Random Number Generators | Parallel Simulation Experiments on a Personal Computer">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://parallel-simulation-book.netlify.app/app-rng.html">
+<meta property="og:description" content="The purpose of this appendix is to give a brief overview of random number generation. Random number generators are a vital tool for cryptography, statistical sampling, video gaming, gambling and...">
+<meta name="twitter:title" content="B Random Number Generators | Parallel Simulation Experiments on a Personal Computer">
+<meta name="twitter:description" content="The purpose of this appendix is to give a brief overview of random number generation. Random number generators are a vital tool for cryptography, statistical sampling, video gaming, gambling and...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<!-- Favicons and web icons --><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#02172C">
+<!-- Social share (Open Graph + Twitter) --><meta property="og:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="B Random Number Generators | Parallel Simulation Experiments on a Personal Computer, Chapman &amp; Hall/CRC Data Science Series">
+<meta name="twitter:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Parallel Simulation Experiments on a Personal Computer</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="preface.html">Preface</a></li>
+<li><a class="" href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></li>
+<li><a class="" href="ch-found.html"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="" href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></li>
+<li><a class="" href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></li>
+<li><a class="" href="ch-csR.html"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="" href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></li>
+<li><a class="" href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></li>
+<li><a class="" href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="" href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></li>
+<li class="book-part">Appendices</li>
+<li><a class="" href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="active" href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="" href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="app-rng" class="section level1" number="11">
+<h1>
+<span class="header-section-number">B</span> Random Number Generators<a class="anchor" aria-label="anchor" href="#app-rng"><i class="fas fa-link"></i></a>
+</h1>
+<p>The purpose of this appendix is to give a brief overview of random number generation. Random number generators are a vital tool for cryptography, statistical sampling, video gaming, gambling and lotteries. Our application of interest is the production of artificial data for simulation experiments. Both <span class="citation">Gentle (<a href="references.html#ref-gentle">2003</a>)</span> and <span class="citation">Eubank and Kupresanin (<a href="references.html#ref-eandk">2012</a>)</span> can be consulted for more thorough treatments of that topic, and <span class="citation">Ismay (<a href="references.html#ref-ismay2013">2013</a>)</span> for methods that test the independence of parallel streams.</p>
+<p>The discussion in this and the subsequent appendix requires a little background. First, there is the concept of a bit. Specifically, every nonnegative integer, <span class="math inline">\(x\)</span>, has a binary representation as a sum of powers of 2. This looks like
+<span class="math display">\[\begin{equation}
+x = \sum_{k = 0}^mb_k \cdot 2^k
+\label{eq:binrep}
+\end{equation}\]</span>
+for some non-negative integer <span class="math inline">\(m\)</span> and integers <span class="math inline">\(b_0, \ldots, b_m\)</span> having values of either 0 or 1. The <span class="math inline">\(b_k\)</span> are called bits and knowing or manipulating the bits is equivalent to knowing or working with the number itself. Computers store and work with these types of bit-wise representations. Typical values for <span class="math inline">\(m\)</span> in <a href="#eq:binrep">(<strong>??</strong>)</a> are 31 and 63.</p>
+<p>We can illustrate these ideas using Python. In that regard, a Python function that returns the bitwise representation of a nonnegative integer is <code>bin</code>.
+One may check, for example, that binary forms for the integers 3, 15 and 203 are</p>
+<div class="sourceCode" id="cb93"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb93-1"><a href="app-rng.html#cb93-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">3</span>)</span>
+<span id="cb93-2"><a href="app-rng.html#cb93-2" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">15</span>)</span>
+<span id="cb93-3"><a href="app-rng.html#cb93-3" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">203</span>)</span></code></pre></div>
+<pre><code>## '0b11'
+## '0b1111'
+## '0b11001011'</code></pre>
+<p>Note that <code>bin</code> returns a text string prefaced by <code>0b</code> to indicate that it is in binary form. To be clear on what these numbers mean observe that
+<span class="math display">\[\begin{align*}
+3 &amp;= 2^1 + 2^0 \\
+15 &amp;= 2^3 + 2^2 + 2^1 + 2^0 \\
+203 &amp;= 2^7 + 2^6 + 2^3 + 2^1 + 2^0
+\end{align*}\]</span></p>
+<p>To manipulate integers at the bit-wise level we can use various operators that include AND (&amp;), OR (|), the exclusive OR, XOR, denoted by <code>^</code> in Python, and the right and left shift functions <code>&gt;&gt;</code> and <code>&lt;&lt;</code>. The bit-wise AND compares two numbers bit by bit, returning a new number wherein bits are set to 1 only if both corresponding bits in the input numbers are 1: e.g.,</p>
+<div class="sourceCode" id="cb95"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb95-1"><a href="app-rng.html#cb95-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">7</span>)</span>
+<span id="cb95-2"><a href="app-rng.html#cb95-2" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">201</span>)</span>
+<span id="cb95-3"><a href="app-rng.html#cb95-3" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">7</span> <span class="op">&amp;</span> <span class="dv">201</span>)</span></code></pre></div>
+<pre><code>## '0b111'
+## '0b11001001'
+## '0b1'</code></pre>
+<p>The <code>&amp;</code> operator appears in masking where one wants to enforce a specific bit size for a binary value. For example, <code>X &amp; 255</code> returns an 8-bit output and is equivalent to <code>X % 256</code>
+.
+The bit-wise OR operator returns a 1 if either bit is 1 and 0 otherwise while the exclusive OR compares two numbers to produce a new number wherein if the bits being compared are different the result is 1 and is 0 otherwise. These produce results like</p>
+<div class="sourceCode" id="cb97"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb97-1"><a href="app-rng.html#cb97-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">15</span>)</span>
+<span id="cb97-2"><a href="app-rng.html#cb97-2" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">33</span>)</span>
+<span id="cb97-3"><a href="app-rng.html#cb97-3" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">15</span> <span class="op">|</span> <span class="dv">33</span>)</span>
+<span id="cb97-4"><a href="app-rng.html#cb97-4" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">15</span> <span class="op">^</span> <span class="dv">33</span>)</span></code></pre></div>
+<pre><code>## '0b1111'
+## '0b100001'
+## '0b101111'
+## '0b101110'</code></pre>
+<p>The right shift operator moves bits to the right by a specified value. Bits on the far right fall off (are discarded). For example,</p>
+<div class="sourceCode" id="cb99"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb99-1"><a href="app-rng.html#cb99-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">301</span>)</span>
+<span id="cb99-2"><a href="app-rng.html#cb99-2" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">301</span> <span class="op">&gt;&gt;</span> <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>## '0b100101101'
+## '0b100101'</code></pre>
+<p>The left shift moves bits to the left a specified number of slots as in</p>
+<div class="sourceCode" id="cb101"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb101-1"><a href="app-rng.html#cb101-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">295</span>)</span>
+<span id="cb101-2"><a href="app-rng.html#cb101-2" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">295</span> <span class="op">&lt;&lt;</span> <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>## '0b100100111'
+## '0b100100111000'</code></pre>
+<p>Another bit-wise operation that appears in random number generation is the XOR shift which takes the form</p>
+<div class="sourceCode" id="cb103"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb103-1"><a href="app-rng.html#cb103-1" tabindex="-1"></a><span class="kw">def</span> xorshifted(x, a, b):</span>
+<span id="cb103-2"><a href="app-rng.html#cb103-2" tabindex="-1"></a>  <span class="cf">return</span> ((x <span class="op">&gt;&gt;</span> a) <span class="op">^</span> x) <span class="op">&gt;&gt;</span> b</span></code></pre></div>
+<p>for integers <code>a</code> and <code>b</code>. The steps involved in the computation are illustrated by</p>
+<div class="sourceCode" id="cb104"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb104-1"><a href="app-rng.html#cb104-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">240</span>)</span>
+<span id="cb104-2"><a href="app-rng.html#cb104-2" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">240</span> <span class="op">&gt;&gt;</span><span class="dv">2</span>)</span>
+<span id="cb104-3"><a href="app-rng.html#cb104-3" tabindex="-1"></a><span class="bu">bin</span>(((<span class="dv">240</span> <span class="op">&gt;&gt;</span> <span class="dv">2</span>)<span class="op">^</span><span class="dv">240</span>))</span>
+<span id="cb104-4"><a href="app-rng.html#cb104-4" tabindex="-1"></a><span class="bu">bin</span>((((<span class="dv">240</span> <span class="op">&gt;&gt;</span> <span class="dv">2</span>)<span class="op">^</span><span class="dv">240</span>)) <span class="op">&gt;&gt;</span> <span class="dv">3</span>)</span>
+<span id="cb104-5"><a href="app-rng.html#cb104-5" tabindex="-1"></a><span class="bu">bin</span>(xorshifted(<span class="dv">240</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>## '0b11110000'
+## '0b111100'
+## '0b11001100'
+## '0b11001'
+## '0b11001'</code></pre>
+<p>As demonstrated in this simple example the xorshift operation mixes bits in a way that allows information from high-order bits to flow down into lower-order slots.</p>
+<p>The xorshift or shift-register random number generator suggested by <span class="citation">Marsaglia (<a href="references.html#ref-marsaglia2003">2003</a>)</span> takes the form</p>
+<p>for <span class="math inline">\(a, b, c\)</span> positive integers. Here <code>^=</code> performs a bitwise XOR operation on the right hand side and then assigns the result back to that same variable. Marsaglia’s original xorshift generator is very fast. But, the plain three-shift versions do not pass the stringent BigCrush tests in the TestU01 suite of performance tests for random number generators in <span class="citation">L’Ecuyer and Simard (<a href="references.html#ref-lecuyer">2007</a>)</span> without additional scrambling. Xorshift operations are used as building blocks in more sophisticated generators, including the PCGs discussed in the next Appendix.</p>
+<div id="sec:LCG" class="section level2" number="11.1">
+<h2>
+<span class="header-section-number">B.1</span> Congruential Generators<a class="anchor" aria-label="anchor" href="#sec:LCG"><i class="fas fa-link"></i></a>
+</h2>
+<p>The once pervasive linear congruential generator (LCG) has the form
+<span class="math display" id="eq:lcg">\[\begin{equation}
+state_{t+1} = (a \ast state_t + c) \bmod m
+\tag{B.1}
+\end{equation}\]</span>
+for integers <span class="math inline">\(m &gt; 0, 0 &lt; a &lt; m, 0 \leq c\)</span> and <span class="math inline">\(0 &lt; state_0 &lt; m\)</span> the seed that starts the recursion. The period of a generator is the number of values in the sequence <a href="app-rng.html#eq:lcg">(B.1)</a> until the recursion starts to repeat. In this instance it is at most <span class="math inline">\(m\)</span>.</p>
+<p>The Hull-Dobell theorem, e.g., <span class="citation">Knuth (<a href="references.html#ref-knuth1997">1997</a>)</span>, has the consequence that when <span class="math inline">\(c \neq 0\)</span> the LCG will have full period if and only if (i) <span class="math inline">\(m\)</span> and <span class="math inline">\(c\)</span> are coprime, (ii) <span class="math inline">\(a - 1\)</span> is divisible by all prime factors of <span class="math inline">\(m\)</span>, and (iii) <span class="math inline">\(a - 1\)</span> is divisible by 4 when <span class="math inline">\(m\)</span> is divisible by 4.</p>
+<p>A case of interest for the next appendix uses <span class="math inline">\(m = 2^{64}\)</span> and the multiplier suggested by <span class="citation">O’Neill (<a href="references.html#ref-oneill">2014</a>)</span>: <span class="math inline">\(a = 47026247687942121848144207491837523525\)</span>. Since the only prime factor of <span class="math inline">\(2^{64}\)</span> is 2 and <span class="math inline">\(a - 1\)</span> is divisible by 4 all that is needed for a full period is that <span class="math inline">\(c\)</span> be odd.</p>
+<p>Congruential generators are fast and easy to implement. Everything looks fine at first glance, but the problem is in the bits. The evolution of each bit is not equally random and low order bits are weak. In particular, if the generator has full period the lowest bit will simply alternate between 0 and 1. This is certainly not random. The next-lowest bits are also weak, although less obviously so. In general, lower bits have shorter periods and simpler structure, while higher-order bits tend to behave more randomly.</p>
+<p>The entire LCG is linear modulo <span class="math inline">\(m\)</span>. This creates a strong algebraic structure. For example, in higher dimensions, successive triples tend to fall on a relatively small number of planes. This is the well-known lattice structure of congruential generators that, in particular, causes them to fail the BigCrush tests in TestU01.</p>
+<p>The inherent flaw of starting the same generator with different seeds to produce parallel streams can be easily seen here. Let <span class="math inline">\(x_0\)</span> and <span class="math inline">\(y_0\)</span> be two different seeds that are used to initialize a congruential generator <span class="math inline">\(x_t = ax_{t - 1} + c \mod m\)</span>. Then, <span class="math inline">\(y_t - x_t = a (y_{t-1} - x_{t-1}) = a^t(y_0 - x_0)\)</span> which means that <span class="math inline">\(y_t = x_t + a^t (y_0 - x_0)\)</span> and the two streams are linear transformations of each other. Perhaps more telling is that if the generator has full period there will be a <span class="math inline">\(k\)</span> such that <span class="math inline">\(y_t = x_{t + k}\)</span> for all <span class="math inline">\(t\)</span>. To see this note that the statement is clearly true for each fixed <span class="math inline">\(t\)</span>. So, in particular, for <span class="math inline">\(t = 0\)</span> there is a <span class="math inline">\(k_0\)</span> with <span class="math inline">\(y_0 = x_{k_0}\)</span>. Thus, <span class="math inline">\(y_1 = ay_0 + c = ax_{k_0} + c = x_{k_0 + 1}\)</span>. Proceeding by induction we find that <span class="math inline">\(y_t = x_{t + k_0}\)</span> for all <span class="math inline">\(t\)</span>. The <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> streams are therefore just shifted versions of each other.</p>
+<p>A related question concerns two congruential state sequences generated with the same multiplier but different increments. Although the sequences may visit the same individual states, they cannot be shifted copies of one another. Indeed, if one sequence agreed with a shifted version of the other at every index, comparison of their recursions would imply that their increments were equal modulo the modulus. This property allows generators such as PCG in the next appendix to define distinct parallel streams by assigning different admissible increments to different processes.</p>
+</div>
+<div id="other-generators" class="section level2" number="11.2">
+<h2>
+<span class="header-section-number">B.2</span> Other Generators<a class="anchor" aria-label="anchor" href="#other-generators"><i class="fas fa-link"></i></a>
+</h2>
+<p>Another generator that is still widely used in statistical computing is the Mersenne Twister developed by <span class="citation">Matsumoto and Nishimura (<a href="references.html#ref-matsumoto1998">1998</a>)</span>. It is a generalized feedback shift register generator with the addition of a twist transformation. It has a very long period of <span class="math inline">\(2^{19937}\)</span> but is known to fail some of the TestU01 evaluations.</p>
+<p>Combined multiple recursive generators such as the <span class="citation">L’Ecuyer et al. (<a href="references.html#ref-lecuyeretal">2007</a>)</span> MRG32k3a are especially important for simulation. This generator passes the TestU01 tests, has a period of roughly <span class="math inline">\(2^{191}\)</span> and is designed to support independent streams and substreams for use in parallel number generation.
+It is readily available in R through the parallel package but is not part of Python’s standard random-number infrastructure.</p>
+<p>A different approach is represented by counter-based generators such as Threefry and Philox from <span class="citation">Salmon et al. (<a href="references.html#ref-salmon">2011</a>)</span>. These generators do not advance by a recurrence in the usual sense. Instead, they apply a deterministic transformation to a counter. A commonly used version of Threefry has a period of <span class="math inline">\(2^{128}\)</span> and produces <span class="math inline">\(2^{64}\)</span> independent streams. Philox has period <span class="math inline">\(2^{256}\)</span> and produces at least <span class="math inline">\(2^{64}\)</span> non-overlapping number streams. These generators are available in R through the <code>dqrng</code> package. In Python Philox can be found in NumPy.random with Threefry in the <code>randomgen</code> module.</p>
+</div>
+<div id="the-tale-of-randu" class="section level2" number="11.3">
+<h2>
+<span class="header-section-number">B.3</span> The Tale of RANDU<a class="anchor" aria-label="anchor" href="#the-tale-of-randu"><i class="fas fa-link"></i></a>
+</h2>
+<p>The infamous RANDU is an LCG used on IBM mainframes in the 1960s and 1970s that became the default random number generator in some widely used software.
+It provides a notorious example of a poorly chosen linear congruential generator whose outputs, when viewed in three dimensions, lie on a small number of planes rather than filling the space uniformly. Its widespread use led to unreliable simulation results and motivated the development of more rigorous tests for random number generators such as TestU01.</p>
+<p>RANDU has the form
+<span class="math display">\[
+state_{t+1} = (65539\, state_t) \bmod 2^{31}.
+\]</span>
+The generator has period <span class="math inline">\(2^{29}\)</span> but has fundamental flaws. The generated sequence satisfies a linear relation among triples:</p>
+<p><span class="math display">\[
+state_{t+2} = 6\cdot state_{t+1} - 9\cdot state_t \pmod{2^{31}}
+\]</span></p>
+<p>This has the consequence that when you plot the triples
+<span class="math inline">\((state_t, state_{t+1}, state_{t+2})\)</span> instead of filling the cube, they fall on only 15 parallel planes. This was discovered by <span class="citation">Marsaglia (<a href="references.html#ref-marsaglia1968">1968</a>)</span>.</p>
+<p>Figure <a href="app-rng.html#fig:randu-lattice">B.1</a> makes RANDU’s failure visible. The trick is that a single viewpoint is not convincing: from most angles the points look like a fuzzy cube. The structure only jumps out when the cube is rotated. The figure shows the two rotations that make it clearest: a steep one, and a nearly edge-on one, where the points separate into about 15 thin parallel sheets with empty bands between. A good generator would fill the cube uniformly from both angles.</p>
+<div class="figure">
+<span style="display:block;" id="fig:randu-lattice"></span>
+<img src="prng_files/figure-html/randu-lattice-1.png" alt="RANDU triples viewed from two rotations. The edge-on view reveals approximately 15 parallel planes." width="556.8" height="60%"><p class="caption">
+Figure B.1: RANDU triples viewed from two rotations. The edge-on view reveals approximately 15 parallel planes.
+</p>
+</div>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></div>
+<div class="next"><a href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#app-rng"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="nav-link" href="#sec:LCG"><span class="header-section-number">B.1</span> Congruential Generators</a></li>
+<li><a class="nav-link" href="#other-generators"><span class="header-section-number">B.2</span> Other Generators</a></li>
+<li><a class="nav-link" href="#the-tale-of-randu"><span class="header-section-number">B.3</span> The Tale of RANDU</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Parallel Simulation Experiments on a Personal Computer</strong>" was written by Randall L. Eubank and Chester Ismay. It was last built on 2026-11-18.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

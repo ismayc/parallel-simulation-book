@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>8 Into the Beyond | Parallel Simulation Experiments on a Personal Computer</title>
+<meta name="author" content="Randall L. Eubank and Chester Ismay">
+<meta name="description" content="The earlier chapters showed how much you can do with a single machine, and for most projects that genuinely is the end of the story. A modern laptop with eight or twenty cores, used the way this...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="8 Into the Beyond | Parallel Simulation Experiments on a Personal Computer">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://parallel-simulation-book.netlify.app/ch-beyond.html">
+<meta property="og:description" content="The earlier chapters showed how much you can do with a single machine, and for most projects that genuinely is the end of the story. A modern laptop with eight or twenty cores, used the way this...">
+<meta name="twitter:title" content="8 Into the Beyond | Parallel Simulation Experiments on a Personal Computer">
+<meta name="twitter:description" content="The earlier chapters showed how much you can do with a single machine, and for most projects that genuinely is the end of the story. A modern laptop with eight or twenty cores, used the way this...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<!-- Favicons and web icons --><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#02172C">
+<!-- Social share (Open Graph + Twitter) --><meta property="og:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="8 Into the Beyond | Parallel Simulation Experiments on a Personal Computer, Chapman &amp; Hall/CRC Data Science Series">
+<meta name="twitter:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Parallel Simulation Experiments on a Personal Computer</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="preface.html">Preface</a></li>
+<li><a class="" href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></li>
+<li><a class="" href="ch-found.html"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="" href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></li>
+<li><a class="" href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></li>
+<li><a class="" href="ch-csR.html"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="" href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></li>
+<li><a class="" href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></li>
+<li><a class="active" href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="" href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></li>
+<li class="book-part">Appendices</li>
+<li><a class="" href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="" href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="" href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="ch-beyond" class="section level1" number="8">
+<h1>
+<span class="header-section-number">8</span> Into the Beyond<a class="anchor" aria-label="anchor" href="#ch-beyond"><i class="fas fa-link"></i></a>
+</h1>
+<p>The earlier chapters showed how much you can do with a single machine, and for
+most projects that genuinely is the end of the story. A modern laptop with eight or
+twenty cores, used the way this book describes, handles a surprising fraction of real
+simulation work.</p>
+<p>This chapter is for the cases where it becomes necessary to step beyond that paradigm.
+First, how do you know you have actually outgrown your laptop, as opposed to merely
+written slow code and, once you are sure, what is the cheapest next step that fits
+the kind of limit you hit? Those are two different questions with different answers, and
+getting them in the wrong order can be expensive: people routinely rent a 64-core cloud
+machine to run code that some serious profiling would have made fast enough for the hardware they already
+possess. Sections <a href="ch-beyond.html#sec:cloud">8.3</a> and <a href="ch-beyond.html#sec:cluster">8.4</a> explore options for when
+the machine you have is no longer up to the task.</p>
+<p>The basic premise throughout the book has been that we are running independent experiments.
+But, what if that is not the case. Are you destined to spend your time waiting on slow code? Is there nothing to be done? Section
+<a href="ch-beyond.html#sec:ass">8.5</a> discusses that scenario and, as a bit of a spoiler, there is hope if you adjust your thinking accordingly.</p>
+<p>This chapter is also where the plug-and-play spirit of the book reaches its natural
+edge. Cloud machines and clusters still run the same code you have written, so the
+ideas carry over directly. On the other hand GPUs do not; they vary from one setup to the next,
+and demand a different programming model that sits outside this book’s “one
+formula you can drop in” promise. That is why the GPU material in Section <a href="ch-beyond.html#sec:gpu">8.2</a> serves as a pointer
+rather than a recipe.</p>
+<p>A good way to read the material that follows is to skim it now for the map.
+Then you can return to the relevant sections on the day you actually hit the wall.</p>
+<div id="when-to-move-beyond-a-personal-machine" class="section level2" number="8.1">
+<h2>
+<span class="header-section-number">8.1</span> When to Move Beyond a Personal Machine<a class="anchor" aria-label="anchor" href="#when-to-move-beyond-a-personal-machine"><i class="fas fa-link"></i></a>
+</h2>
+<p>A laptop is the right tool for a surprisingly long time. When you do outgrow it, the
+signal usually takes one of three forms. They are genuinely different problems
+with different fixes. So the first useful skill is telling them apart.</p>
+<p>Before dealing with any of them, though, try harder on the machine you already have, because the
+cheapest speed-up is almost always in the code, not the hardware. Profile one run to
+find where the time actually goes; it is rarely where you guess. Look for a vectorized inner loop:
+generating the random numbers in one block instead of one at a time, computing the
+estimator without an unnecessary copy of the data, or simply trimming <code>n_reps</code> once the
+square-root law from Chapter <a href="ch-found.html#ch-found">2</a> says the extra precision is not worth it. Each of these steps can
+be worth more than doubling your core count, and they cost nothing.</p>
+<p>Renting a
+64-processor machine to run code that a morning of profiling would have made fast enough
+is a common and expensive mistake. Reach for bigger hardware only once the laptop
+is genuinely the limit.</p>
+<p>The first real limit is wall-clock time. Suppose the study still takes days even with every core
+working and the code already tightened. To confirm this is the bottleneck, open a
+system monitor while a run is going. If every core is pinned near 100% and it is
+still too slow, you are compute-bound, and the answer is more or faster cores. Be
+realistic about how much that buys you, though. As Chapters <a href="ch-R.html#ch-R">3</a>, <a href="ch-python.html#ch-python">4</a> and <a href="ch-csR.html#ch-csR">5</a> demonstrated, a
+machine with eight cores does not run eight times faster once efficiency cores and
+dispatch overhead are taken into account. A 5,000-resample bootstrap over a large dataset,
+or a 100,000-replication power study, is a typical case: pure compute, embarrassingly
+parallel, and simply larger than one machine can finish in a reasonable time. Estimate
+the speed-up you can actually expect by running some small experiments and then extrapolating to the case of interest.</p>
+<p>The second limit is memory as described in Section <a href="ch-practical.html#sec:memory">7.2</a> rather than speed. Each worker process gets its own
+copy of the data, so running on <code>n_cores</code> cores can mean <code>n_cores</code> copies in RAM at once. You will
+recognize this case because memory use climbs while adding cores and that actually makes things slower. The fix is therefore not more parallelism but more RAM, fewer simultaneous
+workers, or a leaner data layout: for example, loading the shared data set once in a
+form the workers can read without duplicating it.</p>
+<p>The third limit is breadth. You have a whole grid of parameter settings, say 500
+combinations of effect size, sample size, and model assumptions for a power study and you would like them all running side by side rather than one after another. A single machine has to serialize that grid through its core budget, so even if
+each configuration is fast the wall-clock total is punishing. The work is naturally a
+collection of independent jobs, which is exactly what clusters and cloud job arrays
+are built for.</p>
+<p>A fourth, quieter consideration is runtime risk. A computation that takes three days
+on a laptop is also a computation that can fail on day three, from a sleep event, an
+update, or a full disk, with nothing to show for it. Long runs want a machine that
+is managed, queued, and checkpointed, which is itself a reason to move even when
+raw speed is adequate. None of these limits means your code is wrong. The recipe
+from the earlier chapters stays the same; only the hardware has to change. Match
+the move to the symptom: compute-bound points to more or faster cores (cloud or
+cluster), memory-bound points to a bigger-RAM machine, and a breadth problem
+points to many machines or a job array.</p>
+</div>
+<div id="sec:gpu" class="section level2" number="8.2">
+<h2>
+<span class="header-section-number">8.2</span> Beyond Your CPU: GPU Programming<a class="anchor" aria-label="anchor" href="#sec:gpu"><i class="fas fa-link"></i></a>
+</h2>
+<p>Actually, we have not completely exhausted what you can achieve with your personal machine. There is a bit more we can do if we look
+beyond computing with just the CPU. There is an as yet untapped resource: the graphics processing unit (GPU).</p>
+<p>GPUs were originally developed to accelerate the rendering of images for video games and graphical interfaces. However, the recent growth of machine learning and artificial intelligence has accelerated GPU development to where modern GPUs now possess floating-point computational power that can also be exploited for simulation, numerical linear algebra and statistical computing.</p>
+<p>The key architectural difference between a CPU and a GPU lies in how each approaches computational work. A CPU contains a small number of sophisticated cores optimized for sequential tasks, branching logic, and general-purpose operating system activity. CPUs excel when a program must make complicated decisions or rapidly switch between different types of operations. In contrast, a GPU contains a very large number of simpler arithmetic units designed to perform the same operation simultaneously across many pieces of data. In effect, a CPU is a small team of highly trained specialists, while a GPU is a large workforce of less skilled laborers all performing the same repetitive calculation in tandem.</p>
+<p>From a parallel programming perspective, GPUs are fundamentally different from ordinary multicore CPU programming. In CPU-based parallelism we typically launch a modest number of worker processes. In contrast, GPU programming involves launching many lightweight computational tasks simultaneously. Each task may perform only a tiny amount of work, but the aggregate effect can be substantial.</p>
+<p>GPUs are especially attractive for scientific computing problems that exhibit data parallelism: the same arithmetic operation repeated independently many times. Embarrassingly parallel simulations are a prime example of data parallelism in that the requisite calculations are independent. The main challenge then becomes organizing the computation so that large blocks of work are sent efficiently to the GPU while minimizing communication overhead with the CPU.</p>
+<p>This speed-up potential of GPUs comes with tradeoffs. GPUs are not universally faster than CPUs. Moving data between the CPU and GPU introduces overhead and many GPUs are not proficient at handling things like branching logic or memory-access patterns. Problems that are too small may actually run slower on a GPU because the startup and communication costs dominate the computational effort. Consequently, GPU computing is most effective for large, highly repetitive numerical workloads.</p>
+<p>There are several methods available for programming with GPUs. Unfortunately, they are mostly platform dependent. For example, Apple has a language called Metal that can be used for the GPUs on their machines while computers with NVIDIA graphics are programmed in CUDA. These languages are C/C++ relatives and we prefer to avoid a detour in that direction.</p>
+<p>Therefore, the case we will treat is a Windows machine with an NVIDIA graphics card. Fortunately, in that setting there is a package CuPy that will allow us to largely side-step CUDA and work in the more familiar Python environment.</p>
+<p>To illustrate GPU computing, we return to the Cauchy scale-parameter simulation. Each experiment requires the same operations on a large array: generate uniform random numbers, transform them into Cauchy random variables, compute columnwise quartiles, and form the scale estimates. This regular, vectorized calculation is well suited to a GPU.</p>
+<p>Our experiment was conducted on the ASUS laptop using its NVIDIA GeForce RTX 5060 GPU. The objective is not to develop a general GPU simulation template, but to provide a reproducible example of the setup and potential speedup.</p>
+<p>Verify that Windows sees the NVIDIA GPU:</p>
+<pre><code>nvidia-smi</code></pre>
+<p>This should display the GPU model, driver, and supported CUDA version.</p>
+<p>If necessary, download and install Miniconda from the official installation page. Then open an “Anaconda Prompt” from the Windows Start menu and create and activate an isolated environment via</p>
+<pre><code>conda create -n gpu python=3.12 -y
+conda activate gpu</code></pre>
+<p>The new prompt should begin with (gpu). You install the CuPy package containing the CUDA 13 components with</p>
+<pre><code>python -m pip install "cupy-cuda13x[ctk]"</code></pre>
+<p>To verify CuPy start Python and at the Python prompt enter</p>
+<pre><code>import cupy as cp 
+print(cp.__version__)
+print(cp.cuda.runtime.getDeviceCount())</code></pre>
+<p>The final value should be at least 1.</p>
+<p>We are almost ready to run a GPU program. The two programs we will use are <code>cauchy_gpu_worker.py</code>:</p>
+<div class="sourceCode" id="cb84"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb84-1"><a href="ch-beyond.html#cb84-1" tabindex="-1"></a><span class="im">import</span> cupy <span class="im">as</span> cp</span>
+<span id="cb84-2"><a href="ch-beyond.html#cb84-2" tabindex="-1"></a></span>
+<span id="cb84-3"><a href="ch-beyond.html#cb84-3" tabindex="-1"></a><span class="kw">def</span> worker(seed, n, n_reps, theta<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb84-4"><a href="ch-beyond.html#cb84-4" tabindex="-1"></a></span>
+<span id="cb84-5"><a href="ch-beyond.html#cb84-5" tabindex="-1"></a>    bit_gen <span class="op">=</span> cp.random.Philox4x3210(seed)</span>
+<span id="cb84-6"><a href="ch-beyond.html#cb84-6" tabindex="-1"></a>    rg <span class="op">=</span> cp.random.default_rng(bit_gen)</span>
+<span id="cb84-7"><a href="ch-beyond.html#cb84-7" tabindex="-1"></a></span>
+<span id="cb84-8"><a href="ch-beyond.html#cb84-8" tabindex="-1"></a>    <span class="co"># Generate and transform the samples on the GPU</span></span>
+<span id="cb84-9"><a href="ch-beyond.html#cb84-9" tabindex="-1"></a>    U <span class="op">=</span> rg.random((n, n_reps))</span>
+<span id="cb84-10"><a href="ch-beyond.html#cb84-10" tabindex="-1"></a>    X <span class="op">=</span> theta <span class="op">*</span> cp.tan(cp.pi <span class="op">*</span> (U <span class="op">-</span> <span class="fl">0.5</span>))</span>
+<span id="cb84-11"><a href="ch-beyond.html#cb84-11" tabindex="-1"></a></span>
+<span id="cb84-12"><a href="ch-beyond.html#cb84-12" tabindex="-1"></a>    <span class="co"># Compute both columnwise quartiles.</span></span>
+<span id="cb84-13"><a href="ch-beyond.html#cb84-13" tabindex="-1"></a>    q <span class="op">=</span> cp.quantile(X, [<span class="fl">0.25</span>, <span class="fl">0.75</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb84-14"><a href="ch-beyond.html#cb84-14" tabindex="-1"></a>    theta_hat <span class="op">=</span> (q[<span class="dv">1</span>] <span class="op">-</span> q[<span class="dv">0</span>]) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb84-15"><a href="ch-beyond.html#cb84-15" tabindex="-1"></a></span>
+<span id="cb84-16"><a href="ch-beyond.html#cb84-16" tabindex="-1"></a>    <span class="co"># Transfer the estimates back to CPU memory</span></span>
+<span id="cb84-17"><a href="ch-beyond.html#cb84-17" tabindex="-1"></a>    <span class="cf">return</span> cp.asnumpy(theta_hat)</span></code></pre></div>
+<p>and <code>timed_cauchy_driver.py</code></p>
+<div class="sourceCode" id="cb85"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb85-1"><a href="ch-beyond.html#cb85-1" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb85-2"><a href="ch-beyond.html#cb85-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb85-3"><a href="ch-beyond.html#cb85-3" tabindex="-1"></a><span class="im">from</span> cauchy_gpu_worker <span class="im">import</span> worker</span>
+<span id="cb85-4"><a href="ch-beyond.html#cb85-4" tabindex="-1"></a></span>
+<span id="cb85-5"><a href="ch-beyond.html#cb85-5" tabindex="-1"></a><span class="co"># simulation parameters</span></span>
+<span id="cb85-6"><a href="ch-beyond.html#cb85-6" tabindex="-1"></a>seed, n, n_reps, theta, n_runs <span class="op">=</span> <span class="dv">1234</span>, <span class="dv">100</span>, <span class="dv">1000000</span>, <span class="dv">5</span>, <span class="dv">10</span></span>
+<span id="cb85-7"><a href="ch-beyond.html#cb85-7" tabindex="-1"></a></span>
+<span id="cb85-8"><a href="ch-beyond.html#cb85-8" tabindex="-1"></a><span class="co"># Untimed warmup</span></span>
+<span id="cb85-9"><a href="ch-beyond.html#cb85-9" tabindex="-1"></a>worker(seed, n, n_reps, theta)</span>
+<span id="cb85-10"><a href="ch-beyond.html#cb85-10" tabindex="-1"></a></span>
+<span id="cb85-11"><a href="ch-beyond.html#cb85-11" tabindex="-1"></a>elapsed <span class="op">=</span> []</span>
+<span id="cb85-12"><a href="ch-beyond.html#cb85-12" tabindex="-1"></a></span>
+<span id="cb85-13"><a href="ch-beyond.html#cb85-13" tabindex="-1"></a><span class="cf">for</span> run <span class="kw">in</span> <span class="bu">range</span>(n_runs):</span>
+<span id="cb85-14"><a href="ch-beyond.html#cb85-14" tabindex="-1"></a></span>
+<span id="cb85-15"><a href="ch-beyond.html#cb85-15" tabindex="-1"></a>    start <span class="op">=</span> time.perf_counter()</span>
+<span id="cb85-16"><a href="ch-beyond.html#cb85-16" tabindex="-1"></a></span>
+<span id="cb85-17"><a href="ch-beyond.html#cb85-17" tabindex="-1"></a>    worker(seed <span class="op">+</span> run <span class="op">+</span> <span class="dv">1</span>, n, n_reps, theta)</span>
+<span id="cb85-18"><a href="ch-beyond.html#cb85-18" tabindex="-1"></a></span>
+<span id="cb85-19"><a href="ch-beyond.html#cb85-19" tabindex="-1"></a>    elapsed.append(time.perf_counter() <span class="op">-</span> start)</span>
+<span id="cb85-20"><a href="ch-beyond.html#cb85-20" tabindex="-1"></a></span>
+<span id="cb85-21"><a href="ch-beyond.html#cb85-21" tabindex="-1"></a>q1, q3 <span class="op">=</span> np.quantile(elapsed, [<span class="fl">0.25</span>, <span class="fl">0.75</span>])</span>
+<span id="cb85-22"><a href="ch-beyond.html#cb85-22" tabindex="-1"></a></span>
+<span id="cb85-23"><a href="ch-beyond.html#cb85-23" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Median time:"</span>, np.median(elapsed))</span>
+<span id="cb85-24"><a href="ch-beyond.html#cb85-24" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"IQR:"</span>, q3 <span class="op">-</span> q1)</span></code></pre></div>
+<p>The first of these listings is the worker program that is similar to the Cauchy worker function from Chapter <a href="ch-python.html#ch-python">4</a>. It generates data from the uniform distribution and then uses the Cauchy quantile function to produce Cauchy data. It computes <code>n_reps</code> inter-quartile range statistics on samples of size <code>n</code>.</p>
+<p>The second listing is a short driver program that times the worker. It performs one untimed warm-up followed by ten timed runs, each with <span class="math inline">\(n=100\)</span>, one million replications, and <span class="math inline">\(\theta = 5\)</span>. The values printed by the driver are the median execution time across ten runs and the interquartile range of those times.</p>
+<p>CuPy’s random number interface relies on NVIDIA’s infrastructure that offers a Philox-family
+generator (see Appendix <a href="app-rng.html#app-rng">B</a>) designed for large-scale parallel simulation work. We have
+explicitly requested that in our creation of a bit generator.</p>
+<p>A typical terminal session that conducts 10 runs computing 1,000,000 inter-quartile ranges for samples
+of size 100 looks like</p>
+<pre><code>(gpu) C:\gpu_cauchy&gt;python timed_cauchy_driver.py
+Median time: 0.214879
+IQR: 0.005460</code></pre>
+<p>Comparing this result with the CPU runtimes in Table <a href="ch-python.html#tab:cauchy-iqr-python-timing-table">4.3</a> we see that the GPU completed the Cauchy IQR experiment in a median time of 0.215 seconds, compared with 0.683 seconds using eight CPU processes and 3.236 seconds using one CPU process. Thus, the GPU was approximately 3.18 times faster than the eight-process implementation and 15.06 times faster than one process. This is a favorable example for GPU computation: the problem involves large arrays and repeated vectorized operations with little branching. Smaller problems, computations requiring frequent CPU–GPU transfers, and models involving complicated conditional logic may obtain much less benefit.</p>
+</div>
+<div id="sec:cloud" class="section level2" number="8.3">
+<h2>
+<span class="header-section-number">8.3</span> Beyond Your Machine: Cloud Computing<a class="anchor" aria-label="anchor" href="#sec:cloud"><i class="fas fa-link"></i></a>
+</h2>
+<p>The gentlest step up from a personal machine is to a cloud virtual machine. A provider such as AWS, Google
+Cloud, or Azure will rent you, by the hour, what is essentially a much larger version
+of your laptop: the same kind of operating system, the same R or Python, far more
+cores and memory. Because it is the same kind of machine, nothing in your code has
+to change. The program does not know or care that it now has 64 cores instead of 8;
+it simply finishes sooner.</p>
+<p>It helps to see the whole loop once, at a sketch level. You start an instance of the
+machine size you chose. You connect to it, either over SSH for a plain terminal or through
+a browser using a server build of RStudio or a Jupyter or Posit environment if you
+prefer that workflow. You move your code and data over, with rsync or scp for a
+one-off, or by reading from cloud object storage such as S3 if the data is large or
+shared. You run exactly the same <code>sim_template</code> call you have been running and you
+copy the results back, often just a small file of summaries. Then you terminate the
+rental. That last step is not optional housekeeping; it is where the cost is decided.
+Cost is the decision that matters most, and a back-of-the-envelope number makes it
+concrete. Cloud machines are priced at roughly a few cents per core-hour. A 64-core machine for a 3-hour run
+is then somewhere around ten dollars, which is trivial next to the days of your time it
+saves. The genuine money sink is not the run; it is a powerful machine left switched
+on and idle for a week because someone forgot about it. Treat automatic shutdown at the
+end of the job, and a billing alert on the account, as part of the work rather than
+an afterthought.</p>
+<p>For batch work that can be restarted, spot or preemptible instances
+cost a small fraction of the standard rate, with the single catch that the provider can
+reclaim them mid-run. That is exactly the case a reproducible simulation handles
+gracefully: seed it, have each core write its partial results as it finishes a chunk, and
+a reclaimed machine costs you a restart, not the run.</p>
+<p>If you would rather avoid
+managing a raw machine at all, the hosted notebook and batch services the providers
+offer trade a little control and some markup for much less setup.</p>
+<p>A few practicalities round this out. Pick the instance to your bottleneck, many cores
+if you are compute-bound, lots of RAM if you are memory-bound, rather than the
+biggest box on the menu. Moving large datasets in and out takes real time and can
+incur data-transfer charges, so for data-heavy work weigh that against the compute
+saved. And remember that the data now lives on someone else’s computer, which can
+be disqualifying for sensitive or regulated data regardless of cost. The cloud makes
+the most sense for occasional large or urgent runs, where buying and maintaining
+a big machine of your own would be overkill and you may need the capacity right now.</p>
+</div>
+<div id="sec:cluster" class="section level2" number="8.4">
+<h2>
+<span class="header-section-number">8.4</span> Beyond One Machine: Cluster Computing<a class="anchor" aria-label="anchor" href="#sec:cluster"><i class="fas fa-link"></i></a>
+</h2>
+<p>A computing cluster is many separate machines, called nodes, wired together on a
+fast network and shared among many users. Each node is itself a full computer with
+many cores. What makes a cluster different from a big cloud box is how you use it:
+you do not run programs on it interactively. You write a short job script that says
+what you need and submit it to a scheduler, most commonly Slurm. The scheduler
+puts the job in a queue and starts it when room becomes available. You
+do not sit and watch; you collect the results when it has run.</p>
+<p>The job script is unremarkable, which is the point. It is a few lines
+that ask for resources. So many cores, so much memory, a time limit, followed by the
+ordinary command you would have typed yourself, for instance running your R or
+Python script. You hand that file to the scheduler with one submit command and
+check on it with one status command. Nothing about your simulation code changes;
+it is wrapped, not rewritten.</p>
+<p>The conceptual jump is from many cores on one machine to many machines each
+with many cores, and it has two layers. Inside one node, the parallelism is exactly
+what this book already taught: split the replications across that node’s cores with
+<code>sim_template</code>. Across nodes is a second layer, and for embarrassingly parallel work
+it is simpler than people fear. A job array, the scheduler running the same script
+many times with only an index changed, maps a 500-configuration sweep onto 500
+independent tasks with no new parallel code at all; each task is one configuration,
+and inside each task you still use the ordinary multicore parallelism from the earlier
+chapters. That is the breadth problem from the first section, solved with the recipe
+you already have.</p>
+<p>The heavier machinery for splitting a single tightly-coupled computation across nodes, message passing of the MPI kind, is real but rarely necessary
+for the independent-replication work this book is about. It is enough to know it
+exists.</p>
+<p>The encouraging part is that R and Python drive clusters without anyone rewriting
+the hot loops in C, so the ideas here carry over directly and the friction is operational
+rather than conceptual. You need a little familiarity with the scheduler, the queueing
+etiquette of a shared system, and the manners of a shared filesystem, such as not
+pounding the login node and asking for resources you will not actually use in order to keep the queue
+fair for all users.</p>
+<p>The trade against the cloud is straightforward. A cluster, if your institution
+runs one, is often the cheapest very large resource available to you and is frequently
+free at the point of use. But you wait in a queue and you do not control the hardware.
+The cloud costs money and is available the instant you need it. Both run the same
+code, so the choice is about access, urgency, and budget, not about rewriting anything.</p>
+</div>
+<div id="sec:ass" class="section level2" number="8.5">
+<h2>
+<span class="header-section-number">8.5</span> Beyond the Assumptions<a class="anchor" aria-label="anchor" href="#sec:ass"><i class="fas fa-link"></i></a>
+</h2>
+<p>Everything in this book has leaned on one assumption: that the replications are independent of each other. That independence is the entire reason the work splits cleanly
+across processes. It is worth ending this chapter by looking at where that assumption
+holds beautifully and where it does not, because the way to handle the latter instance is
+a useful generalization of everything that came before.</p>
+<p>The happy case is worth naming first, because it is so common in data science. The
+bootstrap, which Chapter <a href="ch-csR.html#ch-csR">5</a> used to put confidence intervals on a change point estimator, is the poster child
+of embarrassingly parallel work: every resample is drawn and analyzed with no reference
+to any other. So, a 10,000-resample bootstrap is just <code>sim_template</code> with the
+resampling in the worker part of the simulation algorithm and nothing new to learn. Cross-validation folds, permutation
+tests, and parameter sweeps have the same shape. If your problem is one of these,
+you are not in “beyond” territory at all; you simply point the Chapter <a href="ch-found.html#ch-found">2</a> recipe at it.</p>
+<p>Markov chain models, including hidden Markov models with large state spaces, are
+the first genuinely different case. Here each step depends on the one before it, so a single
+chain is inherently sequential and cannot be sliced across cores. The independence
+has to be found somewhere else. Often it is at a higher level: run many independent
+chains at once, one per process, which is the original recipe from Chapter <a href="ch-found.html#ch-found">2</a> applied to whole chains
+instead of single replications. Sometimes it is at a lower level: each step is a matrix-vector
+product over the state space, and that linear algebra is itself highly parallel,
+which is exactly the kind of work a GPU accelerates. Large hidden Markov models in
+genomics and speech, and big state-space time-series models, are where this matters
+in practice.</p>
+<p>Markov chain Monte Carlo, used throughout modern Bayesian work, has the same
+character. One chain is sequential by nature because it must burn in and mix. So,
+you cannot simply cut it into more palatable pieces. But, you can run several chains from
+different starting points in parallel. This has the benefit of producing
+the between-chain convergence
+diagnostics you need; you can use schemes such as parallel tempering
+that are designed around multiple cooperating chains; and you can parallelize the expensive
+likelihood or gradient evaluation inside each iteration. The agent-based and
+discrete-event models, of which the epidemic in Chapter <a href="ch-pandemic.html#ch-pandemic">6</a> is an example, sit in between. Separate runs are independent and parallelize easily, but within a run the
+agents may have to interact, which is why that chapter had to allow the processes to
+communicate.</p>
+<p>The pattern is the recurring one from Chapter <a href="ch-intro.html#ch-intro">1</a>: when a problem resists parallelizing,
+the independence has not vanished, it has just moved. When the obvious level is
+sequential, look one level up, at many chains, resamples, or runs, or one level down,
+at the vectorized math inside a single step. These directions are beyond our scope here.
+But the questions to carry into them never changes: which parts of this are independent,
+and can that part be done at the same time?</p>
+</div>
+<div id="chapter-summary-5" class="section level2" number="8.6">
+<h2>
+<span class="header-section-number">8.6</span> Chapter Summary<a class="anchor" aria-label="anchor" href="#chapter-summary-5"><i class="fas fa-link"></i></a>
+</h2>
+<p>In this chapter, we looked past the single laptop. We began with how to tell that you have genuinely outgrown your machine, rather than merely written slow code, and what the cheapest next step is in each case. From there we surveyed the options. A GPU pays off for large, highly repetitive numerical work, though not for the branching, sequential logic of a model like the epidemic in Section <a href="ch-pandemic.html#sec:migration">6.3</a>. A cloud instance gives you more cores or memory for a while, and the <code>sim_template</code> code runs on it unchanged. A computing cluster goes further still, coordinating many machines through a job scheduler when one is no longer enough. We also stepped beyond the kinds of problems the rest of the book has assumed, to Markov chains, hidden Markov models, Markov chain Monte Carlo, and agent-based and discrete-event simulations, where the independence that makes parallelism easy is partly hidden and has to be sought out.</p>
+<p>None of these is a recipe to lift straight from the page; each is a direction to explore when the need arises, and the surrounding technology changes quickly. What does not change is the question: which parts of the work are independent, and can those parts be done at the simultaneously? Carry that question with you, and the specific tool, whichever it turns out to be, becomes a detail.</p>
+<p>Chapter <a href="ch-conc.html#ch-conc">9</a> closes the book with a brief look back and a few thoughts on where the tools, and the competition, are headed. Let us end.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></div>
+<div class="next"><a href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#ch-beyond"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="nav-link" href="#when-to-move-beyond-a-personal-machine"><span class="header-section-number">8.1</span> When to Move Beyond a Personal Machine</a></li>
+<li><a class="nav-link" href="#sec:gpu"><span class="header-section-number">8.2</span> Beyond Your CPU: GPU Programming</a></li>
+<li><a class="nav-link" href="#sec:cloud"><span class="header-section-number">8.3</span> Beyond Your Machine: Cloud Computing</a></li>
+<li><a class="nav-link" href="#sec:cluster"><span class="header-section-number">8.4</span> Beyond One Machine: Cluster Computing</a></li>
+<li><a class="nav-link" href="#sec:ass"><span class="header-section-number">8.5</span> Beyond the Assumptions</a></li>
+<li><a class="nav-link" href="#chapter-summary-5"><span class="header-section-number">8.6</span> Chapter Summary</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Parallel Simulation Experiments on a Personal Computer</strong>" was written by Randall L. Eubank and Chester Ismay. It was last built on 2026-11-18.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

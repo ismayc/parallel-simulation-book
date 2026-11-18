@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>C PCG64 | Parallel Simulation Experiments on a Personal Computer</title>
+<meta name="author" content="Randall L. Eubank and Chester Ismay">
+<meta name="description" content="In this appendix we describe our focal random number generator, PCG64, in more detail. A background discussion of binary integer representation and the type of bitwise operators used in the...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="C PCG64 | Parallel Simulation Experiments on a Personal Computer">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://parallel-simulation-book.netlify.app/app-pcg.html">
+<meta property="og:description" content="In this appendix we describe our focal random number generator, PCG64, in more detail. A background discussion of binary integer representation and the type of bitwise operators used in the...">
+<meta name="twitter:title" content="C PCG64 | Parallel Simulation Experiments on a Personal Computer">
+<meta name="twitter:description" content="In this appendix we describe our focal random number generator, PCG64, in more detail. A background discussion of binary integer representation and the type of bitwise operators used in the...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<!-- Favicons and web icons --><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#02172C">
+<!-- Social share (Open Graph + Twitter) --><meta property="og:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C PCG64 | Parallel Simulation Experiments on a Personal Computer, Chapman &amp; Hall/CRC Data Science Series">
+<meta name="twitter:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Parallel Simulation Experiments on a Personal Computer</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="preface.html">Preface</a></li>
+<li><a class="" href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></li>
+<li><a class="" href="ch-found.html"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="" href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></li>
+<li><a class="" href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></li>
+<li><a class="" href="ch-csR.html"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="" href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></li>
+<li><a class="" href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></li>
+<li><a class="" href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="" href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></li>
+<li class="book-part">Appendices</li>
+<li><a class="" href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="" href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="active" href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="app-pcg" class="section level1" number="12">
+<h1>
+<span class="header-section-number">C</span> PCG64<a class="anchor" aria-label="anchor" href="#app-pcg"><i class="fas fa-link"></i></a>
+</h1>
+<p>In this appendix we describe our focal random number generator, PCG64, in more detail. A background discussion of binary integer representation and the type of bitwise operators used in the generator is provided in the previous appendix.</p>
+<p>The permuted congruential random number generator (PCG) concept was pioneered by <span class="citation">O’Neill (<a href="references.html#ref-oneill">2014</a>)</span>. The source code for various members of the family is hosted on GitHub at <a href="https://github.com/imneme/pcg-python" class="uri">https://github.com/imneme/pcg-python</a>.</p>
+<p>PCG64 is a particular PCG choice that maintains a 128-bit internal state while producing 64-bit outputs. Obtaining a value from the generator requires two steps. First, the state is advanced with a linear congruential generator having multiplier 47026247687942121848144207491837523525 and an odd increment. Then, the final output is produced from using an xorshift and a rotation.</p>
+<p>The LCG update phase serves the purpose of giving the generator a long period and ensuring that all states are visited. The xorshift then provides a quick, non-linear, “avalanche” that mixes high- and low-order bits. The subsequent rotation prevents fixed correlations between bit positions and spreads entropy so that low-order output bits are just as random as the high-order bits.</p>
+<p>When taken together, all the transformations in PCG64 yield a generator with a simple state transition and a high-quality 64-bit output that is known to pass all the TestU01 performance criteria.</p>
+<div id="a-toy-generator" class="section level2" number="12.1">
+<h2>
+<span class="header-section-number">C.1</span> A Toy Generator<a class="anchor" aria-label="anchor" href="#a-toy-generator"><i class="fas fa-link"></i></a>
+</h2>
+<p>To illustrate the basic structure of PCGs we will explore a small example having an 8-bit state and a 4-bit output. While this generator is not suitable for real simulation work, it allows us to see the two key components of PCGs at work.</p>
+<p>The core of any PCG is its congruential component. For our 8-bit example we will use
+<span class="math display">\[\begin{equation}
+state_{t+1} = (45 \ast state_t + 77 ) \bmod 2^8
+\label{eq:pcg8-lcg}
+\end{equation}\]</span>
+The generator constants <span class="math inline">\(a\)</span> = 45 and <span class="math inline">\(c\)</span> = 77 are somewhat arbitrary; but, the Hull-Dobell theorem of the previous appendix ensures that the generator has the full 256 period: i.e., <span class="math inline">\(c\)</span> = 77 is odd, so <span class="math inline">\(m = 2^8\)</span> and <span class="math inline">\(c\)</span> are coprime, and <span class="math inline">\(a - 1\)</span> = 44 is divisible by 4 (and hence by 2, the only prime factor of <span class="math inline">\(m\)</span>).</p>
+<p>Python code that implements the generator looks like</p>
+<div class="sourceCode" id="cb106"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb106-1"><a href="app-pcg.html#cb106-1" tabindex="-1"></a><span class="kw">def</span> xorshifted(x, a, b):</span>
+<span id="cb106-2"><a href="app-pcg.html#cb106-2" tabindex="-1"></a>    <span class="cf">return</span> ((x <span class="op">&gt;&gt;</span> a) <span class="op">^</span> x) <span class="op">&gt;&gt;</span> b</span>
+<span id="cb106-3"><a href="app-pcg.html#cb106-3" tabindex="-1"></a></span>
+<span id="cb106-4"><a href="app-pcg.html#cb106-4" tabindex="-1"></a><span class="kw">def</span> rotate_right(value, rot):</span>
+<span id="cb106-5"><a href="app-pcg.html#cb106-5" tabindex="-1"></a>    <span class="co"># Rotate an 8-bit value right by at most 7 bits</span></span>
+<span id="cb106-6"><a href="app-pcg.html#cb106-6" tabindex="-1"></a>    rot <span class="op">%=</span> <span class="dv">8</span></span>
+<span id="cb106-7"><a href="app-pcg.html#cb106-7" tabindex="-1"></a>    <span class="cf">return</span> ((value <span class="op">&gt;&gt;</span> rot) <span class="op">|</span> ((value <span class="op">&lt;&lt;</span> (<span class="dv">8</span> <span class="op">-</span> rot)) <span class="op">&amp;</span> <span class="dv">255</span>))</span>
+<span id="cb106-8"><a href="app-pcg.html#cb106-8" tabindex="-1"></a></span>
+<span id="cb106-9"><a href="app-pcg.html#cb106-9" tabindex="-1"></a><span class="kw">def</span> pcg8(state):</span>
+<span id="cb106-10"><a href="app-pcg.html#cb106-10" tabindex="-1"></a></span>
+<span id="cb106-11"><a href="app-pcg.html#cb106-11" tabindex="-1"></a>    <span class="co"># Linear congruential update</span></span>
+<span id="cb106-12"><a href="app-pcg.html#cb106-12" tabindex="-1"></a>    new_state <span class="op">=</span> (state <span class="op">*</span> <span class="dv">45</span> <span class="op">+</span> <span class="dv">77</span>) <span class="op">%</span> <span class="dv">256</span></span>
+<span id="cb106-13"><a href="app-pcg.html#cb106-13" tabindex="-1"></a></span>
+<span id="cb106-14"><a href="app-pcg.html#cb106-14" tabindex="-1"></a>    <span class="co"># Mix bits with an xorshift</span></span>
+<span id="cb106-15"><a href="app-pcg.html#cb106-15" tabindex="-1"></a>    mixed <span class="op">=</span> xorshifted(new_state, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb106-16"><a href="app-pcg.html#cb106-16" tabindex="-1"></a></span>
+<span id="cb106-17"><a href="app-pcg.html#cb106-17" tabindex="-1"></a>    <span class="co"># Derive a rotation amount from the top 3 bits of the new state</span></span>
+<span id="cb106-18"><a href="app-pcg.html#cb106-18" tabindex="-1"></a>    rot <span class="op">=</span> new_state <span class="op">&gt;&gt;</span> <span class="dv">5</span>  <span class="co"># Value between 0 and 7</span></span>
+<span id="cb106-19"><a href="app-pcg.html#cb106-19" tabindex="-1"></a></span>
+<span id="cb106-20"><a href="app-pcg.html#cb106-20" tabindex="-1"></a>    <span class="co"># Rotate the mixed value masked to one byte</span></span>
+<span id="cb106-21"><a href="app-pcg.html#cb106-21" tabindex="-1"></a>    output <span class="op">=</span> rotate_right(mixed <span class="op">&amp;</span> <span class="dv">255</span>, rot)</span>
+<span id="cb106-22"><a href="app-pcg.html#cb106-22" tabindex="-1"></a></span>
+<span id="cb106-23"><a href="app-pcg.html#cb106-23" tabindex="-1"></a>    <span class="co"># return the congruential update and generator output</span></span>
+<span id="cb106-24"><a href="app-pcg.html#cb106-24" tabindex="-1"></a>    <span class="cf">return</span> new_state, output</span></code></pre></div>
+<p>Here is how the toy generator works. First the generator’s internal state is updated using the linear congruential formula. The new state is given by</p>
+<p><span class="math display">\[\text{new\_state} = (\text{old\_state} \ast 45 + 77)\;\bmod 256.\]</span></p>
+<p>The new state is XORed with itself, shifted right by two bits and the result of that is shifted right by three more bits.
+<span class="math display">\[
+\text{mixed} = \bigl((\text{new\_state} &gt;&gt; 2) \text{\textasciicircum} \text{new\_state}\bigr) &gt;&gt; 3
+\]</span></p>
+<p>This serves the purpose of mixing together bits from different positions.</p>
+<p>The three most significant bits of the new state determine how many bits to rotate the mixed value to the right. A rotation moves low-order bits around to high positions and vice versa, further scrambling the output.</p>
+<p>Let us work through a numerical example in Python to illustrate all the generator’s steps. For that purpose take the input state to be 42. We will compute two successive outputs to illustrate the internal transformations. Recall that all arithmetic is performed modulo 256 and that shifts and rotations operate on 8-bit values.</p>
+<p>For the first iteration the linear congruential update is</p>
+<div class="sourceCode" id="cb107"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb107-1"><a href="app-pcg.html#cb107-1" tabindex="-1"></a>new_state <span class="op">=</span> (<span class="dv">42</span><span class="op">*</span><span class="dv">45</span> <span class="op">+</span> <span class="dv">77</span>) <span class="op">%</span> <span class="dv">256</span></span>
+<span id="cb107-2"><a href="app-pcg.html#cb107-2" tabindex="-1"></a>new_state</span></code></pre></div>
+<pre><code>## 175</code></pre>
+<p>This is subjected to XOR–shift mixing to obtain</p>
+<div class="sourceCode" id="cb109"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb109-1"><a href="app-pcg.html#cb109-1" tabindex="-1"></a>mixed <span class="op">=</span> ((<span class="dv">175</span> <span class="op">&gt;&gt;</span> <span class="dv">2</span>) <span class="op">^</span> <span class="dv">175</span>) <span class="op">&gt;&gt;</span> <span class="dv">3</span></span>
+<span id="cb109-2"><a href="app-pcg.html#cb109-2" tabindex="-1"></a>mixed</span></code></pre></div>
+<pre><code>## 16</code></pre>
+<p>Now,</p>
+<div class="sourceCode" id="cb111"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb111-1"><a href="app-pcg.html#cb111-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">175</span>)</span></code></pre></div>
+<pre><code>## '0b10101111'</code></pre>
+<p>So, the top three bits of 175 are 101 (5 in decimal) which gives 5 as the rotation amount and</p>
+<div class="sourceCode" id="cb113"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb113-1"><a href="app-pcg.html#cb113-1" tabindex="-1"></a>output <span class="op">=</span> (<span class="dv">16</span> <span class="op">&gt;&gt;</span> <span class="dv">5</span>) <span class="op">|</span> (<span class="dv">16</span> <span class="op">&lt;&lt;</span> <span class="dv">3</span>)</span>
+<span id="cb113-2"><a href="app-pcg.html#cb113-2" tabindex="-1"></a>output</span></code></pre></div>
+<pre><code>## 128</code></pre>
+<p>is the random number returned by the generator.</p>
+<p>For the second iteration we feed the new state 175 into the generator to get</p>
+<div class="sourceCode" id="cb115"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb115-1"><a href="app-pcg.html#cb115-1" tabindex="-1"></a>new_state <span class="op">=</span> (<span class="dv">175</span><span class="op">*</span><span class="dv">45</span> <span class="op">+</span> <span class="dv">77</span>) <span class="op">%</span> <span class="dv">256</span></span>
+<span id="cb115-2"><a href="app-pcg.html#cb115-2" tabindex="-1"></a>new_state</span></code></pre></div>
+<pre><code>## 16</code></pre>
+<p>as the congruential update. Now xorshift to obtain</p>
+<div class="sourceCode" id="cb117"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb117-1"><a href="app-pcg.html#cb117-1" tabindex="-1"></a>mixed <span class="op">=</span> ((<span class="dv">16</span> <span class="op">&gt;&gt;</span> <span class="dv">2</span>) <span class="op">^</span> <span class="dv">16</span>) <span class="op">&gt;&gt;</span> <span class="dv">3</span></span>
+<span id="cb117-2"><a href="app-pcg.html#cb117-2" tabindex="-1"></a>mixed</span></code></pre></div>
+<pre><code>## 2</code></pre>
+<p>Since, 16 is 00010000 in binary, the rotation amount is zero which leaves <code>mixed</code> unchanged. Consequently, the generator returns 2 as its next random number.</p>
+<p>Comparing the LCG generator states with the generator’s output gives</p>
+<div class="sourceCode" id="cb119"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb119-1"><a href="app-pcg.html#cb119-1" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">175</span>)</span>
+<span id="cb119-2"><a href="app-pcg.html#cb119-2" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">128</span>)</span>
+<span id="cb119-3"><a href="app-pcg.html#cb119-3" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">16</span>)</span>
+<span id="cb119-4"><a href="app-pcg.html#cb119-4" tabindex="-1"></a><span class="bu">bin</span>(<span class="dv">2</span>)</span></code></pre></div>
+<pre><code>## '0b10101111'
+## '0b10000000'
+## '0b10000'
+## '0b10'</code></pre>
+<p>These two iterations of the toy generator demonstrate how the state changes and how the xorshift and rotation steps mix the bits to produce outputs that differ markedly from the state itself. Continuing in this fashion produces a sequence that cycles through all 256 states before repeating.</p>
+<p>Because the state space has only 256 values, we can enumerate the entire cycle of our simple generator. Figure <a href="app-pcg.html#fig:pcg-compare">C.1</a> shows the output from PCG8 as well as the original congruential generator. The permuted output shows less structure than for the LCG.</p>
+<div class="figure">
+<span style="display:block;" id="fig:pcg-compare"></span>
+<img src="prng_files/figure-html/pcg-compare-1.png" alt="Congruential vs permuted generator" width="576"><p class="caption">
+Figure C.1: Congruential vs permuted generator
+</p>
+</div>
+<p>It is not difficult now to understand the workings of the full PCG64 generator. Just like PCG8, this generator advances the state using a congruential generator. Then, it XOR shifts it and rotates the result by an amount determined by the previous LCG state.</p>
+</div>
+<div id="independent-streams" class="section level2" number="12.2">
+<h2>
+<span class="header-section-number">C.2</span> Independent Streams<a class="anchor" aria-label="anchor" href="#independent-streams"><i class="fas fa-link"></i></a>
+</h2>
+<p>There are two reasons we have focused on PCG64 in this book: 1) it has an excellent performance record as a uniform number generator and 2) it is easy to use in parallel processing.</p>
+<p>For a generator to be effective in parallel we need the generated number streams to be distinct across processors. PCG generators accomplish this. The increments of their LCGs act as stream selectors. Each odd increment gives a full-period
+sequence and, as noted in the previous appendix, changing the increment alters the
+underlying orbit of states thereby producing distinct streams. These streams are deterministic and therefore
+not “independent” in any probabilistic sense. But, they are constructed to be distinct sequences
+and to have good empirical statistical behavior.</p>
+<p>Each admissible odd 128-bit increment selects a different transition rule. The resulting full-period state sequences may visit the same individual states, but sequences with different increments cannot be shifted copies of one another. PCG64 has period <span class="math inline">\(2^{128}\)</span> for each stream and supports <span class="math inline">\(2^{127}\)</span> possible streams. These streams are deterministic; “independence” refers to their construction and empirical statistical behavior, not probabilistic independence. Statistical tests of this between-stream behavior are developed in <span class="citation">Ismay (<a href="references.html#ref-ismay2013">2013</a>)</span>.</p>
+</div>
+<div id="pcg64-in-r-and-python" class="section level2" number="12.3">
+<h2>
+<span class="header-section-number">C.3</span> PCG64 in R and Python<a class="anchor" aria-label="anchor" href="#pcg64-in-r-and-python"><i class="fas fa-link"></i></a>
+</h2>
+<p>In R an implementation of PCG64 is provided in the <code>dqrng</code> package. To use it we need to first load the package</p>
+<div class="sourceCode" id="cb121"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span></code></pre></div>
+<p>and specify the random number generator kind via</p>
+<div class="sourceCode" id="cb122"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://daqana.github.io/dqrng/reference/dqrng-functions.html">dqRNGkind</a></span><span class="op">(</span><span class="st">"pcg64"</span><span class="op">)</span></span></code></pre></div>
+<p>The seed for PCG64 is a vector of two 32-bit integers that can be obtained using the <code>generateSeedVectors</code> function from the <code>dqrng</code> package. In general, <code>generateSeedVectors(n_seed)</code> will produce <code>n_seed</code> integer vector pairs. Of course, <code>generateSeedVectors</code> requires a random seed in its own right and that is obtained from R’s native random number generator. So, for example,</p>
+<div class="sourceCode" id="cb123"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://daqana.github.io/dqrng/reference/generateSeedVectors.html">generateSeedVectors</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [[1]]
+## [1] -1622172679  -597384213</code></pre>
+<div class="sourceCode" id="cb125"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://daqana.github.io/dqrng/reference/generateSeedVectors.html">generateSeedVectors</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [[1]]
+## [1]   998812292 -1315992701</code></pre>
+<div class="sourceCode" id="cb127"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://daqana.github.io/dqrng/reference/generateSeedVectors.html">generateSeedVectors</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [[1]]
+## [1] -1622172679  -597384213</code></pre>
+<p>There are a couple of things this output demonstrates. First, <code>generateSeedVectors</code> returns the two-dimensional vector of integers for seeding the generator in a list. Secondly, and somewhat surprisingly, it can produce negative numbers. But, the seeds for the generator are supposed to be non-negative!</p>
+<p>The “problem” here is all related to how one interprets the bits for an integer’s representation. R stores integers in a 32-bit 2’s complement format with the most significant bit determining the sign. In contrast, the C++ implementation that underlies the code in <code>dqrng</code> views values received from R as unsigned 32-bit integers. The sign bit simply becomes the coefficient for <span class="math inline">\(2^{31}\)</span> in their binary representation.</p>
+<p>Setting the seed and increment for PCG64 in R requires a pair of two-dimensional vectors of 32-bit integers: one vector for the seed and one for the increment. We have already seen that <code>generateSeedVectors</code> can be used to provide such quantities. The vectors obtained in this manner will suffice for setting the seed of the generator, and they also can be used to set the increment or stream. There is a safeguard in the underlying C++ <code>dqrng</code> code that ensures the increment that is used is odd.</p>
+<p>PCG64 is the default random number generator in Python. The seed and increment are derived using SeedSequence, which uses a hashing technique to convert any user input into a high-quality 128-bit internal state and a fixed odd 128-bit increment. For parallel work the PCG64 bit generator utilizes the NumPy.random <code>SeedSequence.spawn</code> method. This is the strategy employed in <code>sim_template.py</code> in Chapter <a href="ch-python.html#ch-python">4</a>.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></div>
+<div class="next"><a href="references.html">References</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#app-pcg"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="nav-link" href="#a-toy-generator"><span class="header-section-number">C.1</span> A Toy Generator</a></li>
+<li><a class="nav-link" href="#independent-streams"><span class="header-section-number">C.2</span> Independent Streams</a></li>
+<li><a class="nav-link" href="#pcg64-in-r-and-python"><span class="header-section-number">C.3</span> PCG64 in R and Python</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Parallel Simulation Experiments on a Personal Computer</strong>" was written by Randall L. Eubank and Chester Ismay. It was last built on 2026-11-18.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

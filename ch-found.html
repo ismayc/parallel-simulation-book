@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>2 Random Numbers and Simulation | Parallel Simulation Experiments on a Personal Computer</title>
+<meta name="author" content="Randall L. Eubank and Chester Ismay">
+<meta name="description" content="Chapter 1 framed the goal. We need to investigate the properties of a statistical measure under repeated sampling. In practice that means running repeated experiments in a controlled environment....">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="2 Random Numbers and Simulation | Parallel Simulation Experiments on a Personal Computer">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://parallel-simulation-book.netlify.app/ch-found.html">
+<meta property="og:description" content="Chapter 1 framed the goal. We need to investigate the properties of a statistical measure under repeated sampling. In practice that means running repeated experiments in a controlled environment....">
+<meta name="twitter:title" content="2 Random Numbers and Simulation | Parallel Simulation Experiments on a Personal Computer">
+<meta name="twitter:description" content="Chapter 1 framed the goal. We need to investigate the properties of a statistical measure under repeated sampling. In practice that means running repeated experiments in a controlled environment....">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<!-- Favicons and web icons --><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#02172C">
+<!-- Social share (Open Graph + Twitter) --><meta property="og:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2 Random Numbers and Simulation | Parallel Simulation Experiments on a Personal Computer, Chapman &amp; Hall/CRC Data Science Series">
+<meta name="twitter:image" content="https://parallel-simulation-book.netlify.app/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Parallel Simulation Experiments on a Personal Computer</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="preface.html">Preface</a></li>
+<li><a class="" href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></li>
+<li><a class="active" href="ch-found.html"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="" href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></li>
+<li><a class="" href="ch-python.html"><span class="header-section-number">4</span> Parallel Simulation in Python</a></li>
+<li><a class="" href="ch-csR.html"><span class="header-section-number">5</span> Case Study: Segmented Regression with Bootstrapping in R</a></li>
+<li><a class="" href="ch-pandemic.html"><span class="header-section-number">6</span> Case Study: Simulating an Epidemic in Python</a></li>
+<li><a class="" href="ch-practical.html"><span class="header-section-number">7</span> Practical Considerations</a></li>
+<li><a class="" href="ch-beyond.html"><span class="header-section-number">8</span> Into the Beyond</a></li>
+<li><a class="" href="ch-conc.html"><span class="header-section-number">9</span> Conclusion</a></li>
+<li class="book-part">Appendices</li>
+<li><a class="" href="app-run.html"><span class="header-section-number">A</span> Running the Code</a></li>
+<li><a class="" href="app-rng.html"><span class="header-section-number">B</span> Random Number Generators</a></li>
+<li><a class="" href="app-pcg.html"><span class="header-section-number">C</span> PCG64</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="ch-found" class="section level1" number="2">
+<h1>
+<span class="header-section-number">2</span> Random Numbers and Simulation<a class="anchor" aria-label="anchor" href="#ch-found"><i class="fas fa-link"></i></a>
+</h1>
+<p>Chapter <a href="ch-intro.html#ch-intro">1</a> framed the goal. We need to investigate the properties of a statistical measure under repeated sampling. In practice that means running repeated experiments in a
+controlled environment. The modern venue for such a study is simulation on a computer: the data scientist’s laboratory.</p>
+<div id="what-is-a-simulation" class="section level2" number="2.1">
+<h2>
+<span class="header-section-number">2.1</span> What Is a Simulation?<a class="anchor" aria-label="anchor" href="#what-is-a-simulation"><i class="fas fa-link"></i></a>
+</h2>
+<p>If you have acquired a copy of this book, it is very likely that you have an idea of what the term “simulation” means. But, it is worthwhile to give it a precise meaning here. In particular, it is useful to clarify the difference between the general definition and the connotation we will use in the book.</p>
+<p>A simulation is an imitation of a real-world process. It can be a physical event; but, our focus is on virtual, statistical simulations that are carried out on a computer. In that context a simulation is merely this: you build an artificial data set under conditions you control, you compute the number (or numbers) you care about, and you repeat that many times. Each new data set represents an experiment and in combination they comprise a simulation experiment.</p>
+<p>The conditions you control are the (assumed) probability framework that models the collection of data in some real world setting. The numbers you compute are statistics: quantitative information computed using only the (simulated) data values such as summary measures like the average, confidence intervals, and test statistics. If you can describe how your data are generated and write down
+the number you want from them, you can run a simulation experiment.</p>
+<p>Why repeat? Because any single data set is but a single draw from a random process
+and the numbers you compute from it are therefore also random. This means they are subject to random variation. If you run the experiment once you will learn very little; the value you obtained could have been noticeably higher or
+lower purely by chance. On the other hand, if you run it hundreds or thousands of times patterns will emerge to reveal what can be expected in a general sense and this will tell you how much trust to place in the value of your statistic.</p>
+<p>Repeated simulation follows the same logic a lab scientist uses when they run an experiment many times
+rather than once. The difference is that here the laboratory is the computer and a single trial
+costs microseconds instead of weeks. That cheapness offers an opportunity. It lets
+us ask “what would happen if…” and get an answer by brute repetition
+instead of possibly intractable mathematical finesse. The one cost you cannot escape is the repetition
+itself. Serious
+answers usually need hundreds or thousands of repeated samples, which can be a lengthy endeavor if the
+samples are generated and processed one at a time. But, speeding up many repetitions of a slow computation is exactly the problem the rest of
+this book sets out to solve.</p>
+<p>The output from a simulation study is a cloud of statistics that you study to assess patterns that reflect on the performance of your procedure. How wide is the cloud? If your statistic is a point estimator is the cloud centered at the parameter value specified in the model or are the estimates systematically off-target? Do the statistics behave badly with
+heavy tails or a small sample size? If you are looking at a test statistic does the cloud conform to the proper null distribution and does it show power against an alternative? Each question becomes a what-if experiment.</p>
+<p>It helps to place names on the characteristics of the cloud of simulated values. For a point estimator its center, compared to
+the true parameter value in the model, is bias: is the estimator systematically high or low? Its width is variability:
+how much would the answer change for a new data set? If the statistical procedure
+produces a confidence interval or test statistic, you count how often that interval contains the true value or the test rejects the null model when it is false. Bias is being off-target on average; variability is the scatter of the generated numbers; coverage is how often your stated (confidence) net actually
+catches the numerical “fish”; power is the proportion of times your test rejects a false model.</p>
+<p>The driving force behind any computer simulation experiment is its random number generator that produces the data. This suggests we should explore that subject before going further. Appendices <a href="app-rng.html#app-rng">B</a> and <a href="app-pcg.html#app-pcg">C</a> provide some directed discussion of the topic. The next section gives
+a high-level discussion of random number generation that will set the stage for the work that follows.</p>
+</div>
+<div id="sec:rangen" class="section level2" number="2.2">
+<h2>
+<span class="header-section-number">2.2</span> What Is a Random Number Generator?<a class="anchor" aria-label="anchor" href="#sec:rangen"><i class="fas fa-link"></i></a>
+</h2>
+<p>In its simplest form, a random number generator is a numerical algorithm that is
+designed to produce a stream of numbers that behaves like a random sample from
+the uniform distribution. Random number generators have myriad practical applications in areas like digital security, computer gaming, sampling, gambling and lotteries, and artificial intelligence. Our interest here is in using them for statistical simulation.</p>
+<p>Despite their name, random number generators are deterministic. The generated numbers depend on a value (or values) called the seed. Assuming it is
+implemented correctly, the sequence of values you produce with a random number generator is completely determined
+by the choice of the seed. That is, given an identical seed, you’ll always replay the identical “random” sequence, making your simulations fully reproducible. Consequently, this
+kind of generation is usually called pseudorandom rather than random. We’ll often use the
+term “random” going forward; but, keep in mind that it’s really pseudorandom.</p>
+<p>Although random number generators cannot produce truly random values, the numbers can appear random and pass statistical tests for randomness. That is, in fact, how generators are evaluated and there are suites of tests developed solely for that purpose. The classic example of such a suite is the Diehard tests developed by George Marsaglia. A more recent test battery is TestU01 from <span class="citation">L’Ecuyer and Simard (<a href="references.html#ref-lecuyer">2007</a>)</span> and we take it to be the modern standard for evaluating a generator. TestU01 contains three batteries of tests: Small Crush, Crush, and Big Crush which contain 10, 96, and 106 tests, respectively.</p>
+<p>Of course, we need to be able to simulate from probability distributions other than the uniform. Fortunately, that is not difficult.</p>
+<p>Every probability distribution has a quantile or percentile function <span class="math inline">\(Q\)</span>. The value of <span class="math inline">\(Q(p)\)</span> is the <span class="math inline">\(p\)</span>th percentile of the distribution. In particular, <span class="math inline">\(Q(.25), Q(.5)\)</span>, and <span class="math inline">\(Q(.75)\)</span> are the first quartile, median, and third quartile, respectively.</p>
+A key feature of the quantile function is that, if <span class="math inline">\(U\)</span> is uniformly distributed on <span class="math inline">\([0, 1]\)</span>, <span class="math inline">\(Q(U)\)</span> has the same distribution as the random variable <span class="math inline">\(X\)</span> with quantile function <span class="math inline">\(Q\)</span>. So, suppose we have a target probability distribution in mind. To obtain a random sample from that statistical model we can proceed as follows.
+<p>An illustration of the algorithm at work is provided by Figure <a href="ch-found.html#fig:tranhist">2.1</a>. There are two histograms in the figure. The top one corresponds to a random sample of 100,000 uniform random variables. The bottom one is the same sample after transformation using R’s standard normal quantile function <code>qnorm</code>. The transformed data is therefore a pseudo-random sample from the standard normal distribution. The histogram certainly exhibits the characteristics we would expect from a normal random sample and goodness-of-fit tests do not reject that hypothesis. We use this algorithm again in Chapters <a href="ch-R.html#ch-R">3</a> and <a href="ch-python.html#ch-python">4</a>.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:tranhist"></span>
+<img src="prng_files/figure-html/tranhist-1.png" alt="Uniform and normal histograms." width="57%"><p class="caption">
+Figure 2.1: Uniform and normal histograms.
+</p>
+</div>
+</div>
+<div id="accessible-warm-up-examples" class="section level2" number="2.3">
+<h2>
+<span class="header-section-number">2.3</span> Accessible Warm-Up Examples<a class="anchor" aria-label="anchor" href="#accessible-warm-up-examples"><i class="fas fa-link"></i></a>
+</h2>
+<p>Three small problems place the idea of simulation experiments in familiar settings. The
+first of them, estimating <span class="math inline">\(\pi\)</span>, comes back later as real, parallelized code in Chapters <a href="ch-R.html#ch-R">3</a> and <a href="ch-python.html#ch-python">4</a>.
+The birthday and power problems stay here as warm-ups.</p>
+<p><strong>Estimating pi by throwing darts.</strong> Picture a square dartboard two units on a side,
+centered at the origin, with a circle of radius one drawn inside it that just touches
+the edges. The square has area 4 (that is 2 times 2). The circle has area <span class="math inline">\(\pi\)</span>.
+So, if you experiment and throw darts in such a way that each dart is equally likely to land
+anywhere in the square, the long-run fraction landing inside the circle is the ratio of
+the two areas, <span class="math inline">\(\pi / 4\)</span>. Multiply the observed proportion of darts falling in the circle by 4 and you have an estimate of <span class="math inline">\(\pi\)</span>.</p>
+<p>We can simulate the physical dart game experiments with a random number generator on a computer. Our basic experiment is to throw <code>n</code> darts which returns an estimator of <span class="math inline">\(\pi\)</span>. Then, we repeat this <code>n_reps</code> times to explore how the estimator works in repeated samples. The resulting pseudo-code algorithm looks like</p>
+<p>It is worth reading this listing one line at a time, because most of the examples in the book
+have this same shape. The steps are:</p>
+<ul>
+<li><p>Set the random seed to fix the starting point of the random number generator so
+the whole experiment can be reproduced exactly later.</p></li>
+<li><p>Start with hits set to 0 and use it to keep a running tally of virtual darts that land in the circle.</p></li>
+<li><p>Throwing the dart <code>n</code> times is the experiment: each pass through the
+loop is one virtual dart thrown and one independent trial.</p></li>
+<li><p>In the interior loop the two uniform random numbers in <span class="math inline">\([-1, 1]\)</span> locate the dart:
+a uniform draw means every position in that interval is equally likely, and using
+the interval from <span class="math inline">\(-1\)</span> to 1 for both <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> coordinates makes the dart land anywhere in the
+2-by-2 square with equal chance.</p></li>
+<li><p>The logical <code>if</code> test asks whether the dart is inside the unit circle, because a
+point is in the circle when its distance from the origin is at most 1.</p></li>
+<li><p>When the test returns true we add one to hits so that, after the inside loop, the ratio of hits to <code>n</code>
+is the fraction of darts landing in the circle. Average the ones (in) and zeros (out) and multiply by 4 to have
+an estimate of <span class="math inline">\(\pi\)</span>.</p></li>
+<li><p>The outer loop represents repeats of the basic experiment. It returns a vector of <code>n_reps</code> <span class="math inline">\(\pi\)</span> estimates that can be combined for a composite estimator and/or further analyzed to gain insight into the estimator’s sampling distribution.</p></li>
+</ul>
+<p>Because the estimator is an average of zeros and ones, its accuracy improves the way averages do:
+the error shrinks roughly like one divided by the square root of the number of darts or <code>n</code>.
+That square-root law is worth internalizing because it governs almost every Monte
+Carlo estimate you will ever compute. It means accuracy is expensive. To halve the
+error you must quadruple the work. A few thousand darts pin down only the first
+digit or two of <span class="math inline">\(\pi\)</span>, and getting a couple more digits reliably takes on the order of a
+million throws. Slow convergence like this is precisely why we need a way to speed up the computation.</p>
+<p><strong>The birthday problem.</strong> How many people must be in a room before two of them
+share a birthday more often than not? Most people guess a number near 183, half of
+365. The answer is 23, and the reason is worth the detour.</p>
+<p>What matters is not so much the
+number of people but rather the number of pairs, because each pair is a separate
+chance for a match. A room of 23 already contains 253 pairs (23 times 22
+divided by 2) and a collision becomes likely far sooner than intuition expects. You can
+derive the exact probability; but, you can also simulate it, which
+doubles as a check on the accuracy of the derivation.</p>
+<p>This skeleton code is almost identical to the dartboard example. Only the middle
+section changes. Dissecting this line by line produces</p>
+<ul>
+<li><p>Draw room_size birthdays, each uniformly distributed on the integers from 1 to 365, to fill a
+virtual room. Each virtual person gets a day of the year chosen uniformly, ignoring
+leap years and the small real-world bumps in the birth calendar, both of which
+barely move the answer.</p></li>
+<li><p>Determining if any two birthdays are equal again produces yes-or-no outcomes for the room;</p></li>
+<li><p>Each coincident birthday adds one to matches, and at the end the matches to
+n_reps fraction is the estimated probability of a shared birthday for that room size.</p></li>
+<li><p>Run this experiment to estimate the probability of a birthday match for a given room size. Then repeat the same basic experiment across a range of room sizes and you will see the curve rise steeply,
+passing one half at 23 people in the room and exceeding 99% by about 57.</p></li>
+</ul>
+<p><strong>Will the experiment even detect the effect?</strong> This third example is closer to
+day-to-day data science. Before running an A/B test or a small study, you would like
+to know whether it has a decent chance of finding a real effect of the size you care
+about.</p>
+<p>You have a control or null model in hand and a variant or alternative in mind. The question is then one of statistical power and there are formulas for that only in the simplest cases.
+On the other hand, it is a one-paragraph simulation in any design, viz.</p>
+<p>Again the code has the same skeleton. The data-generating step bakes in
+the effect size you want to be able to catch at the sample size you can afford.
+The “quantity of interest” is just whether your usual test, run exactly the way
+you would run it on real data, comes back significant. Averaging those yes-or-no
+outcomes over many simulated data sets estimates the probability the real study
+will be worthwhile. If the estimated power comes back at 0.45, say, you have learned (cheaply!)
+before collecting a single real observation, that
+the planned study is roughly a coin flip and the sample size needs to grow.</p>
+<p>All three warm-up examples exhibit the same loop: generate something random, reduce it to a
+single number, and average over many repetitions. Everything else
+in this book is a more elaborate version of that loop. Thus, it is worth stating the general theme once, in plain language, before
+any code appears:</p>
+</div>
+<div id="simulating-in-parallel" class="section level2" number="2.4">
+<h2>
+<span class="header-section-number">2.4</span> Simulating in Parallel<a class="anchor" aria-label="anchor" href="#simulating-in-parallel"><i class="fas fa-link"></i></a>
+</h2>
+<p>One way to reduce the time it takes to run many physical experiments is to spread them out across multiple workers. In the case of a physical laboratory, for instance, several experiments can be performed simultaneously by different technicians. For experiments on a computer, the role of a technician is played by a virtual worker process running on one of the machine’s processors. Farming the work out across cores is one instance of parallel processing.</p>
+<p>This basic divide-and-conquer strategy is fine in principle. But, in the laboratory context care must be taken to ensure
+that the technicians do not collaborate and work independently. Similarly, the individual processes on the computer need to produce independent random number streams to ensure they do not duplicate each others’ efforts. An extreme case
+occurs when the same generators are used for each worker with the same seed. In that
+instance the results returned by every processor are exactly the same. This is like technicians copying each other’s reports.</p>
+<p>Somewhat more
+realistic is the instance where two different seeds may simply place the generators
+at different points on the same cycle. The resulting streams are not independent
+but rather are shifted copies of one another. The technicians/processors share information and do not
+produce identical results; but, their outputs remain deterministically
+linked.</p>
+A generalization of the previous serial simulation algorithm now takes the following form
+<p>Each step in the algorithm earns its place. The first step is to record a single number that can be used to regenerate the entire
+experiment exactly; without it, a surprising result cannot be reproduced or debugged,
+and “I cannot reproduce the number from last week” is a far worse problem in a
+study than in ordinary software.</p>
+<p>The next step is the subtle one that is easy to get wrong. A generator has only one built-in sequence;
+a seed does not create a new sequence, it only chooses where you start on that particular sequence. So the tempting shortcut, give worker 1 seed 1, worker 2 seed 2, and so on,
+does not hand the workers independent streams. It hands them the same sequence
+read from different starting points, with no guarantee those points are far apart.
+If they are close, or if each worker draws enough numbers, they begin reusing
+each other’s values; and even when they never overlap, one worker’s stream is just
+another’s shifted along the same fixed list. In either case the draws are deterministically linked
+rather than independent and several workers quietly do related work. The
+presence of the extra workers buys you confidence you have not actually earned.
+Nor is the problem easy to catch: streams with strong built-in dependence can
+pass every test in the standard batteries <span class="citation">(<a href="references.html#ref-ismay2013">Ismay 2013</a>)</span>.</p>
+<p>Throughout this book we use the PCG64 generator developed by <span class="citation">O’Neill (<a href="references.html#ref-oneill">2014</a>)</span>. It produces
+a very large number of independent streams that parallel code can access easily,
+and it passes the modern statistical-test batteries. It is available in R through the
+<code>dqrng</code> package, and it is Python’s default generator. Appendix <a href="app-pcg.html#app-pcg">C</a> covers how PCG64
+works internally. Appendix <a href="app-rng.html#app-rng">B</a> sketches alternatives for readers who want to compare PCG64 with other viable parallel options like
+MRG32k3a, Threefry, and Philox.</p>
+<p>The third step is load balancing:
+the <code>n_reps</code> repetitions are split among the workers so that they finish at about the same time, which is what actually
+shortens the wall-clock execution time. It is rarely as simple as <code>n_reps</code> divided by the number
+of workers; a million-and-three repetitions over eight workers, for example, cannot be split evenly. So, the
+leftovers have to be prorated in a way that balances the computational effort.</p>
+<p>The fourth step is the only part that changes from problem to problem. It is where data is generated and the estimator is computed. It is the code you actually write.</p>
+<p>The final step is to combine the per-worker results. Usually this is accomplished by pooling or averaging.</p>
+<p>The answer produced by this parallel Algorithm is identical in expectation to the single-worker
+version treated earlier. But, it arrives at its destination sooner depending on how many workers are involved.
+The only piece specific to <span class="math inline">\(\pi\)</span> estimation or the birthday problem or the power
+loop from the previous section is the data generation and estimation step. All the other steps remain the same.</p>
+<p>That is the practical payoff of stating the algorithm this way. Since all but one of the basic steps
+barely change from one problem to the next, they can be written once, as a reusable
+template, leaving you to supply only the step that is problem specific. That template is our somewhat generic program <code>sim_template</code> presented in subsequent chapters. Its call
+will take the seed, the per-replication sample sizes (<code>n</code>), the number of replications (<code>n_reps</code>), the
+number of workers (<code>n_cores</code>), and any model parameters, which is simply the pseudo-code recipe
+given a function signature. Chapters <a href="ch-R.html#ch-R">3</a> and <a href="ch-python.html#ch-python">4</a>
+build it in R and Python, and Chapters <a href="ch-csR.html#ch-csR">5</a> and <a href="ch-pandemic.html#ch-pandemic">6</a> show
+it carrying real research problems with only the worker being swapped out.</p>
+</div>
+<div id="a-caveat" class="section level2" number="2.5">
+<h2>
+<span class="header-section-number">2.5</span> A Caveat<a class="anchor" aria-label="anchor" href="#a-caveat"><i class="fas fa-link"></i></a>
+</h2>
+<p>Everything in this chapter relies on a fundamental premise: the “uniform random numbers”
+we draw actually behave randomly. That need not be true and the failure to satisfy
+that condition can be hard to diagnose. An illustration of how it can go wrong is provided by the
+tale of the generator RANDU discussed in more detail in Appendix <a href="app-rng.html#app-rng">B</a>.
+It shipped on widely used mainframes through the 1960s and 1970s. RANDU’s parameters produce streams
+satisfying an exact linear relationship between consecutive triples having the consequence that every
+single point lies on one of just fifteen parallel planes, a stack of thin sheets
+with wide empty gaps between them. That defect was not academic. For years,
+Monte Carlo studies built on RANDU produced results that were quietly wrong, and wrong
+in a way nobody caught because the numbers still passed the simple one-dimensional checks people
+typically applied.</p>
+<p>It is hard to overstate the gravity of this error. Any simulation that effectively groups
+the stream into triples, and many do without anyone noticing, samples from those
+fifteen planes instead of from the cube. Thus, an integral comes out biased or a
+variance comes out too small; the reported uncertainty is confidently wrong.</p>
+<p>The general lesson outlasts the specific generator: looking random in one dimension
+is not the same as being random and damaging correlations can lurk in higher
+dimensions where no one is looking. This is why serious generators are now vetted
+against demanding test batteries: the Diehard tests and especially TestU01 from
+L’Ecuyer and Simard (2007), whose Small Crush, Crush, and Big Crush suites probe
+exactly these higher-dimensional structures. It is also why this book standardizes
+on the PCG64 random number generator rather than whatever a language happens to ship by default.</p>
+</div>
+<div id="chapter-summary" class="section level2" number="2.6">
+<h2>
+<span class="header-section-number">2.6</span> Chapter Summary<a class="anchor" aria-label="anchor" href="#chapter-summary"><i class="fas fa-link"></i></a>
+</h2>
+<p>In this chapter we gave a big picture discussion of generating random number streams in both serial and parallel code. The importance of both between and within stream randomness was highlighted.</p>
+<p>The fundamental quantile transformation was explained in Section <a href="ch-found.html#sec:rangen">2.2</a>. This tool allows us to simulate from any probability distribution if we have a uniform random number generator.</p>
+<p>Several examples of simulation experiments were described that all follow a similar pattern. This feature makes them amenable to treatment from the template perspective of Chapters <a href="ch-R.html#ch-R">3</a> and <a href="ch-python.html#ch-python">4</a>.</p>
+<p>In the next chapter we get specific and turn to running simulations in parallel in R. Let us begin.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="ch-intro.html"><span class="header-section-number">1</span> Introduction: Why Parallel Simulation?</a></div>
+<div class="next"><a href="ch-R.html"><span class="header-section-number">3</span> Parallel Simulation in R</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#ch-found"><span class="header-section-number">2</span> Random Numbers and Simulation</a></li>
+<li><a class="nav-link" href="#what-is-a-simulation"><span class="header-section-number">2.1</span> What Is a Simulation?</a></li>
+<li><a class="nav-link" href="#sec:rangen"><span class="header-section-number">2.2</span> What Is a Random Number Generator?</a></li>
+<li><a class="nav-link" href="#accessible-warm-up-examples"><span class="header-section-number">2.3</span> Accessible Warm-Up Examples</a></li>
+<li><a class="nav-link" href="#simulating-in-parallel"><span class="header-section-number">2.4</span> Simulating in Parallel</a></li>
+<li><a class="nav-link" href="#a-caveat"><span class="header-section-number">2.5</span> A Caveat</a></li>
+<li><a class="nav-link" href="#chapter-summary"><span class="header-section-number">2.6</span> Chapter Summary</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Parallel Simulation Experiments on a Personal Computer</strong>" was written by Randall L. Eubank and Chester Ismay. It was last built on 2026-11-18.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
