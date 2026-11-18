@@ -38,8 +38,6 @@ header-includes:
 ![Cover of Parallel Simulation Experiments on a Personal Computer, Chapman & Hall/CRC Data Science Series](images/cover.png){width=350}
 :::
 
-<p style="text-align: center; font-size: 0.85em; color: #666;">*Preliminary cover. Final cover art is subject to change by the publisher.*</p>
-
 This is the online edition of *Parallel Simulation Experiments on a Personal
 Computer* by Randall L. Eubank and Chester Ismay, published with CRC Press. It is
 built from the same source as the print book.
